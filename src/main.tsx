@@ -1,6 +1,7 @@
 import { render } from "preact";
 import { Events } from "./kernel/events";
 import { loadJson } from "./kernel/loadJson";
+import { Economy } from "./modules/Economy";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
 import { App } from "./ui/App";
 import { createWorld } from "./world/createWorld";
@@ -9,17 +10,23 @@ import "./style.css";
 
 const STARTING_ROOM_URL = "packs/base/room.json";
 const RECIPES_URL = "packs/base/recipes.json";
+const NEW_GAME_URL = "packs/base/newGame.json";
 const STEPS_PER_SECOND = 10;
 
 const room = await loadJson<Room>(STARTING_ROOM_URL);
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
+const newGame = await loadJson<{ coins: number }>(NEW_GAME_URL);
 const events = new Events();
 const servingTables = room.furniture.filter(({ kind }) => kind === "servingTable");
 const servingTableIds = servingTables.map(({ id }) => id);
-const kitchen = new Kitchen(recipes, servingTableIds, events);
+const economy = new Economy(newGame.coins, events);
+const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 
 await createWorld(getElement("world"), room, kitchen, events);
-render(<App recipes={recipes} kitchen={kitchen} events={events} />, getElement("ui"));
+render(
+  <App recipes={recipes} kitchen={kitchen} economy={economy} events={events} />,
+  getElement("ui"),
+);
 
 setInterval(() => kitchen.finishReadyDishes(Date.now()), 1000 / STEPS_PER_SECOND);
 

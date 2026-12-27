@@ -1,17 +1,20 @@
 import { useEffect, useState } from "preact/hooks";
 import type { Events } from "../kernel/events";
+import type { Economy } from "../modules/Economy";
 import type { Kitchen, Recipe } from "../modules/Kitchen";
+import { CoinCounter } from "./CoinCounter";
 import { MessageBox } from "./MessageBox";
 import { RecipeMenu } from "./RecipeMenu";
 
 interface AppProps {
   recipes: Recipe[];
   kitchen: Kitchen;
+  economy: Economy;
   events: Events;
 }
 
 /** Everything drawn on top of the restaurant. */
-export function App({ recipes, kitchen, events }: AppProps) {
+export function App({ recipes, kitchen, economy, events }: AppProps) {
   /** The stove the player is choosing a dish for, if any. */
   const [chosenStoveId, setChosenStoveId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -39,7 +42,17 @@ export function App({ recipes, kitchen, events }: AppProps) {
     if (!result.ok) setMessage(result.message);
   }
 
-  if (message) return <MessageBox message={message} onClose={() => setMessage(null)} />;
-  if (!chosenStoveId) return null;
-  return <RecipeMenu recipes={recipes} onChoose={(recipeId) => cook(chosenStoveId, recipeId)} onClose={closeMenu} />;
+  /** At most one popup shows at a time, and messages come first. */
+  function renderPopup() {
+    if (message) return <MessageBox message={message} onClose={() => setMessage(null)} />;
+    if (!chosenStoveId) return null;
+    return <RecipeMenu recipes={recipes} onChoose={(recipeId) => cook(chosenStoveId, recipeId)} onClose={closeMenu} />;
+  }
+
+  return (
+    <>
+      <CoinCounter economy={economy} events={events} />
+      {renderPopup()}
+    </>
+  );
 }

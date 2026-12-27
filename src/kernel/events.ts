@@ -4,6 +4,7 @@ export interface GameEvents {
   cookStarted: { stoveId: string; recipeId: string; finishAt: number };
   cookFinished: { stoveId: string; recipeId: string };
   dishServed: { recipeId: string; servings: number; servingTableId: string };
+  coinsSpent: { amount: number; reason: string };
 }
 
 type EventName = keyof GameEvents;
@@ -16,6 +17,7 @@ export class Events {
     cookStarted: [],
     cookFinished: [],
     dishServed: [],
+    coinsSpent: [],
   };
 
   /** Calls the listener every time the event is announced. */

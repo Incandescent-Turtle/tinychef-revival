@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "preact/hooks";
 import { formatTime } from "../kernel/formatTime";
 import type { Recipe } from "../modules/Kitchen";
+import { CoinAmount } from "./CoinAmount";
 
 interface RecipeMenuProps {
   recipes: Recipe[];
@@ -19,10 +20,12 @@ export function RecipeMenu({ recipes, onChoose, onClose }: RecipeMenuProps) {
       <h2>Choose a dish</h2>
       {recipes.map((recipe) => (
         <button key={recipe.id} onClick={() => onChoose(recipe.id)}>
-          <strong>{recipe.name}</strong>
           <span>
+            <strong>{recipe.name}</strong>
+            <br />
             {formatTime(recipe.cookTime)} · {recipe.servings} servings
           </span>
+          <CoinAmount amount={recipe.cookCost} />
         </button>
       ))}
       <button class="close" onClick={onClose}>

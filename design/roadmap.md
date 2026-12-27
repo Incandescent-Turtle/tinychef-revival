@@ -8,13 +8,13 @@
 - **Images by id**: furniture uses its image, or a coloured block when there isn't one.
 - **Cooking a dish**: click a stove, choose from a few recipes, and watch the timer.
 - **Serving it**: click the finished dish to move it to a serving table.
+- **Coins**: a counter, and dishes cost coins to cook.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a customer eats it and pays.
 
-1. **Coins**: a counter, and dishes cost coins to cook.
-2. **Customers**: they walk in, sit down, eat, pay and leave.
-3. **Save** in the browser, and carry on after a refresh.
+1. **Customers**: they walk in, sit down, eat, pay and leave.
+2. **Save** in the browser, and carry on after a refresh.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -40,6 +40,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Loading dish images only when needed** (`architecture.md`): everything loads at the start for now.
 - **Choosing the serving table** (`03-cooking.md`): food goes to a table that already has that dish, or else the first empty one.
 - **Throwing a dish away, and cleaning the stove** (`03-cooking.md`).
+- **Letting mods step in when coins are spent** (`architecture.md`): `canBuy` and `beforeSpend`. Needed for modding.
 - **A browser tab icon.**
 
 ## Later

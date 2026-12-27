@@ -14,9 +14,9 @@ So, here is Tiny Chef Revival: an unofficial fan remake of **Tiny Chef**, TinyCo
 
 ## Progress so far
 
-![A small isometric restaurant with food on both serving tables and a finished dish on a stove](docs/progress/05-serving.png)
+![A small isometric restaurant with a coin counter in the corner and a dish cooking on each stove](docs/progress/06-coins.png)
 
-You can click a stove, cook a dish and put it on a serving table. Next up is coins. The [progress book](docs/progress/README.md) shows how the game has looked along the way.
+You can click a stove, pay for a dish, cook it and put it on a serving table. Next up is customers. The [progress book](docs/progress/README.md) shows how the game has looked along the way.
 
 I intend to host a free-to-play, offline-friendly version of the game once it is finished. A website for this project will be set up, as well as an email list.
 

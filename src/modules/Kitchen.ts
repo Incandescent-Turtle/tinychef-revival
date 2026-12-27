@@ -1,4 +1,6 @@
+import type { ActionResult } from "../kernel/actionResult";
 import type { Events } from "../kernel/events";
+import type { Economy } from "./Economy";
 
 export interface Recipe {
   id: string;
@@ -24,20 +26,19 @@ export interface FoodOnServingTable {
   servings: number;
 }
 
-/** Whether the kitchen did what was asked. If not, the message tells the player why. */
-export type KitchenResult = { ok: true } | { ok: false; message: string };
-
 /** One restaurant's kitchen: looks after what's on each stove and serving table. */
 export class Kitchen {
   private readonly dishes: Record<string, DishOnStove> = {};
   private readonly food: Record<string, FoodOnServingTable> = {};
   private readonly recipes: Recipe[];
   private readonly servingTableIds: string[];
+  private readonly economy: Economy;
   private readonly events: Events;
 
-  constructor(recipes: Recipe[], servingTableIds: string[], events: Events) {
+  constructor(recipes: Recipe[], servingTableIds: string[], economy: Economy, events: Events) {
     this.recipes = recipes;
     this.servingTableIds = servingTableIds;
+    this.economy = economy;
     this.events = events;
   }
 
@@ -57,10 +58,15 @@ export class Kitchen {
     return recipe;
   }
 
-  startCooking({ stoveId, recipeId, now }: { stoveId: string; recipeId: string; now: number }): KitchenResult {
+  /** Pays for a dish and puts it on an empty stove. */
+  startCooking({ stoveId, recipeId, now }: { stoveId: string; recipeId: string; now: number }): ActionResult {
     if (this.dishes[stoveId]) return { ok: false, message: "This stove is already in use" };
 
-    const finishAt = now + this.getRecipe(recipeId).cookTime * 1000;
+    const { cookCost, cookTime } = this.getRecipe(recipeId);
+    const payment = this.economy.spend({ amount: cookCost, reason: "recipe" });
+    if (!payment.ok) return payment;
+
+    const finishAt = now + cookTime * 1000;
     this.dishes[stoveId] = { recipeId, finishAt, isReady: false };
     this.events.emit("cookStarted", { stoveId, recipeId, finishAt });
     return { ok: true };
@@ -78,7 +84,7 @@ export class Kitchen {
   }
 
   /** Moves a finished dish from its stove to a serving table. */
-  serveDish({ stoveId }: { stoveId: string }): KitchenResult {
+  serveDish({ stoveId }: { stoveId: string }): ActionResult {
     const dish = this.dishes[stoveId];
     if (!dish?.isReady) return { ok: false, message: "There's nothing ready on this stove" };
 
