@@ -1,3 +1,5 @@
+import { findShortestPath, type Tile } from "../kernel/findShortestPath";
+
 export interface Room {
   columns: number;
   rows: number;
@@ -51,6 +53,17 @@ export class Restaurant {
 
   getFurnitureOfKind(kind: FurnitureKind): Readonly<Furniture>[] {
     return this.items.filter((item) => item.kind === kind);
+  }
+
+  /** The way around the furniture, or undefined if it's blocked. `to` can have furniture on it, such as a chair to sit on. */
+  findPath(from: Tile, to: Tile): Tile[] | undefined {
+    return findShortestPath(from, to, (tile) => this.isWalkable(tile));
+  }
+
+  private isWalkable({ column, row }: Tile): boolean {
+    const isInsideRoom = column >= 1 && column <= this.columns && row >= 1 && row <= this.rows;
+    const hasFurniture = this.items.some((item) => item.column === column && item.row === row);
+    return isInsideRoom && !hasFurniture;
   }
 
   /** Gives each chair the table it faces. A table only takes one chair, so the first chair in the list gets it. */
