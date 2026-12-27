@@ -1,3 +1,7 @@
 {
-  "furn.stove.main": { "file": "stove.svg" }
+  "furn.stove.main": { "file": "stove.svg" },
+  "furn.servingTable.main": { "file": "serving-table.svg" },
+  "furn.table.main": { "file": "table.svg" },
+  "furn.chair.main": { "file": "chair.svg" },
+  "furn.plant.main": { "file": "plant.svg" }
 }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="76" viewBox="0 0 80 76">
+  <!-- Body: left side, right side, top -->
+  <path fill="#4d8783" d="M6.4 25 L40 41.8 L40 72.8 L6.4 56 Z" />
+  <path fill="#3b6b68" d="M40 41.8 L73.6 25 L73.6 56 L40 72.8 Z" />
+  <path fill="#5fa19c" d="M40 8.2 L73.6 25 L40 41.8 L6.4 25 Z" />
+  
+  <!-- Door panels and knobs -->
+  <path fill="#5fa19c" d="M9.6 32.6 L21.6 38.6 L21.6 57.6 L9.6 51.6 Z" />
+  <path fill="#5fa19c" d="M24.8 40.2 L36.8 46.2 L36.8 65.2 L24.8 59.2 Z" />
+  <path fill="#4a807c" d="M43.2 46.2 L70.4 32.6 L70.4 51.6 L43.2 65.2 Z" />
+  <circle fill="#f2c14e" cx="19.6" cy="45.6" r="1.4" />
+  <circle fill="#f2c14e" cx="26.8" cy="49.2" r="1.4" />
+  
+  <!-- Counter top -->
+  <path fill="#e4dccf" d="M3.2 21 L40 39.4 L40 43.4 L3.2 25 Z" />
+  <path fill="#c9c0b2" d="M40 39.4 L76.8 21 L76.8 25 L40 43.4 Z" />
+  <path fill="#f8f5f0" d="M40 2.6 L76.8 21 L40 39.4 L3.2 21 Z" />
+</svg>

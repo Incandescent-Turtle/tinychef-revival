@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="70" viewBox="0 0 80 70">
+  <!-- Legs, back to front -->
+  <path fill="#c98f55" d="M36.8 11.2 L40 12.8 L40 38.8 L36.8 37.2 Z" />
+  <path fill="#a87240" d="M40 12.8 L43.2 11.2 L43.2 37.2 L40 38.8 Z" />
+  <path fill="#e6b57c" d="M40 9.6 L43.2 11.2 L40 12.8 L36.8 11.2 Z" />
+  <path fill="#c98f55" d="M11.2 24 L14.4 25.6 L14.4 51.6 L11.2 50 Z" />
+  <path fill="#a87240" d="M14.4 25.6 L17.6 24 L17.6 50 L14.4 51.6 Z" />
+  <path fill="#e6b57c" d="M14.4 22.4 L17.6 24 L14.4 25.6 L11.2 24 Z" />
+  <path fill="#c98f55" d="M62.4 24 L65.6 25.6 L65.6 51.6 L62.4 50 Z" />
+  <path fill="#a87240" d="M65.6 25.6 L68.8 24 L68.8 50 L65.6 51.6 Z" />
+  <path fill="#e6b57c" d="M65.6 22.4 L68.8 24 L65.6 25.6 L62.4 24 Z" />
+  <path fill="#c98f55" d="M36.8 36.8 L40 38.4 L40 64.4 L36.8 62.8 Z" />
+  <path fill="#a87240" d="M40 38.4 L43.2 36.8 L43.2 62.8 L40 64.4 Z" />
+  <path fill="#e6b57c" d="M40 35.2 L43.2 36.8 L40 38.4 L36.8 36.8 Z" />
+  
+  <!-- Table top: left edge, right edge, surface -->
+  <path fill="#c98f55" d="M6.4 20 L40 36.8 L40 41.8 L6.4 25 Z" />
+  <path fill="#a87240" d="M40 36.8 L73.6 20 L73.6 25 L40 41.8 Z" />
+  <path fill="#e6b57c" d="M40 3.2 L73.6 20 L40 36.8 L6.4 20 Z" />
+  
+  <!-- Lighter middle -->
+  <path fill="#f2cb98" d="M40 7.2 L65.6 20 L40 32.8 L14.4 20 Z" />
+</svg>

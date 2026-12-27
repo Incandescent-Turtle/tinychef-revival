@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Legs, back to front -->
+  <path fill="#c98f55" d="M37.2 34.4 L40 35.8 L40 50.8 L37.2 49.4 Z" />
+  <path fill="#a87240" d="M40 35.8 L42.8 34.4 L42.8 49.4 L40 50.8 Z" />
+  <path fill="#e6b57c" d="M40 33 L42.8 34.4 L40 35.8 L37.2 34.4 Z" />
+  <path fill="#c98f55" d="M16 45 L18.8 46.4 L18.8 61.4 L16 60 Z" />
+  <path fill="#a87240" d="M18.8 46.4 L21.6 45 L21.6 60 L18.8 61.4 Z" />
+  <path fill="#e6b57c" d="M18.8 43.6 L21.6 45 L18.8 46.4 L16 45 Z" />
+  <path fill="#c98f55" d="M58.4 45 L61.2 46.4 L61.2 61.4 L58.4 60 Z" />
+  <path fill="#a87240" d="M61.2 46.4 L64 45 L64 60 L61.2 61.4 Z" />
+  <path fill="#e6b57c" d="M61.2 43.6 L64 45 L61.2 46.4 L58.4 45 Z" />
+  <path fill="#c98f55" d="M37.2 55.6 L40 57 L40 72 L37.2 70.6 Z" />
+  <path fill="#a87240" d="M40 57 L42.8 55.6 L42.8 70.6 L40 72 Z" />
+  <path fill="#e6b57c" d="M40 54.2 L42.8 55.6 L40 57 L37.2 55.6 Z" />
+  
+  <!-- Seat -->
+  <path fill="#c98f55" d="M16 42 L40 54 L40 58 L16 46 Z" />
+  <path fill="#a87240" d="M40 54 L64 42 L64 46 L40 58 Z" />
+  <path fill="#e6b57c" d="M40 30 L64 42 L40 54 L16 42 Z" />
+  
+  <!-- Cushion -->
+  <path fill="#b5483a" d="M21.6 40.2 L40.4 49.6 L40.4 52.6 L21.6 43.2 Z" />
+  <path fill="#943a2f" d="M40.4 49.6 L61.2 39.2 L61.2 42.2 L40.4 52.6 Z" />
+  <path fill="#d96c57" d="M42.4 29.8 L61.2 39.2 L40.4 49.6 L21.6 40.2 Z" />
+  
+  <!-- Back rest -->
+  <path fill="#c98f55" d="M16 14 L19.2 15.6 L19.2 43.6 L16 42 Z" />
+  <path fill="#a87240" d="M19.2 15.6 L43.2 3.6 L43.2 31.6 L19.2 43.6 Z" />
+  <path fill="#e6b57c" d="M40 2 L43.2 3.6 L19.2 15.6 L16 14 Z" />
+  <path fill="#8a5c33" d="M38.4 12 L24 19.2 L24 32.2 L38.4 25 Z" />
+</svg>
