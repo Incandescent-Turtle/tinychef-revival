@@ -1,0 +1,31 @@
+# Progress book
+
+How the game has looked along the way, oldest first.
+
+## 1. The floor
+*December 27, 2026*
+
+![An empty checkered floor, seen from a corner](01-floor.png)
+
+The first thing on screen: a 6 by 8 room.
+
+## 2. Coloured blocks
+*December 27, 2026*
+
+![The same floor with coloured blocks on it](02-blocks.png)
+
+Furniture, sort of. Red is stoves, teal is serving tables, tan is tables, purple is chairs and green is plants.
+
+## 3. Real furniture
+*December 27, 2026*
+
+![Drawn stoves, serving tables, tables, chairs and plants in place of the blocks](03-artwork.png)
+
+The first artwork replaces the blocks.
+
+## 4. Cooking
+*December 27, 2026*
+
+![Two stoves with text above them: one dish is ready and the other is still cooking](04-stove-timers.png)
+
+Click a stove, choose a dish, and wait for it to be ready.

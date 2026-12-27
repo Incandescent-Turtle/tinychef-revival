@@ -14,9 +14,9 @@ So, here is Tiny Chef Revival: an unofficial fan remake of **Tiny Chef**, TinyCo
 
 ## Progress so far
 
-![A small isometric restaurant with stoves, serving tables, dining tables with chairs, and two plants](docs/progress.png)
+![A small isometric restaurant. One dish on the stoves is ready, and the other is still cooking](docs/progress/04-stove-timers.png)
 
-A room loaded from a file, with simple art of our own, panning and zooming. Nothing moves or cooks yet.
+You can click a stove, choose a dish and wait for it to cook. Next up is serving it. The [progress book](docs/progress/README.md) shows how the game has looked along the way.
 
 I intend to host a free-to-play, offline-friendly version of the game once it is finished. A website for this project will be set up, as well as an email list.
 
