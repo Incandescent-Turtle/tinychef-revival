@@ -4,7 +4,12 @@ import type { Events } from "../kernel/events";
 import type { Kitchen } from "../modules/Kitchen";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
-import { drawServingTableStatus, drawStoveStatus, updateServingTableStatus, updateStoveStatus } from "./drawStatus";
+import {
+  createServingTableLabel,
+  createStoveLabel,
+  updateServingTableLabel,
+  updateStoveLabel,
+} from "./furnitureLabels";
 import { loadImages } from "./loadImages";
 import type { Room } from "./room";
 import { tileToScreen } from "./tilePosition";
@@ -43,22 +48,24 @@ export async function createWorld(
   pixiApp.stage.addChild(viewport);
 
   for (const stove of room.furniture.filter(({ kind }) => kind === "stove")) {
-    const status = drawStoveStatus(stove, maxScale);
-    viewport.addChild(status);
-    pixiApp.ticker.add(() => updateStoveStatus(status, stove.id, kitchen));
+    const label = createStoveLabel(stove, maxScale);
+    viewport.addChild(label);
+    pixiApp.ticker.add(() => updateStoveLabel(label, stove.id, kitchen));
   }
   for (const servingTable of room.furniture.filter(({ kind }) => kind === "servingTable")) {
-    const status = drawServingTableStatus(servingTable, maxScale);
-    viewport.addChild(status);
-    pixiApp.ticker.add(() => updateServingTableStatus(status, servingTable.id, kitchen));
+    const label = createServingTableLabel(servingTable, maxScale);
+    viewport.addChild(label);
+    pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
   announceStoveClicks(viewport, room, events);
 
   addPanAndZoom(viewport);
   centerRoom(viewport, room);
   pixiApp.renderer.on("resize", (screenWidth, screenHeight) => {
+    // Keeps the player looking at the same place.
+    const { x, y } = viewport.center;
     viewport.resize(screenWidth, screenHeight);
-    centerRoom(viewport, room);
+    viewport.moveCenter(x, y);
   });
 }
 

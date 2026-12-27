@@ -29,11 +29,8 @@ export type KitchenResult = { ok: true } | { ok: false; message: string };
 
 /** One restaurant's kitchen: looks after what's on each stove and serving table. */
 export class Kitchen {
-  /** The dish on each stove, by stove id. A stove that isn't listed is empty. */
-  readonly dishesByStove: Record<string, DishOnStove> = {};
-  /** The food on each serving table, by serving table id. One that isn't listed is empty. */
-  readonly foodByServingTable: Record<string, FoodOnServingTable> = {};
-
+  private readonly dishes: Record<string, DishOnStove> = {};
+  private readonly food: Record<string, FoodOnServingTable> = {};
   private readonly recipes: Recipe[];
   private readonly servingTableIds: string[];
   private readonly events: Events;
@@ -44,6 +41,16 @@ export class Kitchen {
     this.events = events;
   }
 
+  /** The dish on each stove, by stove id. A stove that isn't listed is empty. */
+  get dishesByStove(): Readonly<Record<string, Readonly<DishOnStove>>> {
+    return this.dishes;
+  }
+
+  /** The food on each serving table, by serving table id. One that isn't listed is empty. */
+  get foodByServingTable(): Readonly<Record<string, Readonly<FoodOnServingTable>>> {
+    return this.food;
+  }
+
   getRecipe(recipeId: string): Recipe {
     const recipe = this.recipes.find(({ id }) => id === recipeId);
     if (!recipe) throw new Error(`There's no recipe with the id "${recipeId}"`);
@@ -51,17 +58,17 @@ export class Kitchen {
   }
 
   startCooking({ stoveId, recipeId, now }: { stoveId: string; recipeId: string; now: number }): KitchenResult {
-    if (this.dishesByStove[stoveId]) return { ok: false, message: "This stove is already in use" };
+    if (this.dishes[stoveId]) return { ok: false, message: "This stove is already in use" };
 
     const finishAt = now + this.getRecipe(recipeId).cookTime * 1000;
-    this.dishesByStove[stoveId] = { recipeId, finishAt, isReady: false };
+    this.dishes[stoveId] = { recipeId, finishAt, isReady: false };
     this.events.emit("cookStarted", { stoveId, recipeId, finishAt });
     return { ok: true };
   }
 
   /** Marks every dish whose time is up as ready. Call this regularly. */
   finishReadyDishes(now: number): void {
-    for (const [stoveId, dish] of Object.entries(this.dishesByStove)) {
+    for (const [stoveId, dish] of Object.entries(this.dishes)) {
       const justFinished = !dish.isReady && now >= dish.finishAt;
       if (justFinished) {
         dish.isReady = true;
@@ -71,8 +78,8 @@ export class Kitchen {
   }
 
   /** Moves a finished dish from its stove to a serving table. */
-  serveDish(stoveId: string): KitchenResult {
-    const dish = this.dishesByStove[stoveId];
+  serveDish({ stoveId }: { stoveId: string }): KitchenResult {
+    const dish = this.dishes[stoveId];
     if (!dish?.isReady) return { ok: false, message: "There's nothing ready on this stove" };
 
     const { recipeId } = dish;
@@ -80,17 +87,17 @@ export class Kitchen {
     if (!servingTableId) return { ok: false, message: "All your serving tables are full" };
 
     const { servings } = this.getRecipe(recipeId);
-    const servingsAlreadyThere = this.foodByServingTable[servingTableId]?.servings ?? 0;
-    this.foodByServingTable[servingTableId] = { recipeId, servings: servingsAlreadyThere + servings };
-    delete this.dishesByStove[stoveId];
+    const servingsAlreadyThere = this.food[servingTableId]?.servings ?? 0;
+    this.food[servingTableId] = { recipeId, servings: servingsAlreadyThere + servings };
+    delete this.dishes[stoveId];
     this.events.emit("dishServed", { recipeId, servings, servingTableId });
     return { ok: true };
   }
 
   /** Finds a serving table that already has this food, or else an empty one. */
   private findServingTableFor(recipeId: string): string | undefined {
-    const tableWithSameFood = this.servingTableIds.find((id) => this.foodByServingTable[id]?.recipeId === recipeId);
-    const emptyTable = this.servingTableIds.find((id) => !this.foodByServingTable[id]);
+    const tableWithSameFood = this.servingTableIds.find((id) => this.food[id]?.recipeId === recipeId);
+    const emptyTable = this.servingTableIds.find((id) => !this.food[id]);
     return tableWithSameFood ?? emptyTable;
   }
 }

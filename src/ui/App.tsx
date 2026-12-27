@@ -29,12 +29,13 @@ export function App({ recipes, kitchen, events }: AppProps) {
   }
 
   function cook(stoveId: string, recipeId: string) {
-    kitchen.startCooking({ stoveId, recipeId, now: Date.now() });
+    const result = kitchen.startCooking({ stoveId, recipeId, now: Date.now() });
     closeMenu();
+    if (!result.ok) setMessage(result.message);
   }
 
   function serve(stoveId: string) {
-    const result = kitchen.serveDish(stoveId);
+    const result = kitchen.serveDish({ stoveId });
     if (!result.ok) setMessage(result.message);
   }
 
