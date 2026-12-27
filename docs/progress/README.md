@@ -29,3 +29,10 @@ The first artwork replaces the blocks.
 ![Two stoves with text above them: one dish is ready and the other is still cooking](04-stove-timers.png)
 
 Click a stove, choose a dish, and wait for it to be ready.
+
+## 5. Serving
+*December 27, 2026*
+
+![Food on both serving tables, and a finished dish waiting on a stove](05-serving.png)
+
+Click a finished dish to put it on a serving table. The roast chicken is stuck on the stove because both tables are full.

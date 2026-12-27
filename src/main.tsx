@@ -4,16 +4,21 @@ import { loadJson } from "./kernel/loadJson";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
 import { App } from "./ui/App";
 import { createWorld } from "./world/createWorld";
+import type { Room } from "./world/room";
 import "./style.css";
 
+const STARTING_ROOM_URL = "packs/base/room.json";
 const RECIPES_URL = "packs/base/recipes.json";
 const STEPS_PER_SECOND = 10;
 
+const room = await loadJson<Room>(STARTING_ROOM_URL);
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
 const events = new Events();
-const kitchen = new Kitchen(recipes, events);
+const servingTables = room.furniture.filter(({ kind }) => kind === "servingTable");
+const servingTableIds = servingTables.map(({ id }) => id);
+const kitchen = new Kitchen(recipes, servingTableIds, events);
 
-await createWorld(getElement("world"), kitchen, events);
+await createWorld(getElement("world"), room, kitchen, events);
 render(<App recipes={recipes} kitchen={kitchen} events={events} />, getElement("ui"));
 
 setInterval(() => kitchen.finishReadyDishes(Date.now()), 1000 / STEPS_PER_SECOND);

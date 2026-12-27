@@ -15,7 +15,7 @@ export function RecipeMenu({ recipes, onChoose, onClose }: RecipeMenuProps) {
   useEffect(() => dialog.current?.showModal(), []);
 
   return (
-    <dialog ref={dialog} class="recipe-menu" onClose={onClose}>
+    <dialog ref={dialog} class="menu" onClose={onClose}>
       <h2>Choose a dish</h2>
       {recipes.map((recipe) => (
         <button key={recipe.id} onClick={() => onChoose(recipe.id)}>

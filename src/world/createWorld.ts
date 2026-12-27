@@ -1,23 +1,26 @@
 import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
 import type { Events } from "../kernel/events";
-import { loadJson } from "../kernel/loadJson";
 import type { Kitchen } from "../modules/Kitchen";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
-import { drawStoveStatus, updateStoveStatus } from "./drawStoveStatus";
+import { drawServingTableStatus, drawStoveStatus, updateServingTableStatus, updateStoveStatus } from "./drawStatus";
 import { loadImages } from "./loadImages";
 import type { Room } from "./room";
 import { tileToScreen } from "./tilePosition";
 
-const STARTING_ROOM_URL = "packs/base/room.json";
 const IMAGE_MANIFEST_URL = "packs/base/assets/manifest.json";
 const BACKGROUND_COLOR = "#f6e7cf";
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2;
 
 /** Starts PixiJS inside the given element and draws the restaurant. */
-export async function createWorld(element: HTMLElement, kitchen: Kitchen, events: Events): Promise<void> {
+export async function createWorld(
+  element: HTMLElement,
+  room: Room,
+  kitchen: Kitchen,
+  events: Events,
+): Promise<void> {
   const pixiApp = new Application();
   await pixiApp.init({
     background: BACKGROUND_COLOR,
@@ -29,7 +32,6 @@ export async function createWorld(element: HTMLElement, kitchen: Kitchen, events
   });
   element.append(pixiApp.canvas);
 
-  const room = await loadJson<Room>(STARTING_ROOM_URL);
   // The most that images and text get enlarged on this screen.
   const maxScale = MAX_ZOOM * window.devicePixelRatio;
   await loadImages(IMAGE_MANIFEST_URL, maxScale);
@@ -44,6 +46,11 @@ export async function createWorld(element: HTMLElement, kitchen: Kitchen, events
     const status = drawStoveStatus(stove, maxScale);
     viewport.addChild(status);
     pixiApp.ticker.add(() => updateStoveStatus(status, stove.id, kitchen));
+  }
+  for (const servingTable of room.furniture.filter(({ kind }) => kind === "servingTable")) {
+    const status = drawServingTableStatus(servingTable, maxScale);
+    viewport.addChild(status);
+    pixiApp.ticker.add(() => updateServingTableStatus(status, servingTable.id, kitchen));
   }
   announceStoveClicks(viewport, room, events);
 

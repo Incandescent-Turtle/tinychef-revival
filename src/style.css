@@ -17,7 +17,7 @@ body {
   pointer-events: none;
 }
 
-.recipe-menu {
+.menu {
   pointer-events: auto;
   width: 300px;
   padding: 20px;
@@ -27,12 +27,17 @@ body {
   color: #3b2f2f;
 }
 
-.recipe-menu h2 {
+.menu p {
+  margin: 0;
+  text-align: center;
+}
+
+.menu h2 {
   margin: 0 0 12px;
   font-size: 20px;
 }
 
-.recipe-menu button {
+.menu button {
   display: flex;
   justify-content: space-between;
   width: 100%;
@@ -46,11 +51,11 @@ body {
   cursor: pointer;
 }
 
-.recipe-menu button:hover {
+.menu button:hover {
   background: #eabf88;
 }
 
-.recipe-menu .close {
+.menu .close {
   justify-content: center;
   background: none;
 }
