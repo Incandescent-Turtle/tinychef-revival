@@ -7,24 +7,35 @@
 - **Drawing the room**: the floor, furniture as coloured blocks, panning and zooming. The room comes from a JSON file, the first small piece of a pack.
 - **Images by id**: furniture uses its image, or a coloured block when there isn't one.
 
-## Next
-1. **Let a second pack override the first**: the start of modding.
-2. **Decorate**: drag furniture around, snapped to the grid, and show whether it fits.
-3. **The core** (`architecture.md`): events, services with wrapping, the module loader, the clock and repeatable random numbers. Tested with the `economy` module and the bank cap mod.
-4. **Vertical slice**: one stove, one recipe, one customer and one waiter, then the full loop of cooking, serving and earning.
-5. **The rest of the base game**, for one restaurant: recipes, cookbooks, furniture, shop, expansions, popularity, tutorial, saves and news board.
-6. **A first full mod**, homework earns coins, to prove that mods and mod screens work.
-7. **Installable web app**, hosting and cloud saves.
-8. **Art and sound** of our own.
-9. **Modding tools**: a developer kit and command line.
-10. **Public site.**
+## Next: first playable
+A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a customer eats it and pays.
+
+1. **Cook a dish**: click a stove, choose from a few recipes, and watch the timer.
+2. **Serve it**: click the finished dish to move it to a serving table.
+3. **Coins**: a counter, and dishes cost coins to cook.
+4. **Customers**: they walk in, sit down, eat, pay and leave.
+5. **Save** in the browser, and carry on after a refresh.
+
+Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
+
+Not in it: waiters, levels, XP, stars, spoiling, popularity, Chef Bucks, the shop, moving furniture, mods.
+
+## After that
+1. **The rest of the core loop**: waiters, levels and XP, cookbooks and stars, spoiling, and popularity.
+2. **Shop and decorating**: buy furniture, move it around, and expand the room.
+3. **Modding** (`modding.md`): packs that override each other, wrapping functions, and loading mods. Tested with the bank cap mod and homework earns coins.
+4. **The rest of the base game**, for one restaurant: Chef Bucks, tutorial and news board.
+5. **Installable web app**, hosting and cloud saves.
+6. **Art and sound** of our own.
+7. **Modding tools**: a developer kit and command line.
+8. **Public site.**
 
 ## Left for later
 Small things skipped while building, so they aren't forgotten. Remove each one when it's done.
 - **Double-click to zoom** (`08-ui-flow.md`).
 - **Trying it on a real phone**: dragging and pinching have only been tested with simulated touch.
 - **Walls and the door** (`05-restaurant.md`): the room is only a floor so far.
-- **Text by key** (`architecture.md`): add it with the first menu.
+- **Text by key** (`architecture.md`): the first menus use plain English. Switch before adding a second language or text mods.
 - **Checking pack files for mistakes**: a misspelled furniture kind leaves the page blank. Needed before other people make mods.
 - **Loading dish images only when needed** (`architecture.md`): everything loads at the start for now.
 - **A browser tab icon.**

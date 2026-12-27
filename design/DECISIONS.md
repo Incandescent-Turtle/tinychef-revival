@@ -19,7 +19,7 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 - (b) add them all permanently
 - (c) make them purchasable
 
-**D33. Shipping the game's content.** The design pages describe the recipe, furniture, cookbook and level tables but don't include them in full. Not needed for the vertical slice, which uses a handful of rows.
+**D33. Shipping the game's content.** The design pages describe the recipe, furniture, cookbook and level tables but don't include them in full. Not needed for the first playable version, which uses a handful of rows.
 - (a) publish the original values as the base data pack
 - (b) ship our own values, tuned to play like the original
 - (c) ship our own values, and let players load original values they supply themselves
