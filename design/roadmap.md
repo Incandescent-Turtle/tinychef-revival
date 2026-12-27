@@ -12,11 +12,12 @@
 - **Restaurant module**: owns the room and its furniture, and pairs each chair with the table it faces.
 - **Pathfinding**: the shortest way between two tiles, around the furniture.
 - **People**: what customers and waiters share: walking along a path, and thinking once a second.
+- **Customers arrive**: they come in at the door, choose a seat and sit down. Two for now, the original's minimum.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Customers arrive**: they come in at the door, choose a seat and sit down.
+1. **Smooth walking**: glide between steps instead of jumping, and decide what people do while the browser tab is hidden.
 2. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
 3. **Waiters arrive**: they come in and stand near the serving tables.
 4. **Waiters deliver**: they carry a portion to a seated customer.
@@ -52,10 +53,12 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **An interface for each module** (`modding.md`), listing what a replacement must offer, and one each for customers and waiters. Wait for the modding step, because the lists will keep changing until then.
 - **Faster pathfinding for big rooms**: fast enough up to about 30x30. If bigger rooms turn out slow, first remember which tiles have furniture, then switch the search to A*, and then remember whole routes until the furniture moves.
 - **Drawing furniture facing other ways** (`05-restaurant.md`): chairs have an angle, but there's only one chair image, and it faces the next column.
+- **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
 - **A browser tab icon.**
 
 ## Later
 - **More of the original**: neighborhoods (D2), the Academy (D1, D32), the prize wheel and the mystery box (D4).
 - **Core mod pack**: official mods with alternative mechanics and extra content that don't belong in the faithful base game. Candidates are the prep mini-game (D6), bigger Chef Bucks payouts (D10) and perhaps the bucks-to-coins exchange (D11).
 - **More dishes**: perhaps recipes that were removed before 1.6.6, and new ones of our own, with our own art.
+- **Several doors**: custom restaurants can have more than one, each with a weight for how often customers use it. The original only ever had 1.
 - **The ultimate guide**: a full walkthrough of the game with screenshots, covering XP and levels (with a graph of both XP curves), every cookbook with its dishes, star requirement and how it unlocks, every neighborhood, recipes, furniture, staff, expansions and the Academy.

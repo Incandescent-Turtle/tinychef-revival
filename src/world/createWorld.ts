@@ -1,8 +1,10 @@
 import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
 import type { Events } from "../kernel/events";
+import type { CustomerManager } from "../modules/CustomerManager";
 import type { Kitchen } from "../modules/Kitchen";
 import type { Restaurant } from "../modules/Restaurant";
+import { createCustomerDrawing, updateCustomerDrawing } from "./drawCustomer";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
 import {
@@ -24,6 +26,7 @@ export async function createWorld(
   element: HTMLElement,
   restaurant: Restaurant,
   kitchen: Kitchen,
+  customers: CustomerManager,
   events: Events,
 ): Promise<void> {
   const pixiApp = new Application();
@@ -44,7 +47,9 @@ export async function createWorld(
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
   viewport.addChild(drawFloor(restaurant.columns, restaurant.rows));
-  viewport.addChild(drawFurniture(restaurant.furniture));
+  // People go in the same layer, so they can walk in front of furniture and behind it.
+  const furnitureAndPeople = drawFurniture(restaurant.furniture);
+  viewport.addChild(furnitureAndPeople);
   pixiApp.stage.addChild(viewport);
 
   for (const stove of restaurant.getFurnitureOfKind("stove")) {
@@ -57,6 +62,13 @@ export async function createWorld(
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
+  events.on("customerArrived", ({ customerId }) => {
+    const customer = customers.list.find(({ id }) => id === customerId);
+    if (!customer) return;
+    const drawing = createCustomerDrawing();
+    furnitureAndPeople.addChild(drawing.container);
+    pixiApp.ticker.add(() => updateCustomerDrawing(drawing, customer));
+  });
   announceStoveClicks(viewport, restaurant, events);
 
   addPanAndZoom(viewport);

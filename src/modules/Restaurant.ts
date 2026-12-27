@@ -1,9 +1,17 @@
 import { findShortestPath, type Tile } from "../kernel/findShortestPath";
+import type { Position } from "./Person";
 
 export interface Room {
   columns: number;
   rows: number;
+  door: Door;
   furniture: Furniture[];
+}
+
+/** Where people stand just outside and just inside the door. */
+export interface Door {
+  outside: Position;
+  inside: Tile;
 }
 
 export interface Furniture {
@@ -32,12 +40,14 @@ const STEP_FORWARD: Record<Angle, { column: number; row: number }> = {
 export class Restaurant {
   readonly columns: number;
   readonly rows: number;
+  readonly door: Readonly<Door>;
   private readonly items: Furniture[];
   private readonly tableIds: Record<string, string>;
 
   constructor(room: Room) {
     this.columns = room.columns;
     this.rows = room.rows;
+    this.door = room.door;
     this.items = room.furniture;
     this.tableIds = this.pairChairsWithTables();
   }

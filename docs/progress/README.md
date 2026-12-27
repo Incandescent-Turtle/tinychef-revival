@@ -43,3 +43,10 @@ Click a finished dish to put it on a serving table. The roast chicken is stuck o
 ![A coin counter showing 925, and a dish cooking on each stove](06-coins.png)
 
 Dishes cost coins now. The soup and the chicken took 75 of the 1,000 you start with.
+
+## 7. Customers
+*December 27, 2026*
+
+![Two customers sitting at tables, and a dish cooking on a stove](07-customers.png)
+
+Customers walk in and choose a seat. They'll be waiting a while, because there are no waiters yet.

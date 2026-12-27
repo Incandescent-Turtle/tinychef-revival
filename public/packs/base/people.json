@@ -1,0 +1,6 @@
+{
+  "walkSpeed": 1.7,
+  "thinkInterval": 1,
+  "arrivalInterval": 1,
+  "minPeople": 2
+}

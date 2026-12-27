@@ -102,7 +102,7 @@ Bundled rows (superseded by the live table): 7x8 1000/10 L3; 8x8 2000/20 L5; 8x9
 | `popularityBonusPerMeal` | 0.9 | gain per paid meal (x 50 / peopleCap) |
 | `popularityLossForGiveUp` | 1.0 | loss per give-up (x 50 / peopleCap) |
 | `averageVisitTime` | 30.0 (live; bundled 24) | offline model: s per chair per customer |
-| `restaurantAIInterval` | 1.0 | wired to the AI tick `[proposed]` (the original hardcoded 1.0 s) |
+| `restaurantAIInterval` | 1.0 | called `thinkInterval` in our pack; wired to the AI tick `[proposed]` (the original hardcoded 1.0 s) |
 
 Config-only keys: `spoilTimeScaleFactor` 2.0, `minSpoilTimeSeconds` 3600 `[original, live]`; `minPeople` 2 and `jingleInterval` 5 are absent from the live config too, so the code fallbacks apply; `Server.UtcTimeStamp` (use the device clock offline `[proposed]`).
 Hardcoded original constants (popularity cap 100 and start 10, tile 80x40, door geometry, others) become extra keys here with the original numbers as defaults `[proposed]`; list them in the owning pages.

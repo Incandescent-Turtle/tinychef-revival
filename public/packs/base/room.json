@@ -1,6 +1,10 @@
 {
   "columns": 6,
   "rows": 8,
+  "door": {
+    "outside": { "column": 0, "row": 1.5 },
+    "inside": { "column": 1, "row": 2 }
+  },
   "furniture": [
     { "id": "stove1", "kind": "stove", "column": 2, "row": 2 },
     { "id": "stove2", "kind": "stove", "column": 3, "row": 1 },
