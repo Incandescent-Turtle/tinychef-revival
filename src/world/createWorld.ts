@@ -1,9 +1,13 @@
 import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
+import type { Events } from "../kernel/events";
+import { loadJson } from "../kernel/loadJson";
+import type { Kitchen } from "../modules/Kitchen";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
+import { drawStoveStatus, updateStoveStatus } from "./drawStoveStatus";
 import { loadImages } from "./loadImages";
-import { loadRoom, type Room } from "./room";
+import type { Room } from "./room";
 import { tileToScreen } from "./tilePosition";
 
 const STARTING_ROOM_URL = "packs/base/room.json";
@@ -13,7 +17,7 @@ const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2;
 
 /** Starts PixiJS inside the given element and draws the restaurant. */
-export async function createWorld(element: HTMLElement): Promise<void> {
+export async function createWorld(element: HTMLElement, kitchen: Kitchen, events: Events): Promise<void> {
   const pixiApp = new Application();
   await pixiApp.init({
     background: BACKGROUND_COLOR,
@@ -25,8 +29,10 @@ export async function createWorld(element: HTMLElement): Promise<void> {
   });
   element.append(pixiApp.canvas);
 
-  const room = await loadRoom(STARTING_ROOM_URL);
-  await loadImages(IMAGE_MANIFEST_URL, MAX_ZOOM * window.devicePixelRatio);
+  const room = await loadJson<Room>(STARTING_ROOM_URL);
+  // The most that images and text get enlarged on this screen.
+  const maxScale = MAX_ZOOM * window.devicePixelRatio;
+  await loadImages(IMAGE_MANIFEST_URL, maxScale);
 
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
@@ -34,11 +40,26 @@ export async function createWorld(element: HTMLElement): Promise<void> {
   viewport.addChild(drawFurniture(room.furniture));
   pixiApp.stage.addChild(viewport);
 
+  for (const stove of room.furniture.filter(({ kind }) => kind === "stove")) {
+    const status = drawStoveStatus(stove, maxScale);
+    viewport.addChild(status);
+    pixiApp.ticker.add(() => updateStoveStatus(status, stove.id, kitchen));
+  }
+  announceStoveClicks(viewport, room, events);
+
   addPanAndZoom(viewport);
   centerRoom(viewport, room);
   pixiApp.renderer.on("resize", (screenWidth, screenHeight) => {
     viewport.resize(screenWidth, screenHeight);
     centerRoom(viewport, room);
+  });
+}
+
+function announceStoveClicks(viewport: Viewport, room: Room, events: Events): void {
+  // "clicked" doesn't fire when the player was dragging the room around.
+  viewport.on("clicked", ({ event }) => {
+    const item = room.furniture.find(({ id }) => id === event.target.label);
+    if (item?.kind === "stove") events.emit("stoveClicked", { stoveId: item.id });
   });
 }
 

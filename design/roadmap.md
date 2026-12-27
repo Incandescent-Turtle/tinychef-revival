@@ -6,15 +6,15 @@
 - **Project setup**: the tools, and a page that runs.
 - **Drawing the room**: the floor, furniture as coloured blocks, panning and zooming. The room comes from a JSON file, the first small piece of a pack.
 - **Images by id**: furniture uses its image, or a coloured block when there isn't one.
+- **Cooking a dish**: click a stove, choose from a few recipes, and watch the timer.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a customer eats it and pays.
 
-1. **Cook a dish**: click a stove, choose from a few recipes, and watch the timer.
-2. **Serve it**: click the finished dish to move it to a serving table.
-3. **Coins**: a counter, and dishes cost coins to cook.
-4. **Customers**: they walk in, sit down, eat, pay and leave.
-5. **Save** in the browser, and carry on after a refresh.
+1. **Serve it**: click the finished dish to move it to a serving table.
+2. **Coins**: a counter, and dishes cost coins to cook.
+3. **Customers**: they walk in, sit down, eat, pay and leave.
+4. **Save** in the browser, and carry on after a refresh.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 

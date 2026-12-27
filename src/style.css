@@ -12,11 +12,45 @@ body {
   inset: 0;
 }
 
-/* The UI sits on top of the restaurant, but only its controls catch clicks. */
+/* The UI sits on top of the restaurant, but only its menus catch clicks. */
 #ui {
   pointer-events: none;
 }
 
-#ui button {
+.recipe-menu {
   pointer-events: auto;
+  width: 300px;
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  background: #fffaf0;
+  color: #3b2f2f;
+}
+
+.recipe-menu h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.recipe-menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #f2d0a4;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.recipe-menu button:hover {
+  background: #eabf88;
+}
+
+.recipe-menu .close {
+  justify-content: center;
+  background: none;
 }

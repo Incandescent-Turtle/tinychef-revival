@@ -25,6 +25,9 @@ export function drawFurniture(furniture: Furniture[]): Container {
     drawing.position.set(position.x, position.y);
     // Furniture lower on the screen is closer to us, so it covers what's behind it.
     drawing.zIndex = position.y;
+    // So we can tell which item was clicked.
+    drawing.label = item.id;
+    drawing.eventMode = "static";
     layer.addChild(drawing);
   }
   return layer;

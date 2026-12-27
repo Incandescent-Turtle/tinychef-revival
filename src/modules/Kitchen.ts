@@ -34,13 +34,16 @@ export class Kitchen {
     this.events = events;
   }
 
+  getRecipe(recipeId: string): Recipe {
+    const recipe = this.recipes.find(({ id }) => id === recipeId);
+    if (!recipe) throw new Error(`There's no recipe with the id "${recipeId}"`);
+    return recipe;
+  }
+
   startCooking({ stoveId, recipeId, now }: { stoveId: string; recipeId: string; now: number }): StartCookingResult {
     if (this.dishesByStove[stoveId]) return { ok: false, message: "This stove is already in use" };
 
-    const recipe = this.recipes.find(({ id }) => id === recipeId);
-    if (!recipe) throw new Error(`There's no recipe with the id "${recipeId}"`);
-
-    const finishAt = now + recipe.cookTime * 1000;
+    const finishAt = now + this.getRecipe(recipeId).cookTime * 1000;
     this.dishesByStove[stoveId] = { recipeId, finishAt, isReady: false };
     this.events.emit("cookStarted", { stoveId, recipeId, finishAt });
     return { ok: true };

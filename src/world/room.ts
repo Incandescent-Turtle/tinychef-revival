@@ -13,9 +13,3 @@ export interface Furniture {
 }
 
 export type FurnitureKind = "stove" | "servingTable" | "table" | "chair" | "plant";
-
-export async function loadRoom(url: string): Promise<Room> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Couldn't load the room from ${url} (${response.status})`);
-  return response.json();
-}

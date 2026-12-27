@@ -1,5 +1,6 @@
 /** Every event in the game, and what each one carries. */
 export interface GameEvents {
+  stoveClicked: { stoveId: string };
   cookStarted: { stoveId: string; recipeId: string; finishAt: number };
   cookFinished: { stoveId: string; recipeId: string };
 }
@@ -10,6 +11,7 @@ type Listener<Name extends EventName> = (event: GameEvents[Name]) => void;
 /** Lets one part of the game announce that something happened, and other parts react. */
 export class Events {
   private readonly listeners: { [Name in EventName]: Listener<Name>[] } = {
+    stoveClicked: [],
     cookStarted: [],
     cookFinished: [],
   };
