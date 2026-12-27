@@ -18,9 +18,20 @@ The [`design/`](design/00-overview.md) folder explains how the game should work,
 - [Cooking](design/03-cooking.md), [customers and staff](design/04-customers-staff.md), [economy](design/02-economy.md) and [the restaurant](design/05-restaurant.md): the core systems
 - [Decisions](design/DECISIONS.md): what has been settled, and what's still open
 
-The rest of the pages are listed in the [overview](design/00-overview.md#5-index-of-design-pages). The game code will go in `src/`.
+The rest of the pages are listed in the [overview](design/00-overview.md#5-index-of-design-pages). The game code is in `src/`.
 
 These specs were written with the help of AI tools (Claude), based on research into the original game. I make the design decisions and review the work, but there may still be mistakes. The code and architecture are new; this is a remake from scratch, not a port of the original code (and thus, I may miss things or implement them a little differently)
+
+## Running it
+
+You'll need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```
+npm install
+npm run dev
+```
+
+`npm test` runs the tests, and `npm run build` makes the version that gets hosted.
 
 ## Contributing
 

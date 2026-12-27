@@ -1,11 +1,11 @@
 # Instructions for AI agents
 
-Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable) of a 2010 iOS restaurant game. The design is in `design/`; the game code will go in `src/`.
+Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable) of a 2010 iOS restaurant game. The design is in `design/`; the game code is in `src/`.
 
 ## Working here
 
 - Start at `design/00-overview.md`, then read only the pages your task needs.
-- Check `design/roadmap.md` for status. Don't write game code until the spec review is done.
+- Check `design/roadmap.md` for status, and build one step at a time.
 - Build from `design/` only. If a fact about the original is missing, mark it `[unknown]` and ask a maintainer; don't look for it in original game files.
 - Decisions belong to the maintainers. Add new questions to the open list in `design/DECISIONS.md`.
 

@@ -1,0 +1,22 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+#world,
+#ui {
+  position: fixed;
+  inset: 0;
+}
+
+/* The UI sits on top of the restaurant, but only its controls catch clicks. */
+#ui {
+  pointer-events: none;
+}
+
+#ui button {
+  pointer-events: auto;
+}
