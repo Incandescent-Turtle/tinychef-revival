@@ -97,7 +97,7 @@ Seven beats from the 1.6.2 images [original]: 1 Welcome (OK); 2 tap the finished
 | Pan/zoom | left-drag on empty ground pans, wheel/pinch zooms (clamped 0.5x-2x), double-click toggles zoom; pan clamped to restaurant bounds |
 
 ## 8. Text
-All UI text in a string table (`strings.<locale>.json`, keys like `ui.levelup.title`); engine renders text over generic frames (no baked text); numbers locale-formatted; plurals and time formats in one place. The original has no game string table (only 70 ShareKit strings). [proposed; original]
+All text in string tables, one file per language in each pack (`strings/<locale>.json`, keys like `ui.levelup.title`; rules in `architecture.md`); engine renders text over generic frames (no baked text); numbers locale-formatted; plurals and time formats in one place. The original has no game string table (only 70 ShareKit strings). [proposed; original]
 
 ## 9. Scope tiers [proposed]
 | Tier | Screens |

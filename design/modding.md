@@ -97,6 +97,9 @@ The same shape does all three jobs:
 - `ctx` holds the mod's own saved data (`state`), its settings (`config`) and a logger.
 - The last argument is the priority: higher runs first. Ties are settled by load order, so the result is always the same.
 - `wrap` returns a function that removes the wrapper again.
+- If your wrapper crashes after calling `next`, that result is kept, so the original never runs twice.
+
+Messages can be plain text, as here, or a text key that can be translated: `{ key: "bank-cap.reached" }`, with the words in the mod's `strings/en.json`.
 
 ### 4. Replace a function or a module
 
@@ -179,7 +182,7 @@ A code mod can also replace a whole screen.
 - A wrapper or listener that fails is skipped and logged, and the game carries on.
 - Events can set each other off, but only a limited number of times in a row, so mods can't loop forever.
 - Developer mode shows every mod that touched a call, in order.
-- Turning a mod off removes everything it added. Its saved data is kept in case it comes back.
+- Turning a mod on or off saves the game and reloads it. A mod that's off adds nothing, and its saved data is kept in case it comes back.
 
 ## Examples
 
@@ -247,7 +250,7 @@ Built once the game is playable and hosted: a starter template, the example mods
 - Modders write TypeScript or JavaScript and compile it themselves. The game only loads JavaScript.
 - The toolkit provides types and documentation for everything a mod can use.
 - Mods can be tested without opening the game, which also lets AI coding agents write and check them. The starter template includes `CLAUDE.md` and `AGENTS.md` instructions for them.
-- While developing, a mod can reload without restarting the game. For that, each code mod returns a `dispose` function that cleans up after it.
+- While developing, saving a file reloads the game with the new version of the mod. Reloading a mod without restarting the game may come later.
 - Desktop players can install a mod by dropping its folder into the mods folder.
 
 ## Core mod pack

@@ -61,3 +61,9 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D35 | How it's drawn | PixiJS for the restaurant; web UI for menus, popups and counters. |
 | D36 | Save files | One active save. The whole game exports to a single file, and players can swap, back up or edit those files freely. |
 | D37 | Tools | TypeScript, Vite, Vitest, PixiJS and Preact. |
+| D38 | Time | The simulation runs in fixed steps, 10 per second. Time away uses formulas, not replayed steps. |
+| D39 | Module data | Plain JSON. Anyone can read it; only the module that owns it changes it. |
+| D40 | Safe changes | Spending has one path, so a mod's checks can't be skipped. Anything with several steps checks everything before it changes anything. |
+| D41 | Text | Always looked up by key, with one file per language in each pack. Mods may use plain text. |
+| D42 | Packs | One pack can hold values, text and assets. Missing assets show a labelled block. |
+| D43 | Turning mods on or off | Saves and reloads the game. |

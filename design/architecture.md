@@ -33,7 +33,7 @@ The player does something, and the UI asks a module to do it. The module decides
 The small core that everything runs on:
 - **Loader**: reads each module's or mod's description, checks what it needs and starts them in order.
 - **Events and services**: how modules talk to each other (below).
-- **Clock**: real time, plus fast-forward for time away.
+- **Clock**: fixed steps and real time (see "Time").
 - **Random numbers** that can be repeated from a seed, so tests give the same result every time.
 - **Data packs** (`01-data-formats.md`) and **saves** (`07-saves.md`). The kernel does the saving, but each module decides what goes in its section, and where saves are stored can be swapped.
 
@@ -43,13 +43,16 @@ The small core that everything runs on:
 
 ```ts
 economy.canBuy({ cost: 50, currency: "coins" })
-// { ok: false, reason: "coins", message: "..." }
+// { ok: false, reason: "coins",
+//   message: { key: "economy.notEnough", params: { currency: "coins" } } }
 
 economy.earn({ amount: 25, source: "customer" })
 // the source says where the coins came from
 ```
 
 Every service function takes one object with named values. That's what wrappers receive as `args`, and what JSON rules read as `args.cost`.
+
+**Refusals carry a text key**, not a sentence, and the UI turns it into words (see "Text and assets").
 
 Services have versions (`economy@1`), so a mod can say which one it was written for.
 
@@ -60,10 +63,50 @@ Services have versions (`economy@1`), so a mod can say which one it was written 
 - Service functions are called through the registry, which runs any wrappers in order. Each one gets `(args, next, ctx)`.
 - Order is by priority, then load order, so it's always the same.
 - Only one mod may replace a given function or module.
-- A wrapper that fails is skipped and logged.
-- Every wrapper and listener can be removed again, so a mod can be turned off cleanly.
+- A wrapper that fails is skipped and logged. If it had already called `next`, that result is kept, so the original never runs twice.
+- Turning a mod on or off saves the game and reloads it, so nothing has to be unhooked while the game runs.
 
 Modules never import each other's internals.
+
+## Data: anyone can read it, only its owner changes it (D39)
+
+Each module keeps its data as plain JSON, so saving just means writing it out. The UI, mods and JSON rules can read any of it, such as `economy.coins`. Only the module that owns it can change it.
+
+## Changing things safely (D40)
+
+- **One path for spending.** `economy.spend` always asks `canBuy` first, through the registry, then announces `beforeSpend`, and only then takes the coins. A mod that wraps `canBuy` can't be bypassed.
+- **Check first, change last.** Something with several steps, like buying a stove, makes every check before it changes anything, so it never stops halfway.
+
+## Time (D38)
+
+- The simulation runs in fixed steps, 10 per second. The drawing smooths the movement in between. The same start and the same inputs always give the same result.
+- Timers, such as a dish cooking, store the real time they finish (`07-saves.md`).
+- Time away is worked out with the formulas in `07-saves.md`, not by replaying every step.
+
+## Text and assets (D41, D42)
+
+A pack is a folder that can hold any mix of values, text and assets. The base game is the first pack; mods, languages and art styles stack on top, and later packs win.
+
+```
+my-pack/
+  pack.json
+  config/Recipes.json      values
+  strings/en.json          text
+  assets/manifest.json     asset ids and their files
+  assets/dishes/...
+```
+
+**Text**
+- Code uses keys, never sentences: `t("ui.levelup.title", { level: 5 })`.
+- Content gets its keys from its id. Garlic Bread's name is `recipe.garlicbread.name`, so a language pack can translate it without touching the recipe.
+- Mods can also write plain text. It works, but can't be translated.
+- Missing text falls back to the plain text in the data, if there is any, then English, then the key itself.
+- Plurals and number formats use what's built into the browser, not a library.
+
+**Assets**
+- Code uses asset ids, never file names (`09-audio-art.md`).
+- A missing asset shows a labelled coloured block, so the game runs before the art exists.
+- The UI, the room and people load up front. Dish art loads when it's first needed.
 
 ## Mods: technical details
 

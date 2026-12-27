@@ -5,15 +5,18 @@
 - **Spec**: how each system works (the pages in this folder).
 
 ## Next
-1. **Review the spec.** No game code is written until this is done.
-2. **Review the architecture** (`architecture.md`), then build a small tested prototype of its core: events, services with wrapping, the module loader, the clock and repeatable random numbers.
-3. **Vertical slice**: one stove, one recipe, one customer and one waiter with placeholder art, then the full loop of cooking, serving and earning.
-4. **The rest of the base game**, for one restaurant: recipes, cookbooks, furniture, shop, expansions, popularity, tutorial, saves and news board.
-5. **A first full mod**, homework earns coins, to prove that mods and mod screens work.
-6. **Installable web app**, hosting and cloud saves.
-7. **Art and sound** of our own.
-8. **Modding tools**: a developer kit and command line.
-9. **Public site.**
+1. **Project setup**: the tools, and an empty page that runs.
+2. **Pack loader**: values, text and assets, with fallbacks and tests.
+3. **Draw a room** from the base pack with placeholder blocks, with panning and zooming. A tiny second pack proves that text and images can be swapped.
+4. **Decorate**: drag furniture around, snapped to the grid, and show whether it fits.
+5. **The core** (`architecture.md`): events, services with wrapping, the module loader, the clock and repeatable random numbers. Tested with the `economy` module and the bank cap mod.
+6. **Vertical slice**: one stove, one recipe, one customer and one waiter, then the full loop of cooking, serving and earning.
+7. **The rest of the base game**, for one restaurant: recipes, cookbooks, furniture, shop, expansions, popularity, tutorial, saves and news board.
+8. **A first full mod**, homework earns coins, to prove that mods and mod screens work.
+9. **Installable web app**, hosting and cloud saves.
+10. **Art and sound** of our own.
+11. **Modding tools**: a developer kit and command line.
+12. **Public site.**
 
 ## Later
 - **More of the original**: neighborhoods (D2), the Academy (D1, D32), the prize wheel and the mystery box (D4).

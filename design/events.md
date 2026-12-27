@@ -36,6 +36,7 @@ game.events.emit("dishServed", { recipeId, servings, tableId });
 // Announcing a before event
 const { cancelled, reason } = game.events.emitBefore("beforeSpend", { amount, currency });
 if (cancelled) return { ok: false, reason: "cancelled", message: reason };
+// reason is a text key or plain text (see architecture.md, "Text and assets")
 ```
 
 ## Rules

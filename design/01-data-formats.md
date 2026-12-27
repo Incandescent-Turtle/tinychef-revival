@@ -18,7 +18,7 @@ Baseline: the original game, build 1.6.6; bundled tables are identical in 1.6.2 
 Config set = tree of dictionaries. Layers merge in order, lowest to highest: dictionaries merge recursively; any other value (arrays included) replaces; after merging, keys whose value is `""` or null are removed. Null/"" is how a layer deletes a key.
 
 ### 2.2 Pack layout (D18)
-A pack is a folder: `pack.json` (id, name, source build tags, license, `requires`, `order`, optional `adhoc`, optional `updates`) plus `config/` JSON files named after the config key, as in the original. Reason: mirrors the original's three config layers, so cached config converts mechanically.
+A pack is a folder: `pack.json` (id, name, source build tags, license, `requires`, `order`, optional `adhoc`, optional `updates`) plus `config/` JSON files named after the config key, as in the original. A pack can also hold `strings/` (text, page 08 §8) and `assets/` (page 09 §4). Reason: mirrors the original's three config layers, so cached config converts mechanically.
 1. Files in `config/`, applied in the `order` list; later wins.
 2. Inline `adhoc: { "<file name>": {...} }` replaces that file's content (small tweaks, events).
 3. Updates `updates: [ {...}, ... ]` apply first (lowest priority) and are persisted with the save so an event pack can leave data behind; a `cursor` integer in the save records the last applied update.
