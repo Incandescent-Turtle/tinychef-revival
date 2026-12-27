@@ -5,7 +5,7 @@ Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable
 ## Working here
 
 - Start at `design/00-overview.md`, then read only the pages your task needs.
-- Check `design/roadmap.md` for status, and build one step at a time.
+- Check `design/roadmap.md` for status, and build one step at a time. If you skip part of a feature, add it to "Left for later" there.
 - Build from `design/` only. If a fact about the original is missing, mark it `[unknown]` and ask a maintainer; don't look for it in original game files.
 - Decisions belong to the maintainers. Add new questions to the open list in `design/DECISIONS.md`.
 
@@ -22,6 +22,7 @@ Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable
 
 Code must be easy to read, not just work. Longer is fine if it's clearer.
 
+- Before writing something general-purpose by hand, check whether our tools or a well-kept library already do it. The game's own rules are ours to write.
 - Names say what a thing is or does, and one word means one thing everywhere.
 - Each function does one job.
 - Prefer plain loops and named steps over clever one-liners, such as `reduce` or nested spreads.

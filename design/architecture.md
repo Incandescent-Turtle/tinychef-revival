@@ -123,7 +123,7 @@ my-pack/
 | Language | TypeScript |
 | Running and building | Vite |
 | Tests | Vitest |
-| Restaurant | PixiJS |
+| Restaurant | PixiJS, with pixi-viewport for panning and zooming |
 | Menus and popups | Preact |
 
 ## Platform
