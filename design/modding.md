@@ -111,7 +111,7 @@ game.registry.replace("customers.pickSeat", (args) => closestFreeSeat(args));
 
 // A whole module: it must offer everything economy@1 offers
 game.registry.replaceModule("economy@1", {
-  balance, canBuy, spend, earn,
+  coins, canBuy, spend, earn,
 });
 ```
 

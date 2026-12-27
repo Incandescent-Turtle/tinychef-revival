@@ -36,11 +36,12 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Trying it on a real phone**: dragging and pinching have only been tested with simulated touch.
 - **Walls and the door** (`05-restaurant.md`): the room is only a floor so far.
 - **Text by key** (`architecture.md`): the first menus use plain English. Switch before adding a second language or text mods.
-- **Checking pack files for mistakes**: a misspelled furniture kind leaves the page blank. Needed before other people make mods.
+- **Checking pack files for mistakes**: a misspelled furniture kind leaves the page blank, and a recipe with no `cookCost` breaks the coin count. Needed before other people make mods.
 - **Loading dish images only when needed** (`architecture.md`): everything loads at the start for now.
 - **Choosing the serving table** (`03-cooking.md`): food goes to a table that already has that dish, or else the first empty one.
 - **Throwing a dish away, and cleaning the stove** (`03-cooking.md`).
 - **Letting mods step in when coins are spent** (`architecture.md`): `canBuy` and `beforeSpend`. Needed for modding.
+- **An interface for each module** (`modding.md`), listing what a replacement must offer. Wait for the modding step, because the lists will keep changing until then.
 - **A browser tab icon.**
 
 ## Later
