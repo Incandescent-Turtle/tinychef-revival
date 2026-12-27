@@ -117,6 +117,30 @@ game.registry.replaceModule("economy@1", {
 
 Only one mod can replace a given thing. If two try, the game names both and asks the player to choose.
 
+### 5. Add your own kind of customer or waiter
+
+Customers and waiters are each created in one function, so a mod can step in there and return its own:
+
+```ts
+game.registry.replace("waiters.createWaiter", (args) => new RobotWaiter(args));
+```
+
+There are two ways to make one:
+
+- **Extend ours** for a small change. It's less work, but an update to our class could break it.
+- **Write your own** for something very different. It only has to offer what the waiter interface lists, and can work however it likes inside.
+
+The game only checks for the interface, so it accepts both.
+
+Most mods don't need this. Use the simplest one that does the job:
+
+| To... | Do this |
+|---|---|
+| make waiters faster or customers more patient | change the value in a data pack |
+| change one decision, such as which seat to pick | wrap or replace that function |
+| add a special kind of customer or waiter | return your own, as above |
+| change how all of it works | replace the `customers` or `waiters` module |
+
 ## JSON rules
 
 Common logic doesn't need code. A rule names what it hooks, when it applies and what to do:

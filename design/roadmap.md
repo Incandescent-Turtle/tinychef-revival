@@ -11,18 +11,18 @@
 - **Coins**: a counter, and dishes cost coins to cook.
 - **Restaurant module**: owns the room and its furniture, and pairs each chair with the table it faces.
 - **Pathfinding**: the shortest way between two tiles, around the furniture.
+- **People**: what customers and waiters share: walking along a path, and thinking once a second.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **People**: what customers and waiters share, such as walking along a route.
-2. **Customers arrive**: they come in at the door, choose a seat and sit down.
-3. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
-4. **Waiters arrive**: they come in and stand near the serving tables.
-5. **Waiters deliver**: they carry a portion to a seated customer.
-6. **Customers eat and pay**, then leave a dirty plate.
-7. **Cleaning**: a waiter clears the plate, or the player clicks it.
-8. **Save** in the browser, and carry on after a refresh.
+1. **Customers arrive**: they come in at the door, choose a seat and sit down.
+2. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
+3. **Waiters arrive**: they come in and stand near the serving tables.
+4. **Waiters deliver**: they carry a portion to a seated customer.
+5. **Customers eat and pay**, then leave a dirty plate.
+6. **Cleaning**: a waiter clears the plate, or the player clicks it.
+7. **Save** in the browser, and carry on after a refresh.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -49,7 +49,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Choosing the serving table** (`03-cooking.md`): food goes to a table that already has that dish, or else the first empty one.
 - **Throwing a dish away, and cleaning the stove** (`03-cooking.md`).
 - **Letting mods step in when coins are spent** (`architecture.md`): `canBuy` and `beforeSpend`. Needed for modding.
-- **An interface for each module** (`modding.md`), listing what a replacement must offer. Wait for the modding step, because the lists will keep changing until then.
+- **An interface for each module** (`modding.md`), listing what a replacement must offer, and one each for customers and waiters. Wait for the modding step, because the lists will keep changing until then.
 - **Faster pathfinding for big rooms**: fast enough up to about 30x30. If bigger rooms turn out slow, first remember which tiles have furniture, then switch the search to A*, and then remember whole routes until the furniture moves.
 - **Drawing furniture facing other ways** (`05-restaurant.md`): chairs have an angle, but there's only one chair image, and it faces the next column.
 - **A browser tab icon.**

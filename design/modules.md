@@ -29,6 +29,8 @@ After v1: `neighborhoods`, `academy` and `prizes` (the wheel and the mystery box
 
 The **kernel** is the small core that everything runs on: loading modules and mods, passing messages, reading data packs, saving, the clock and random numbers.
 
+A **person** is the part customers and waiters share: a position, walking and when to think. `customers` and `waiters` each look after their own people and decide what they do.
+
 The **UI and drawing** only show what the modules say and pass on what the player does. They never change the game directly (D34). Mods can still change them: each screen is its own piece, so a mod can restyle it, replace it or add a new one.
 
 Decorating shows the split. The UI handles the dragging and the green or red marker, `shop` handles the purchase, and `restaurant` decides whether the item fits and remembers where it is.
