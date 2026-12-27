@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="84" viewBox="0 0 80 84">
+  <!-- Body: left side, right side, top -->
+  <path fill="#e9e4dc" d="M6 25 L40 42 L40 81 L6 64 Z" />
+  <path fill="#c9c2b8" d="M74 25 L40 42 L40 81 L74 64 Z" />
+  <path fill="#f8f5f0" d="M40 8 L74 25 L40 42 L6 25 Z" />
+
+  <!-- Burners -->
+  <g fill="#4a4548">
+    <ellipse cx="40" cy="16.5" rx="8" ry="4" />
+    <ellipse cx="57" cy="25" rx="8" ry="4" />
+    <ellipse cx="40" cy="33.5" rx="8" ry="4" />
+    <ellipse cx="23" cy="25" rx="8" ry="4" />
+  </g>
+
+  <!-- Oven door, handle and knobs, on the left side -->
+  <path fill="#4a4548" d="M12 41 L34 52 L34 71 L12 60 Z" />
+  <path fill="#f2a65a" d="M15 45.5 L31 53.5 L31 66.5 L15 58.5 Z" />
+  <path fill="none" stroke="#8f8880" stroke-width="2" stroke-linecap="round" d="M13 38 L33 48" />
+  <g fill="#c8553d">
+    <circle cx="13" cy="32.5" r="2" />
+    <circle cx="23" cy="37.5" r="2" />
+    <circle cx="33" cy="42.5" r="2" />
+  </g>
+</svg>

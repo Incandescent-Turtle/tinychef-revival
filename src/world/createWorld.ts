@@ -2,11 +2,15 @@ import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
+import { loadImages } from "./loadImages";
 import { loadRoom, type Room } from "./room";
 import { tileToScreen } from "./tilePosition";
 
 const STARTING_ROOM_URL = "packs/base/room.json";
+const IMAGE_MANIFEST_URL = "packs/base/assets/manifest.json";
 const BACKGROUND_COLOR = "#f6e7cf";
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 2;
 
 /** Starts PixiJS inside the given element and draws the restaurant. */
 export async function createWorld(element: HTMLElement): Promise<void> {
@@ -22,6 +26,7 @@ export async function createWorld(element: HTMLElement): Promise<void> {
   element.append(pixiApp.canvas);
 
   const room = await loadRoom(STARTING_ROOM_URL);
+  await loadImages(IMAGE_MANIFEST_URL, MAX_ZOOM * window.devicePixelRatio);
 
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
@@ -38,7 +43,7 @@ export async function createWorld(element: HTMLElement): Promise<void> {
 }
 
 function addPanAndZoom(viewport: Viewport): void {
-  viewport.drag().pinch().wheel().clampZoom({ minScale: 0.5, maxScale: 2 });
+  viewport.drag().pinch().wheel().clampZoom({ minScale: MIN_ZOOM, maxScale: MAX_ZOOM });
 
   // Keeps some of the room at the centre of the screen, so the player can't lose it.
   const roomEdges = viewport.getLocalBounds();
