@@ -53,7 +53,7 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D24 | New game | The live 6x8 starting room and layout, with 1,000 coins and 15 bucks until the real starting balances are known. |
 | D25 | HUD counters | Display only, unless an exchange is added (D11). |
 | D26 | Popup order | As in the original: a lower `modalPriority` is more important (medium confidence). |
-| D27 | TinyCo's art and sound | Never shipped or hosted by the project. |
+| D27 | TinyCo's art and sound | Never shipped or hosted by the project. The one exception is the original logo in the README, credited to its owners. |
 | D28 | Art packs | The game ships its own art, starting from free asset sets. Other styles are alternative packs. |
 | D29 | Which values to use | Live values first. Values built into 1.6.6, or guesses, only where there is no live value. |
 | D30 | XP curve | Two live versions are known, labelled by the start of their checksums. Both ship and can be swapped. `7c1c48f1` is slower (level 10 at 38,500 XP) and `ae3178e1` is faster (8,350). Which was served last is `[unknown]`; the default is `ae3178e1` `[proposed]`. |

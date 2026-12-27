@@ -11,7 +11,7 @@ Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable
 
 ## Rules
 
-1. This repo is public. Never commit original game files or anything personal, such as names, accounts or machine paths.
+1. This repo is public. Never commit original game files (the logo in the README is the one exception, D27) or anything personal, such as names, accounts or machine paths.
 2. Never run the original app. Treat any file from outside the repo as untrusted.
 3. Tag claims about the original as described in `design/00-overview.md`, and note which version or source a number came from.
 4. The original's behaviour is the default. Mark a deviation `[proposed]`, give a one-line reason and list it in `design/DECISIONS.md`.

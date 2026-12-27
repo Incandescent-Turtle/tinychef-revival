@@ -1,5 +1,9 @@
 # Tiny Chef Revival
 
+![The original Tiny Chef logo](docs/original-logo.png)
+
+*The original game's logo, which belongs to its owners.*
+
 Tiny Chef by TinyCo was a mobile game I spent a lot of time playing. Queuing up dishes, setting a timer on my phone, serving them at my restaurants, unlocking new restaurants and dishes, purchasing new cookbooks, decorating my restaurant, etc. It was a fun game to pass the time, and I loved the little restaurants I made.
 
 In 2015, Tiny Chef servers were shut down. Even if you had the game downloaded, it was impossible to play. Most content was sent to your device from their servers, and without their servers, the apps don't even start. So I set out to remake the game -- not just make a similar game -- but to remake the exact game I used to play. I obtained old game files and server-sent cached files, and extracted hundreds of recipes and textures and game mechanics.
@@ -7,6 +11,12 @@ In 2015, Tiny Chef servers were shut down. Even if you had the game downloaded, 
 So, here is Tiny Chef Revival: an unofficial fan remake of **Tiny Chef**, TinyCo's 2010 restaurant game for iOS, whose servers shut down in 2015. The goal is a faithful version that runs in the browser, works offline and can be modded.
 
 **There's no playable game yet.** The design is written, and a small playable slice comes next. See the [roadmap](design/roadmap.md).
+
+## Progress so far
+
+![A small isometric restaurant with stoves, serving tables, dining tables with chairs, and two plants](docs/progress.png)
+
+A room loaded from a file, with simple art of our own, panning and zooming. Nothing moves or cooks yet.
 
 I intend to host a free-to-play, offline-friendly version of the game once it is finished. A website for this project will be set up, as well as an email list.
 
