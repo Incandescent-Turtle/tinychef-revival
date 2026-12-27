@@ -29,7 +29,7 @@ Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 - `Social.enabled` defaults false when missing. [original]
 
 ### 2.1 Cached original config
-A cached copy of the original config (the files an old device keeps in `Library/Caches/filesCache/`) converts to ordinary overlays: one per config file, in the original layer order, with queued updates on top. Its values replace placeholders. Same mechanism as mods, no special code path. [proposed]
+A cached copy of the original config (the files an old device keeps in `Library/Caches/filesCache/`) converts to ordinary overlays: one per config file, in the original layer order, with queued updates at the bottom. Its values replace placeholders. Same mechanism as mods, no special code path. [proposed]
 
 ## 3. Cloud sync (D22)
 A thin service (Firebase free tier is the current plan, re-check at build time) storing one save document per account with a revision counter. Details in page 07 section 6. The game works fully with it disabled or unreachable; a connection error is never a blocking modal.

@@ -31,7 +31,7 @@ A pack is a folder: `pack.json` (id, name, source build tags, license, `requires
 Features such as Academy, prize wheel, mystery box, neighborhoods and social are modules that read their own keys (section 5) and are turned on or off explicitly by the pack. A missing key never crashes (the original asserted) and never switches a system off: it gets the fallback below or a labelled educated guess (D16).
 
 ### 2.4 Loading order
-Base pack 0, then user packs in order, then persisted updates. A cached copy of the original config can be converted into an overlay pack (page 06 §2.1).
+Persisted updates first, then base pack 0, then user packs in order. Later wins, so a pack always overrides a persisted update. A cached copy of the original config can be converted into an overlay pack (page 06 §2.1).
 
 ## 3. Gameplay tables
 

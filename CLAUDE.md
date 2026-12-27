@@ -17,3 +17,4 @@ Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable
 4. The original's behaviour is the default. Mark a deviation `[proposed]`, give a one-line reason and list it in `design/DECISIONS.md`.
 5. Keep game values in data packs, not in code.
 6. Commit or push only when a maintainer asks, after they have reviewed the changes. Use clear, plain commit titles, with minimal bullets or no description.
+7. Code must be readable, not just working: clear names, small functions, and comments only for what the code can't say.

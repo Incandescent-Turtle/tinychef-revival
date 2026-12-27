@@ -120,6 +120,9 @@ Key rules in one place:
 | `07-saves.md` | save format, offline catch-up |
 | `08-ui-flow.md` | screens, modals, tutorial |
 | `09-audio-art.md` | asset ids, pack manifest, own art and audio |
-| `DECISIONS.md` | decisions D1 to D33 (D11, D31, D32 and D33 are open) |
-| `architecture-direction.md` | provisional architecture (kernel, services, mods, platform) |
+| `DECISIONS.md` | decisions D1 to D37 (D11, D31, D32 and D33 are open) |
+| `modules.md` | the parts the game is built from, and what each looks after (draft) |
+| `events.md` | how events work, and the list of them (draft) |
+| `modding.md` | what mods can do: hooking, cancelling, wrapping, replacing and JSON rules (draft) |
+| `architecture.md` | how the code is organised, how modules talk, tools |
 | `roadmap.md` | what is done, next and later |

@@ -57,3 +57,7 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D28 | Art packs | The game ships its own art, starting from free asset sets. Other styles are alternative packs. |
 | D29 | Which values to use | Live values first. Values built into 1.6.6, or guesses, only where there is no live value. |
 | D30 | XP curve | Two live versions are known, labelled by the start of their checksums. Both ship and can be swapped. `7c1c48f1` is slower (level 10 at 38,500 XP) and `ae3178e1` is faster (8,350). Which was served last is `[unknown]`; the default is `ae3178e1` `[proposed]`. |
+| D34 | Simulation and drawing | Kept completely separate. The simulation runs without a screen. |
+| D35 | How it's drawn | PixiJS for the restaurant; web UI for menus, popups and counters. |
+| D36 | Save files | One active save. The whole game exports to a single file, and players can swap, back up or edit those files freely. |
+| D37 | Tools | TypeScript, Vite, Vitest, PixiJS and Preact. |

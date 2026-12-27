@@ -5,7 +5,7 @@ Screens, launch flow, HUD, modal queue, tutorial and input model. Rules behind e
 Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 
 ## 1. Screen model [proposed]
-- Logical canvas 16:9 (base 480x320 scaled up, letterboxed); world viewport behind a HUD overlay and a modal host. Corner-relative anchors so phones, tablets and desktop work. One UI layer (DOM or canvas); the original's cocos2d-world plus UIKit-modal split is not required. [original]
+- Logical canvas 16:9 (base 480x320 scaled up, letterboxed); world viewport behind a HUD overlay and a modal host. Corner-relative anchors so phones, tablets and desktop work. The restaurant is drawn on a canvas and the HUD and popups are web UI (D35).
 - Touch targets at least 44 px. Everything reachable by tap/click; keyboard shortcuts optional.
 
 ## 2. Launch flow [proposed]

@@ -17,7 +17,7 @@ Free assets to consider (check each license first):
 - KayKit's Restaurant Bits (KayKit packs are generally CC0)
 - jpcu's [Isometric Kitchen Sprites](https://jpcu.itch.io/isometric-kitchen-sprites) (reported as CC BY 4.0, which requires attribution)
 
-3D models can be rendered to isometric sprites with an orthographic camera matched to the 2:1 tile grid (page 05 §1).
+3D models can be rendered to isometric sprites with Blender running without its window: an orthographic camera at about 60 degrees on X and 45 on Z, scaled to the 2:1 tile grid (page 05 §1). The same script can write the manifest entries (id, file, anchor, footprint).
 
 ## 3. Asset ids
 Lowercase, dot-separated, stable, language independent.

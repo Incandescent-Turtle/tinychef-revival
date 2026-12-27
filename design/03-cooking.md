@@ -52,7 +52,7 @@ The base pack ships all 272 recipes of the live table with its prices, times, le
 | chocolatesouffle | 1 | 0 | 86400 | 9250 | 6 | 136 | 3,9,21 |
 
 - Cookbook order of display is the cookbook's `recipeIDs`, not the recipe table [original].
-- Eight recipes have `cookCost` 0. Seven of them are started with bucks (chocolatecake 6, friedchicken 3, crabcake 5, angelfoodcake 17, pigsinblankets 15, turducken 29, chocolatesouffle 59); spaghetti is free.
+- Eight recipes have `cookCost` 0. Seven of them are started with bucks (chocolatecake 6, friedchicken 3, crabcake 5, angelfoodcake 17, pigsinblankets 15, turducken 29, chocolatesouffle 59); spaghetti is free. All eight unlock at level 1, so the stars their cookbook needs are the only other gate.
 - Unknown `recipeID` in a save: skip or flag the item with a log entry, never guess a default recipe. `[proposed]` Reason: the original's default-recipe fallback was a latent bug [original].
 - Dishes added by packs are rows with the same schema.
 
