@@ -1,5 +1,5 @@
 import { Container, Graphics } from "pixi.js";
-import type { Furniture, FurnitureKind } from "./placeholderRoom";
+import type { Furniture, FurnitureKind } from "./room";
 import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 
 /** What each kind of furniture looks like until it has a picture. Heights are in pixels. */

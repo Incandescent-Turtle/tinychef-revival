@@ -2,13 +2,11 @@ import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
-import { ROOM_COLUMNS, ROOM_FURNITURE, ROOM_ROWS } from "./placeholderRoom";
+import { loadRoom, type Room } from "./room";
 import { tileToScreen } from "./tilePosition";
 
+const STARTING_ROOM_URL = "packs/base/room.json";
 const BACKGROUND_COLOR = "#f6e7cf";
-
-/** How far past the edge of the room the player can look, in pixels. */
-const ROOM_MARGIN = 100;
 
 /** Starts PixiJS inside the given element and draws the restaurant. */
 export async function createWorld(element: HTMLElement): Promise<void> {
@@ -23,35 +21,42 @@ export async function createWorld(element: HTMLElement): Promise<void> {
   });
   element.append(pixiApp.canvas);
 
+  const room = await loadRoom(STARTING_ROOM_URL);
+
   // A Viewport is a container the player can pan and zoom.
-  const room = new Viewport({ events: pixiApp.renderer.events });
-  room.addChild(drawFloor(ROOM_COLUMNS, ROOM_ROWS));
-  room.addChild(drawFurniture(ROOM_FURNITURE));
-  pixiApp.stage.addChild(room);
+  const viewport = new Viewport({ events: pixiApp.renderer.events });
+  viewport.addChild(drawFloor(room.columns, room.rows));
+  viewport.addChild(drawFurniture(room.furniture));
+  pixiApp.stage.addChild(viewport);
 
-  addPanAndZoom(room);
-  centerRoom(room);
+  addPanAndZoom(viewport);
+  centerRoom(viewport, room);
   pixiApp.renderer.on("resize", (screenWidth, screenHeight) => {
-    room.resize(screenWidth, screenHeight);
-    centerRoom(room);
+    viewport.resize(screenWidth, screenHeight);
+    centerRoom(viewport, room);
   });
 }
 
-function addPanAndZoom(room: Viewport): void {
-  room.drag().pinch().wheel().clampZoom({ minScale: 0.5, maxScale: 2 });
+function addPanAndZoom(viewport: Viewport): void {
+  viewport.drag().pinch().wheel().clampZoom({ minScale: 0.5, maxScale: 2 });
 
-  // Stops the player from dragging the room off the screen.
-  const roomEdges = room.getLocalBounds();
-  room.clamp({
-    left: roomEdges.left - ROOM_MARGIN,
-    right: roomEdges.right + ROOM_MARGIN,
-    top: roomEdges.top - ROOM_MARGIN,
-    bottom: roomEdges.bottom + ROOM_MARGIN,
+  // Keeps some of the room at the centre of the screen, so the player can't lose it.
+  const roomEdges = viewport.getLocalBounds();
+  viewport.on("moved", () => {
+    const { x, y } = viewport.center;
+    viewport.moveCenter(
+      clamp(x, roomEdges.left, roomEdges.right),
+      clamp(y, roomEdges.top, roomEdges.bottom),
+    );
   });
 }
 
-function centerRoom(room: Viewport): void {
-  const middleColumn = (ROOM_COLUMNS + 1) / 2;
-  const middleRow = (ROOM_ROWS + 1) / 2;
-  room.moveCenter(tileToScreen(middleColumn, middleRow));
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+function centerRoom(viewport: Viewport, room: Room): void {
+  const middleColumn = (room.columns + 1) / 2;
+  const middleRow = (room.rows + 1) / 2;
+  viewport.moveCenter(tileToScreen(middleColumn, middleRow));
 }
