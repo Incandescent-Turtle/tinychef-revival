@@ -31,5 +31,5 @@ Code must be easy to read, not just work. Longer is fine if it's clearer.
 ## Tests
 
 - Write one test file per system, not per source file, with a few realistic scenarios that go through the system's public functions.
-- Test rules that would be easy to break without noticing, such as money, timers, saves and mod hooks. Skip drawing, UI and simple glue code.
+- Only test what could break without anyone noticing, such as saves, money and mod hooks. If you'd see it break while playing, don't write a test.
 - Don't add a test for something another test already covers.

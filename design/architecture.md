@@ -144,7 +144,7 @@ my-pack/
 
 ```
 src/kernel/    loading, events, services, clock, saves
-src/modules/   the base game: cooking, economy, customers and so on
+src/modules/   the base game: kitchen, economy, customers and so on
 src/world/     draws the restaurant (PixiJS)
 src/ui/        menus, popups and counters (Preact)
 mods/          example mods

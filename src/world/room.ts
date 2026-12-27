@@ -5,6 +5,8 @@ export interface Room {
 }
 
 export interface Furniture {
+  /** Unique in the room, such as "stove1". */
+  id: string;
   kind: FurnitureKind;
   column: number;
   row: number;

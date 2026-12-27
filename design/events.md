@@ -61,11 +61,11 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `coinsEarned`, `bucksEarned` | `economy` | `amount`, `source` |
 | `xpGained` | `progression` | `amount`, `source` |
 | `levelUp` | `progression` | `from`, `to` |
-| `cookStarted` | `cooking` | `stoveId`, `recipeId`, `finishAt` |
-| `cookFinished` | `cooking` | `stoveId`, `recipeId`, `spoilsAt` |
-| `cookCancelled` | `cooking` | `stoveId`, `recipeId` |
-| `dishSpoiled` | `cooking` | `stoveId`, `recipeId` |
-| `dishServed` | `cooking` | `recipeId`, `servings`, `tableId` |
+| `cookStarted` | `kitchen` | `stoveId`, `recipeId`, `finishAt` |
+| `cookFinished` | `kitchen` | `stoveId`, `recipeId`, `spoilsAt` |
+| `cookCancelled` | `kitchen` | `stoveId`, `recipeId` |
+| `dishSpoiled` | `kitchen` | `stoveId`, `recipeId` |
+| `dishServed` | `kitchen` | `recipeId`, `servings`, `tableId` |
 | `starEarned` | `recipes` | `recipeId`, `stars` |
 | `cookbookUnlocked` | `recipes` | `cookbookId` |
 | `furniturePlaced`, `furnitureMoved`, `furnitureRemoved` | `restaurant` | `furnitureId`, `x`, `y` |

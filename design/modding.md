@@ -236,7 +236,7 @@ One row in `config/Recipes.json`, plus the dish's images. How rows are added to 
 
 ```json
 {
-  "recipeID": "garlicbread", "name": "Garlic Bread", "unlockedAtLevel": 3,
+  "id": "garlicbread", "name": "Garlic Bread", "unlockedAtLevel": 3,
   "cookTime": 600, "cookCost": 20, "servings": 40, "servingPrice": 1
 }
 ```

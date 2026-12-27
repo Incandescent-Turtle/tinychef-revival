@@ -1,0 +1,5 @@
+[
+  { "id": "grilledCheese", "name": "Grilled Cheese", "cookTime": 10, "cookCost": 0, "servings": 5, "servingPrice": 2 },
+  { "id": "tomatoSoup", "name": "Tomato Soup", "cookTime": 60, "cookCost": 15, "servings": 15, "servingPrice": 3 },
+  { "id": "roastChicken", "name": "Roast Chicken", "cookTime": 300, "cookCost": 60, "servings": 40, "servingPrice": 4 }
+]

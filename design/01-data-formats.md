@@ -39,7 +39,7 @@ Persisted updates first, then base pack 0, then user packs in order. Later wins,
 Field ranges below are those of the 29 bundled rows.
 | Field | Meaning |
 |---|---|
-| `recipeID`, `name` | key, display name |
+| `recipeID`, `name` | key, display name. In our own files the key is just `id`. |
 | `imageName` | base of the dish asset ids (page 09) |
 | `unlockedAtLevel` | 1..19 |
 | `servingPrice` | coins paid per serving, 1..6 |
