@@ -3,9 +3,9 @@ import { Events } from "./kernel/events";
 import { loadJson } from "./kernel/loadJson";
 import { Economy } from "./modules/Economy";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
+import { Restaurant, type Room } from "./modules/Restaurant";
 import { App } from "./ui/App";
 import { createWorld } from "./world/createWorld";
-import type { Room } from "./world/room";
 import "./style.css";
 
 const STARTING_ROOM_URL = "packs/base/room.json";
@@ -17,12 +17,12 @@ const room = await loadJson<Room>(STARTING_ROOM_URL);
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
 const newGame = await loadJson<{ coins: number }>(NEW_GAME_URL);
 const events = new Events();
-const servingTables = room.furniture.filter(({ kind }) => kind === "servingTable");
-const servingTableIds = servingTables.map(({ id }) => id);
+const restaurant = new Restaurant(room);
+const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id }) => id);
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 
-await createWorld(getElement("world"), room, kitchen, events);
+await createWorld(getElement("world"), restaurant, kitchen, events);
 render(
   <App recipes={recipes} kitchen={kitchen} economy={economy} events={events} />,
   getElement("ui"),

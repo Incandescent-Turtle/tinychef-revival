@@ -1,5 +1,5 @@
 import { Assets, Container, Graphics, Sprite, type Texture } from "pixi.js";
-import type { Furniture, FurnitureKind } from "./room";
+import type { Furniture, FurnitureKind } from "../modules/Restaurant";
 import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 
 /** What each kind of furniture looks like until it has a picture. Heights are in pixels. */
@@ -16,7 +16,7 @@ const BLOCK_SCALE = 0.8;
 
 const SHADOW_COLOR = "#000000";
 
-export function drawFurniture(furniture: Furniture[]): Container {
+export function drawFurniture(furniture: readonly Furniture[]): Container {
   // Pixi draws children with a higher zIndex on top of the others.
   const layer = new Container({ sortableChildren: true });
   for (const item of furniture) {

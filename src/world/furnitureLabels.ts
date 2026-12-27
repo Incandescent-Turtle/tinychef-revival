@@ -1,7 +1,7 @@
 import { Text } from "pixi.js";
 import { formatTime } from "../kernel/formatTime";
 import type { Kitchen } from "../modules/Kitchen";
-import type { Furniture } from "./room";
+import type { Furniture } from "../modules/Restaurant";
 import { TILE_WIDTH, tileToScreen } from "./tilePosition";
 
 /** How far above the middle of its tile the text sits, to clear the top of the furniture. */

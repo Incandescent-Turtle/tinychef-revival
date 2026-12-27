@@ -1,0 +1,77 @@
+export interface Room {
+  columns: number;
+  rows: number;
+  furniture: Furniture[];
+}
+
+export interface Furniture {
+  /** Unique in the room, such as "stove1". */
+  id: string;
+  kind: FurnitureKind;
+  column: number;
+  row: number;
+  /** Which way it faces, defaulting to 0 */
+  angle?: Angle;
+}
+
+export type FurnitureKind = "stove" | "servingTable" | "table" | "chair" | "plant";
+
+/** degrees. 0 faces the next column, and 90 faces the next row */
+export type Angle = 0 | 90 | 180 | 270;
+
+/** Which neighbouring tile is in front of something, for each way it can face. Add this to its own column and row. */
+const STEP_FORWARD: Record<Angle, { column: number; row: number }> = {
+  0: { column: 1, row: 0 },
+  90: { column: 0, row: 1 },
+  180: { column: -1, row: 0 },
+  270: { column: 0, row: -1 },
+};
+
+export class Restaurant {
+  readonly columns: number;
+  readonly rows: number;
+  private readonly items: Furniture[];
+  private readonly tableIds: Record<string, string>;
+
+  constructor(room: Room) {
+    this.columns = room.columns;
+    this.rows = room.rows;
+    this.items = room.furniture;
+    this.tableIds = this.pairChairsWithTables();
+  }
+
+  get furniture(): readonly Readonly<Furniture>[] {
+    return this.items;
+  }
+
+  /** The id of each chair's table, by chair id. A chair that isn't listed has no table. */
+  get tableIdByChair(): Readonly<Record<string, string>> {
+    return this.tableIds;
+  }
+
+  getFurnitureOfKind(kind: FurnitureKind): Readonly<Furniture>[] {
+    return this.items.filter((item) => item.kind === kind);
+  }
+
+  /** Gives each chair the table it faces. A table only takes one chair, so the first chair in the list gets it. */
+  private pairChairsWithTables(): Record<string, string> {
+    const tableIdByChair: Record<string, string> = {};
+    const takenTableIds = new Set<string>();
+
+    for (const chair of this.getFurnitureOfKind("chair")) {
+      const table = this.findTableInFrontOf(chair);
+      if (table && !takenTableIds.has(table.id)) {
+        tableIdByChair[chair.id] = table.id;
+        takenTableIds.add(table.id);
+      }
+    }
+    return tableIdByChair;
+  }
+
+  private findTableInFrontOf(chair: Furniture): Furniture | undefined {
+    const step = STEP_FORWARD[chair.angle ?? 0];
+    const column = chair.column + step.column;
+    const row = chair.row + step.row;
+    return this.getFurnitureOfKind("table").find((table) => table.column === column && table.row === row);
+  }
+}

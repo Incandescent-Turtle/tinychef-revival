@@ -2,6 +2,7 @@ import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
 import type { Events } from "../kernel/events";
 import type { Kitchen } from "../modules/Kitchen";
+import type { Restaurant } from "../modules/Restaurant";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
 import {
@@ -11,7 +12,6 @@ import {
   updateStoveLabel,
 } from "./furnitureLabels";
 import { loadImages } from "./loadImages";
-import type { Room } from "./room";
 import { tileToScreen } from "./tilePosition";
 
 const IMAGE_MANIFEST_URL = "packs/base/assets/manifest.json";
@@ -22,7 +22,7 @@ const MAX_ZOOM = 2;
 /** Starts PixiJS inside the given element and draws the restaurant. */
 export async function createWorld(
   element: HTMLElement,
-  room: Room,
+  restaurant: Restaurant,
   kitchen: Kitchen,
   events: Events,
 ): Promise<void> {
@@ -43,24 +43,24 @@ export async function createWorld(
 
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
-  viewport.addChild(drawFloor(room.columns, room.rows));
-  viewport.addChild(drawFurniture(room.furniture));
+  viewport.addChild(drawFloor(restaurant.columns, restaurant.rows));
+  viewport.addChild(drawFurniture(restaurant.furniture));
   pixiApp.stage.addChild(viewport);
 
-  for (const stove of room.furniture.filter(({ kind }) => kind === "stove")) {
+  for (const stove of restaurant.getFurnitureOfKind("stove")) {
     const label = createStoveLabel(stove, maxScale);
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateStoveLabel(label, stove.id, kitchen));
   }
-  for (const servingTable of room.furniture.filter(({ kind }) => kind === "servingTable")) {
+  for (const servingTable of restaurant.getFurnitureOfKind("servingTable")) {
     const label = createServingTableLabel(servingTable, maxScale);
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
-  announceStoveClicks(viewport, room, events);
+  announceStoveClicks(viewport, restaurant, events);
 
   addPanAndZoom(viewport);
-  centerRoom(viewport, room);
+  centerRoom(viewport, restaurant);
   pixiApp.renderer.on("resize", (screenWidth, screenHeight) => {
     // Keeps the player looking at the same place.
     const { x, y } = viewport.center;
@@ -69,10 +69,10 @@ export async function createWorld(
   });
 }
 
-function announceStoveClicks(viewport: Viewport, room: Room, events: Events): void {
+function announceStoveClicks(viewport: Viewport, restaurant: Restaurant, events: Events): void {
   // "clicked" doesn't fire when the player was dragging the room around.
   viewport.on("clicked", ({ event }) => {
-    const item = room.furniture.find(({ id }) => id === event.target.label);
+    const item = restaurant.furniture.find(({ id }) => id === event.target.label);
     if (item?.kind === "stove") events.emit("stoveClicked", { stoveId: item.id });
   });
 }
@@ -95,8 +95,8 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-function centerRoom(viewport: Viewport, room: Room): void {
-  const middleColumn = (room.columns + 1) / 2;
-  const middleRow = (room.rows + 1) / 2;
+function centerRoom(viewport: Viewport, restaurant: Restaurant): void {
+  const middleColumn = (restaurant.columns + 1) / 2;
+  const middleRow = (restaurant.rows + 1) / 2;
   viewport.moveCenter(tileToScreen(middleColumn, middleRow));
 }
