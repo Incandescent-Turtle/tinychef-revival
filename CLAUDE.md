@@ -6,7 +6,7 @@ Tiny Chef Revival is an unofficial web remake (TypeScript, installable, moddable
 
 - Start at `design/00-overview.md`, then read only the pages your task needs.
 - Check `design/roadmap.md` for status, and build one step at a time. If you skip part of a feature, add it to "Left for later" there.
-- When a step changes how the game looks, add a picture to `docs/progress/` (1280x840, same angle as the others) and show the newest one in `README.md`.
+- When a step changes how the game looks, add a picture to `docs/progress/` with `npm run picture` (see `scripts/takePicture.mjs`) and show the newest one in `README.md`.
 - Build from `design/` only. If a fact about the original is missing, mark it `[unknown]` and ask a maintainer; don't look for it in original game files.
 - Decisions belong to the maintainers. Add new questions to the open list in `design/DECISIONS.md`.
 
