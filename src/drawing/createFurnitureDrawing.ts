@@ -32,7 +32,9 @@ export function createFurnitureDrawing(item: Furniture): Container {
 /** Uses a coloured block for furniture that doesn't have an image. */
 function createImageOrBlock(kind: FurnitureKind): Container {
   const imageId = `furn.${kind}.main`;
-  if (Assets.cache.has(imageId)) return createImageDrawing(Assets.get(imageId));
+  if (Assets.cache.has(imageId)) {
+    return createImageDrawing(Assets.get(imageId));
+  }
 
   const { color, height } = BLOCK_LOOKS[kind];
   return createBlockDrawing(color, height);

@@ -11,7 +11,9 @@ import { chromium } from "playwright-core";
 const GAME_URL = "http://localhost:5173";
 
 const [file, ...steps] = process.argv.slice(2);
-if (!file) throw new Error("Say where to save the picture, such as docs/progress/06-coins.png");
+if (!file) {
+  throw new Error("Say where to save the picture, such as docs/progress/06-coins.png");
+}
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -35,7 +37,11 @@ async function doStep(page, step) {
   const place = step.match(/^(\d+),(\d+)$/);
   const wait = step.match(/^(\d+)s$/);
 
-  if (place) await page.mouse.click(Number(place[1]), Number(place[2]));
-  else if (wait) await page.waitForTimeout(Number(wait[1]) * 1000);
-  else await page.getByRole("button", { name: step }).click();
+  if (place) {
+    await page.mouse.click(Number(place[1]), Number(place[2]));
+  } else if (wait) {
+    await page.waitForTimeout(Number(wait[1]) * 1000);
+  } else {
+    await page.getByRole("button", { name: step }).click();
+  }
 }

@@ -28,6 +28,7 @@ Code must be easy to read, not just work. Longer is fine if it's clearer.
 - Each function does one job.
 - Prefer plain loops and named steps over clever one-liners, such as `reduce` or nested spreads.
 - Comment only what the code can't say, such as why something is done.
+- Always use braces on `if` statements, even for one line.
 
 ## Tests
 

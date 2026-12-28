@@ -22,7 +22,9 @@ export function findShortestPath(
 
   // Steps added to the list during the loop get visited too.
   for (const step of steps) {
-    if (isSameTile(step.tile, to)) return tracePath(step);
+    if (isSameTile(step.tile, to)) {
+      return tracePath(step);
+    }
 
     for (const neighbour of getNeighbours(step.tile)) {
       const canEnter = isWalkable(neighbour) || isSameTile(neighbour, to);

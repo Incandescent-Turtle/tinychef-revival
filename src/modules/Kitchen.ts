@@ -54,17 +54,23 @@ export class Kitchen {
 
   getRecipe(recipeId: string): Recipe {
     const recipe = this.recipes.find(({ id }) => id === recipeId);
-    if (!recipe) throw new Error(`There's no recipe with the id "${recipeId}"`);
+    if (!recipe) {
+      throw new Error(`There's no recipe with the id "${recipeId}"`);
+    }
     return recipe;
   }
 
   /** Pays for a dish and puts it on an empty stove. */
   startCooking({ stoveId, recipeId, now }: { stoveId: string; recipeId: string; now: number }): ActionResult {
-    if (this.dishes[stoveId]) return { ok: false, message: "This stove is already in use" };
+    if (this.dishes[stoveId]) {
+      return { ok: false, message: "This stove is already in use" };
+    }
 
     const { cookCost, cookTime } = this.getRecipe(recipeId);
     const payment = this.economy.spend({ amount: cookCost, reason: "recipe" });
-    if (!payment.ok) return payment;
+    if (!payment.ok) {
+      return payment;
+    }
 
     const finishAt = now + cookTime * 1000;
     this.dishes[stoveId] = { recipeId, finishAt, isReady: false };
@@ -86,11 +92,15 @@ export class Kitchen {
   /** Moves a finished dish from its stove to a serving table. */
   serveDish({ stoveId }: { stoveId: string }): ActionResult {
     const dish = this.dishes[stoveId];
-    if (!dish?.isReady) return { ok: false, message: "There's nothing ready on this stove" };
+    if (!dish?.isReady) {
+      return { ok: false, message: "There's nothing ready on this stove" };
+    }
 
     const { recipeId } = dish;
     const servingTableId = this.findServingTableFor(recipeId);
-    if (!servingTableId) return { ok: false, message: "All your serving tables are full" };
+    if (!servingTableId) {
+      return { ok: false, message: "All your serving tables are full" };
+    }
 
     const { servings } = this.getRecipe(recipeId);
     const servingsAlreadyThere = this.food[servingTableId]?.servings ?? 0;

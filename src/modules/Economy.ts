@@ -19,7 +19,9 @@ export class Economy {
   /** Takes the coins, or takes nothing if there aren't enough. The reason says what they're for, such as "recipe". */
   spend({ amount, reason }: { amount: number; reason: string }): ActionResult {
     // Free things aren't announced, because no coins were spent.
-    if (amount === 0) return { ok: true };
+    if (amount === 0) {
+      return { ok: true };
+    }
 
     if (amount > this.balance) {
       const shortfall = amount - this.balance;

@@ -22,8 +22,12 @@ export function App({ recipes, kitchen, economy, events }: AppProps) {
   useEffect(() => {
     events.on("stoveClicked", ({ stoveId }) => {
       const dish = kitchen.dishesByStoveId[stoveId];
-      if (!dish) setChosenStoveId(stoveId);
-      if (dish?.isReady) serve(stoveId);
+      if (!dish) {
+        setChosenStoveId(stoveId);
+      }
+      if (dish?.isReady) {
+        serve(stoveId);
+      }
     });
   }, []);
 
@@ -34,18 +38,26 @@ export function App({ recipes, kitchen, economy, events }: AppProps) {
   function cook(stoveId: string, recipeId: string) {
     const result = kitchen.startCooking({ stoveId, recipeId, now: Date.now() });
     closeMenu();
-    if (!result.ok) setMessage(result.message);
+    if (!result.ok) {
+      setMessage(result.message);
+    }
   }
 
   function serve(stoveId: string) {
     const result = kitchen.serveDish({ stoveId });
-    if (!result.ok) setMessage(result.message);
+    if (!result.ok) {
+      setMessage(result.message);
+    }
   }
 
   /** At most one popup shows at a time, and messages come first. */
   function renderPopup() {
-    if (message) return <MessageBox message={message} onClose={() => setMessage(null)} />;
-    if (!chosenStoveId) return null;
+    if (message) {
+      return <MessageBox message={message} onClose={() => setMessage(null)} />;
+    }
+    if (!chosenStoveId) {
+      return null;
+    }
     return <RecipeMenu recipes={recipes} onChoose={(recipeId) => cook(chosenStoveId, recipeId)} onClose={closeMenu} />;
   }
 

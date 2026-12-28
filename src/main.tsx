@@ -59,6 +59,8 @@ function runStep(): void {
 
 function getElement(id: string): HTMLElement {
   const element = document.getElementById(id);
-  if (!element) throw new Error(`index.html has no element with the id "${id}"`);
+  if (!element) {
+    throw new Error(`index.html has no element with the id "${id}"`);
+  }
   return element;
 }

@@ -84,7 +84,9 @@ function setUpStoveClicks(viewport: Viewport, restaurant: Restaurant, events: Ev
   // "clicked" doesn't fire when the player was dragging the room around.
   viewport.on("clicked", ({ event }) => {
     const item = restaurant.furniture.find(({ id }) => id === event.target.label);
-    if (item?.kind === "stove") events.emit("stoveClicked", { stoveId: item.id });
+    if (item?.kind === "stove") {
+      events.emit("stoveClicked", { stoveId: item.id });
+    }
   });
 }
 

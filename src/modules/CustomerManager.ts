@@ -56,7 +56,9 @@ export class CustomerManager {
 
   private letCustomersIn(seconds: number): void {
     this.secondsUntilArrival -= seconds;
-    if (this.secondsUntilArrival > 0) return;
+    if (this.secondsUntilArrival > 0) {
+      return;
+    }
     this.secondsUntilArrival += this.customerData.arrivalInterval;
 
     if (this.customers.length < this.customerData.minCustomers) {
@@ -85,7 +87,9 @@ export class CustomerManager {
 
     for (const { chair } of choices) {
       const path = this.restaurant.findPath(from, chair);
-      if (path) return { chairId: chair.id, path };
+      if (path) {
+        return { chairId: chair.id, path };
+      }
     }
     return undefined;
   }
