@@ -83,12 +83,12 @@ export class Customer {
   private think(): void {
     switch (this.state) {
       case "arriving":
-        if (!this.tryToGoToSeat()) {
+        if (!this.tryToSetPathToSeat()) {
           this.startWaiting("waitingForSeat", this.patience.waitForSeatTime);
         }
         break;
       case "waitingForSeat":
-        if (!this.tryToGoToSeat()) {
+        if (!this.tryToSetPathToSeat()) {
           this.waitOrGiveUp();
         }
         break;
@@ -100,10 +100,10 @@ export class Customer {
         this.waitOrGiveUp();
         break;
       case "waitingForWayOut":
-        this.tryToLeave();
+        this.tryToSetPathToDoor();
         break;
       case "walkingToDoor":
-        this.walkOutOfDoor();
+        this.setPathOutOfDoor();
         break;
       case "walkingOutOfDoor":
         this.state = "gone";
@@ -114,7 +114,7 @@ export class Customer {
   }
 
   /** Returns false, and stays put, if there's no free seat they can walk to. */
-  private tryToGoToSeat(): boolean {
+  private tryToSetPathToSeat(): boolean {
     const choice = this.pickSeat(this.person.position);
     if (!choice) {
       return false;
@@ -150,13 +150,13 @@ export class Customer {
   private giveUp(): void {
     this.popularity.lowerAfterCustomerGivesUp();
     this.chosenSeatId = undefined;
-    if (!this.tryToLeave()) {
+    if (!this.tryToSetPathToDoor()) {
       this.state = "waitingForWayOut";
     }
   }
 
   /** Returns false, and stays put, if the way is blocked. */
-  private tryToLeave(): boolean {
+  private tryToSetPathToDoor(): boolean {
     const path = this.restaurant.findPath(this.person.position, this.restaurant.door.inside);
     if (!path) {
       return false;
@@ -164,7 +164,7 @@ export class Customer {
 
     const isAlreadyAtDoor = path.length === 0;
     if (isAlreadyAtDoor) {
-      this.walkOutOfDoor();
+      this.setPathOutOfDoor();
       return true;
     }
     this.person.setPath(path);
@@ -172,7 +172,7 @@ export class Customer {
     return true;
   }
 
-  private walkOutOfDoor(): void {
+  private setPathOutOfDoor(): void {
     this.person.setPath([this.restaurant.door.outside]);
     this.state = "walkingOutOfDoor";
   }
