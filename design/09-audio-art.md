@@ -29,6 +29,7 @@ Lowercase, dot-separated, stable, language independent.
 | Furniture | `furn.<furnitureId>.<view>`, view = main, thumb, or `n/e/s/w` orientation, `back`/`front` layer | `furn.basic-red-stove.thumb` |
 | Wall, floor, door | `wall.<id>`, `floor.<id>`, `door.<id>.<state>` | |
 | Person atlas | `person.<patron1..5 or server1..2>`; frames `person.<id>.<anim>.<facing>.<n>` | `person.server1.carry.front.2` |
+| Person, until they're animated | `person.<look>.<pose>`, pose = standing, sitting (customers), carrying, cleaning (waiters). A look is only used if it has every pose for that kind of person | `person.waiter1.carrying` |
 | Backdrop | `backdrop.<neighborhood>.<left/right>` | `backdrop.downtown.left` |
 | UI | `ui.<area>.<name>` with state suffix | `ui.hud.coins` |
 | Icon | `icon.<name>` | `icon.bucks` |

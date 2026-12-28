@@ -56,6 +56,14 @@ export class Waiter {
     this.idleSpotFinder = idleSpotFinder;
   }
 
+  get isCarryingFood(): boolean {
+    return this.carriedRecipeId !== undefined;
+  }
+
+  get isCleaning(): boolean {
+    return this.job?.step === "cleaning";
+  }
+
   update(seconds: number): void {
     this.person.update(seconds);
     if (this.person.isReadyToThink) {

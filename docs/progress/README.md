@@ -70,4 +70,11 @@ A waiter comes in at the door and stands beside the serving tables. They don't c
 
 ![The original starting room, with stoves and serving tables on the left, and customers at tables along the back](10-starting-room.png)
 
-The furniture now stands where it does at the start of the original game, and turns to face the right way. The art is from the original game, and belongs to its owners.
+The furniture now stands where it does at the start of the original game, and turns to face the right way.
+
+## 11. Plated.
+*December 28, 2026*
+
+![A waiter carrying a covered dish to a customer, while another customer has a plate of food in front of them](11-serving-customers.png)
+
+Waiters carry food to customers, who eat it, pay and leave a dirty plate for a waiter to clean. Every dish looks the same for now.

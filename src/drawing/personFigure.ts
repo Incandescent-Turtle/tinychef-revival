@@ -18,7 +18,7 @@ const SEAT_HEIGHT = 18;
 /** How far the bottom edge of a person's image is below the middle of their tile. */
 const IMAGE_BOTTOM = 16;
 
-export type Pose = "standing" | "sitting";
+export type Pose = "standing" | "sitting" | "carrying" | "cleaning";
 
 /** A drawing for each pose the person can be in. (0, 0) is the floor between their feet. */
 type PoseDrawings = Partial<Record<Pose, Container>>;

@@ -2,10 +2,11 @@ import type { Application, Container } from "pixi.js";
 import type { Clock } from "../kernel/Clock";
 import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
+import type { Waiter } from "../modules/Waiter";
 import type { WaiterManager } from "../modules/WaiterManager";
 import { createCustomerFigure } from "./createCustomerFigure";
 import { createWaiterFigure } from "./createWaiterFigure";
-import { updatePersonFigure, type PersonFigure } from "./personFigure";
+import { updatePersonFigure, type PersonFigure, type Pose } from "./personFigure";
 
 /** Adds a figure when someone arrives, removes it when they leave, and updates them all on every redraw. */
 export function setUpPeopleDrawing(
@@ -42,11 +43,22 @@ export function setUpPeopleDrawing(
         updatePersonFigure(figure, person, isSeated ? "sitting" : "standing", fractionOfStep);
       }
     }
-    for (const { id, person } of waiters.list) {
-      const figure = figuresByPersonId.get(id);
+    for (const waiter of waiters.list) {
+      const figure = figuresByPersonId.get(waiter.id);
       if (figure) {
-        updatePersonFigure(figure, person, "standing", fractionOfStep);
+        updatePersonFigure(figure, waiter.person, getWaiterPose(waiter), fractionOfStep);
       }
     }
   }
+}
+
+function getWaiterPose(waiter: Waiter): Pose {
+  // A waiter can clean while still holding food they couldn't deliver.
+  if (waiter.isCleaning) {
+    return "cleaning";
+  }
+  if (waiter.isCarryingFood) {
+    return "carrying";
+  }
+  return "standing";
 }
