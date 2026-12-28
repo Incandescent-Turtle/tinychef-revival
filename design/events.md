@@ -73,7 +73,7 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `upgradeUnlocked` | `upgrades` | `kind`, `newLimit` |
 | `customerArrived`, `customerPaid`, `customerGaveUp` | `customers` | `customerId`, plus `amount` or `reason` |
 | `customerLeft` | `customers` | `customerId`. Sent whenever a customer is removed, whatever the reason |
-| `popularityChanged` | `customers` | `from`, `to` |
+| `popularityChanged` | `popularity` | `from`, `to` |
 | `dayStarted` | kernel clock | `date` |
 
 Mods can announce their own, starting with the mod's id: `bank-cap.reached`.

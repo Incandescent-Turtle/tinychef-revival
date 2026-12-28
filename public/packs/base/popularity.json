@@ -1,0 +1,7 @@
+{
+  "popularityMin": 30,
+  "popularityMax": 100,
+  "popularityLossForGiveUp": 1,
+  "referencePeopleCap": 50,
+  "peopleCap": 5
+}

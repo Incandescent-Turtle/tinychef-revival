@@ -2,19 +2,22 @@ import { useEffect, useState } from "preact/hooks";
 import type { Events } from "../kernel/events";
 import type { Economy } from "../modules/Economy";
 import type { Kitchen, Recipe } from "../modules/Kitchen";
+import type { Popularity } from "../modules/Popularity";
 import { CoinCounter } from "./CoinCounter";
 import { MessageBox } from "./MessageBox";
+import { PopularityCounter } from "./PopularityCounter";
 import { RecipeMenu } from "./RecipeMenu";
 
 interface AppProps {
   recipes: Recipe[];
   kitchen: Kitchen;
   economy: Economy;
+  popularity: Popularity;
   events: Events;
 }
 
 /** Everything drawn on top of the restaurant. */
-export function App({ recipes, kitchen, economy, events }: AppProps) {
+export function App({ recipes, kitchen, economy, popularity, events }: AppProps) {
   /** The stove the player is choosing a dish for, if any. */
   const [chosenStoveId, setChosenStoveId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -63,7 +66,10 @@ export function App({ recipes, kitchen, economy, events }: AppProps) {
 
   return (
     <>
-      <CoinCounter economy={economy} events={events} />
+      <div class="counters">
+        <CoinCounter economy={economy} events={events} />
+        <PopularityCounter popularity={popularity} events={events} />
+      </div>
       {renderPopup()}
     </>
   );

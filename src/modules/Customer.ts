@@ -1,5 +1,6 @@
 import type { Position } from "../kernel/position";
 import type { Person } from "./Person";
+import type { Popularity } from "./Popularity";
 import type { Restaurant } from "./Restaurant";
 
 /** The seat a customer chose, and the way there. */
@@ -31,6 +32,7 @@ export class Customer {
   readonly id: string;
   readonly person: Person;
   private readonly restaurant: Restaurant;
+  private readonly popularity: Popularity;
   private readonly patience: CustomerPatience;
   private readonly pickSeat: (from: Position) => SeatChoice | undefined;
   private state: CustomerState = "arriving";
@@ -41,12 +43,14 @@ export class Customer {
     id: string,
     person: Person,
     restaurant: Restaurant,
+    popularity: Popularity,
     patience: CustomerPatience,
     pickSeat: (from: Position) => SeatChoice | undefined,
   ) {
     this.id = id;
     this.person = person;
     this.restaurant = restaurant;
+    this.popularity = popularity;
     this.patience = patience;
     this.pickSeat = pickSeat;
   }
@@ -141,6 +145,7 @@ export class Customer {
   }
 
   private giveUp(): void {
+    this.popularity.lowerAfterCustomerGivesUp();
     this.chosenSeatId = undefined;
     if (!this.tryToGoToDoor()) {
       this.state = "waitingForWayOut";

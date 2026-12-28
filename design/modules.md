@@ -17,7 +17,8 @@ That rule is what makes modding work: every coin spent goes through one place, s
 | `shop` | nothing of its own | what's for sale; buying and selling furniture and decorations | 05 |
 | `upgrades` | how many stoves, serving tables and waiters you may have | raising those limits, hiring waiters and buying a bigger room; some are free at a level, and bucks unlock them early | 02, 05 |
 | `kitchen` | what's on each stove and serving table (one kitchen per restaurant) | timers, spoiling, recovery, serving, quick sell | 03 |
-| `customers` | customers, plates on tables, popularity | arriving, finding a seat, waiting, eating, paying, giving up | 04 |
+| `customers` | customers, plates on tables | arriving, finding a seat, waiting, eating, paying, giving up | 04 |
+| `popularity` | how popular the restaurant is | goes down when a customer gives up, and up when one pays | 04 |
 | `waiters` | waiters and their current jobs | carrying food, clearing tables | 04 |
 | `away` | nothing of its own | works out what happened while you were gone | 07 |
 | `tutorial` | which step you're on | guides a new player | 08 |
@@ -41,7 +42,7 @@ Decorating shows the split. The UI handles the dragging and the green or red mar
 2. `kitchen` moves the food to the table, marks the stove dirty and announces `dishServed`.
 3. `progression` hears it and adds XP. `recipes` hears it and adds one towards the next star.
 4. `waiters` finds the food and carries a portion to a hungry customer.
-5. `customers` finishes the meal, asks `economy` to add the coins, raises popularity and announces `customerPaid`.
+5. `customers` finishes the meal, asks `economy` to add the coins and `popularity` to go up, and announces `customerPaid`.
 6. The UI hears about all of this and plays the sounds and animations.
 
 No step needs to know how another one works, so a mod can add to any of them. A "double XP weekend" mod only touches step 3.

@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Events } from "../kernel/events";
 import type { Economy } from "../modules/Economy";
 import { CoinAmount } from "./CoinAmount";
-
-const HOP = [{ transform: "none" }, { transform: "translateY(-6px)" }, { transform: "none" }];
-const HOP_MILLISECONDS = 300;
+import { hop } from "./hop";
 
 interface CoinCounterProps {
   economy: Economy;
@@ -19,12 +17,12 @@ export function CoinCounter({ economy, events }: CoinCounterProps) {
   useEffect(() => {
     events.on("coinsSpent", () => {
       setCoins(economy.coins);
-      counter.current?.animate(HOP, HOP_MILLISECONDS);
+      hop(counter.current);
     });
   }, []);
 
   return (
-    <div ref={counter} class="coin-counter">
+    <div ref={counter} class="counter">
       <CoinAmount amount={coins} />
     </div>
   );

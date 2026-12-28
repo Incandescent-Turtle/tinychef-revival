@@ -2,6 +2,7 @@ import type { Events } from "../kernel/events";
 import type { Position } from "../kernel/position";
 import { Customer, type CustomerPatience, type SeatChoice } from "./Customer";
 import { Person, type PersonData } from "./Person";
+import type { Popularity } from "./Popularity";
 import type { Furniture, Restaurant } from "./Restaurant";
 
 export interface CustomerData extends CustomerPatience {
@@ -14,6 +15,7 @@ export interface CustomerData extends CustomerPatience {
 export class CustomerManager {
   private customers: Customer[] = [];
   private readonly restaurant: Restaurant;
+  private readonly popularity: Popularity;
   private readonly customerData: CustomerData;
   private readonly personData: PersonData;
   private readonly events: Events;
@@ -22,11 +24,13 @@ export class CustomerManager {
 
   constructor(
     restaurant: Restaurant,
+    popularity: Popularity,
     customerData: CustomerData,
     personData: PersonData,
     events: Events,
   ) {
     this.restaurant = restaurant;
+    this.popularity = popularity;
     this.customerData = customerData;
     this.personData = personData;
     this.events = events;
@@ -78,7 +82,9 @@ export class CustomerManager {
     const { outside, inside } = this.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);
-    return new Customer(id, person, this.restaurant, this.customerData, (from) => this.pickSeat(from));
+    return new Customer(id, person, this.restaurant, this.popularity, this.customerData, (from) =>
+      this.pickSeat(from),
+    );
   }
 
   /** Picks the best free seat they can walk to, or a random one of the best. */

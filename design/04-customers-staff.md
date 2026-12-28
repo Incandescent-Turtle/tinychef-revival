@@ -50,9 +50,9 @@ Original: `peopleCaps[]` per level from live config; empty array returns 5; inde
 | Item | Rule |
 |---|---|
 | Start | 69.29 for a new game (live starting restaurant, `05-restaurant.md` §8); clamped to at least `popularityMin` |
-| Range | clamp `[popularityMin = 30, 100]` (live; bundled 10) |
+| Range | clamp `[popularityMin = 30, 100]` (live; bundled 10); the 100 is `popularityMax` in our pack |
 | Paid meal | `popularity += popularityBonusPerMeal * 50 / peopleCap` (bonus 0.9) |
-| Give-up | `popularity -= popularityLossForGiveUp * 50 / peopleCap` (loss 1.0) |
+| Give-up | `popularity -= popularityLossForGiveUp * 50 / peopleCap` (loss 1.0); the 50 is `referencePeopleCap` in our pack |
 | Offline | unchanged by time away |
 
 - Popularity is a float; no truncation. `popularityToPatronsPower` (0.435) stays in data but is ignored in v1; a mod may enable `cap * (popularity/100)^power`.

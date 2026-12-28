@@ -58,6 +58,9 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Finding a path from between two tiles**: it fails, because the search only moves in whole tiles. Needed when furniture can move, since a customer's chair can be moved while they walk to it.
 - **Dirty tables** (`04-customers-staff.md`): customers should prefer a seat with a clean table, and give up after 10 seconds at a dirty one. Needs plates.
 - **Noticing a new table** (`04-customers-staff.md`): a customer whose seat has no table should start waiting for food if one is put in front of them. Needed when furniture can move.
+- **Popularity rising after a paid meal** (`04-customers-staff.md`). Needs customers who eat and pay.
+- **Saving popularity** (`07-saves.md`): it starts at 69.29 on every refresh. Needs saves.
+- **The people cap rising with level** (`04-customers-staff.md`): it stays at 5, the cap for the first levels. Needs levels.
 - **A browser tab icon.**
 
 ## Later

@@ -7,6 +7,7 @@ import { CustomerManager, type CustomerData } from "./modules/CustomerManager";
 import { Economy } from "./modules/Economy";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
 import type { PersonData } from "./modules/Person";
+import { Popularity, type PopularityData } from "./modules/Popularity";
 import { Restaurant, type Room } from "./modules/Restaurant";
 import { App } from "./ui/App";
 import "./style.css";
@@ -16,25 +17,28 @@ const RECIPES_URL = "packs/base/recipes.json";
 const NEW_GAME_URL = "packs/base/newGame.json";
 const PEOPLE_URL = "packs/base/people.json";
 const CUSTOMERS_URL = "packs/base/customers.json";
+const POPULARITY_URL = "packs/base/popularity.json";
 const TIME_URL = "packs/base/time.json";
 
 const room = await loadJson<Room>(STARTING_ROOM_URL);
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
-const newGame = await loadJson<{ coins: number }>(NEW_GAME_URL);
+const newGame = await loadJson<{ coins: number; popularity: number }>(NEW_GAME_URL);
 const personData = await loadJson<PersonData>(PEOPLE_URL);
 const customerData = await loadJson<CustomerData>(CUSTOMERS_URL);
+const popularityData = await loadJson<PopularityData>(POPULARITY_URL);
 const timeData = await loadJson<TimeData>(TIME_URL);
 const events = new Events();
 const restaurant = new Restaurant(room);
 const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id }) => id);
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
-const customers = new CustomerManager(restaurant, customerData, personData, events);
+const popularity = new Popularity(newGame.popularity, popularityData, events);
+const customers = new CustomerManager(restaurant, popularity, customerData, personData, events);
 const clock = new Clock({ runStep, onReturnFromAway: () => customers.removeAll() }, timeData);
 
 await setUpRestaurantDrawing(getElement("restaurant"), restaurant, kitchen, customers, clock, events);
 render(
-  <App recipes={recipes} kitchen={kitchen} economy={economy} events={events} />,
+  <App recipes={recipes} kitchen={kitchen} economy={economy} popularity={popularity} events={events} />,
   getElement("ui"),
 );
 

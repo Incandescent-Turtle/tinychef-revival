@@ -12,6 +12,9 @@ export interface GameEvents {
   customerArrived: { customerId: string };
   customerLeft: { customerId: string };
 
+  // Popularity
+  popularityChanged: { from: number; to: number };
+
   // Clicks in the room
   stoveClicked: { stoveId: string };
 }
