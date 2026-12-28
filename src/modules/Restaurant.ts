@@ -1,5 +1,5 @@
 import { findShortestPath } from "../kernel/findShortestPath";
-import { getNeighbours, type Position, type Tile } from "../kernel/position";
+import type { Position, Tile } from "../kernel/position";
 
 export interface Room {
   columns: number;
@@ -70,9 +70,17 @@ export class Restaurant {
     return findShortestPath(from, to, (tile) => this.isWalkable(tile));
   }
 
-  /** Doesn't count tiles that only touch it at a corner. */
-  getWalkableTilesBeside(item: Furniture): Tile[] {
-    return getNeighbours(item).filter((tile) => this.isWalkable(tile));
+  /** Includes the tiles diagonally next to it. */
+  getWalkableTilesAround(item: Furniture): Tile[] {
+    const walkableTiles: Tile[] = [];
+    for (let column = item.column - 1; column <= item.column + 1; column += 1) {
+      for (let row = item.row - 1; row <= item.row + 1; row += 1) {
+        if (this.isWalkable({ column, row })) {
+          walkableTiles.push({ column, row });
+        }
+      }
+    }
+    return walkableTiles;
   }
 
   private isWalkable({ column, row }: Tile): boolean {

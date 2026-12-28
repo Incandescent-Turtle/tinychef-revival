@@ -1,7 +1,7 @@
 import { getDistance, type Position, type Tile } from "../kernel/position";
 import { pickRandom } from "../kernel/pickRandom";
 import type { Person } from "./Person";
-import type { Restaurant } from "./Restaurant";
+import type { Furniture, Restaurant } from "./Restaurant";
 
 /** Distances are in tiles. */
 export interface IdleSpotData {
@@ -65,23 +65,38 @@ export class Waiter {
 
   /** Stays put if every spot is taken or blocked. */
   private tryToSetPathToIdleSpot(): void {
-    const path = pickRandom(this.findPathsToIdleSpots());
+    const path = this.findPathToIdleSpot();
     if (path) {
       this.person.setPath(path);
     }
   }
 
-  private findPathsToIdleSpots(): Tile[][] {
+  /** Picks a random spot around the nearest serving table, or around the next nearest if that one has none. */
+  private findPathToIdleSpot(): Tile[] | undefined {
+    for (const servingTable of this.getServingTablesNearestFirst()) {
+      const path = pickRandom(this.findPathsToIdleSpotsAround(servingTable));
+      if (path) {
+        return path;
+      }
+    }
+    return undefined;
+  }
+
+  private getServingTablesNearestFirst(): Furniture[] {
+    const { position } = this.person;
+    const servingTables = this.restaurant.getFurnitureOfKind("servingTable");
+    return servingTables.sort((a, b) => getDistance(position, a) - getDistance(position, b));
+  }
+
+  private findPathsToIdleSpotsAround(servingTable: Furniture): Tile[][] {
     const paths: Tile[][] = [];
-    for (const servingTable of this.restaurant.getFurnitureOfKind("servingTable")) {
-      for (const tile of this.restaurant.getWalkableTilesBeside(servingTable)) {
-        if (this.isTakenByAnotherWaiter(tile)) {
-          continue;
-        }
-        const path = this.restaurant.findPath(this.person.position, tile);
-        if (path) {
-          paths.push(path);
-        }
+    for (const tile of this.restaurant.getWalkableTilesAround(servingTable)) {
+      if (this.isTakenByAnotherWaiter(tile)) {
+        continue;
+      }
+      const path = this.restaurant.findPath(this.person.position, tile);
+      if (path) {
+        paths.push(path);
       }
     }
     return paths;
