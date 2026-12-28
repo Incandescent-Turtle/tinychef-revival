@@ -32,7 +32,9 @@ The [`design/`](design/00-overview.md) folder explains how the game should work,
 
 The rest of the pages are listed in the [overview](design/00-overview.md#5-index-of-design-pages). The game code is in `src/`.
 
-These specs were written with the help of AI tools (Claude), based on research into the original game. I make the design decisions and review the work, but there may still be mistakes. The code and architecture are new; this is a remake from scratch, not a port of the original code (and thus, I may miss things or implement them a little differently)
+The design documents were created after decompiling an IPA file from an old IOS device, as well as reading the bundled assets as well as cached assets (ones the server sent down to devices). So decisions come from the actual game! The architecture and code do not come from the game files, they were designed and written from the ground up. That allows more features to be supported, namely, the ability to add mods and texture packs to the game!
+
+AI tooling was used in the decompilation and reverse engineering process.
 
 ## Running it
 
