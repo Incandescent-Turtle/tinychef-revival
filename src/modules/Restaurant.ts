@@ -70,6 +70,20 @@ export class Restaurant {
     return findShortestPath(from, to, (tile) => this.isWalkable(tile));
   }
 
+  /** Like `findPath`, but stops on the tile just before `to`. */
+  findPathBeside(from: Tile, to: Tile): Tile[] | undefined {
+    const path = this.findPath(from, to);
+    return path?.slice(0, -1);
+  }
+
+  /** It can be any tile in the room, even one with furniture on it. */
+  pickRandomTile(): Tile {
+    return {
+      column: 1 + Math.floor(Math.random() * this.columns),
+      row: 1 + Math.floor(Math.random() * this.rows),
+    };
+  }
+
   /** Includes the tiles diagonally next to it. */
   getWalkableTilesAround(item: Furniture): Tile[] {
     const walkableTiles: Tile[] = [];

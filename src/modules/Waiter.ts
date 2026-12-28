@@ -39,12 +39,23 @@ export class Waiter {
   }
 
   private think(): void {
-    if (!this.canStayHere()) {
-      this.tryToSetPathToIdleSpot();
+    if (this.canStayHere()) {
+      return;
+    }
+
+    const path = this.findPathToIdleSpot() ?? this.findPathToRandomPlace();
+    if (path) {
+      this.person.setPath(path);
     }
   }
 
   private canStayHere(): boolean {
+    const hasServingTables = this.restaurant.getFurnitureOfKind("servingTable").length > 0;
+    if (!hasServingTables) {
+      // There's nothing to stand beside, so anywhere will do.
+      return true;
+    }
+
     const { position } = this.person;
     return this.isNearServingTable(position) && !this.isTakenByAnotherWaiter(position);
   }
@@ -63,14 +74,6 @@ export class Waiter {
     );
   }
 
-  /** Stays put if every spot is taken or blocked. */
-  private tryToSetPathToIdleSpot(): void {
-    const path = this.findPathToIdleSpot();
-    if (path) {
-      this.person.setPath(path);
-    }
-  }
-
   /** Picks a random spot around the nearest serving table, or around the next nearest if that one has none. */
   private findPathToIdleSpot(): Tile[] | undefined {
     for (const servingTable of this.getServingTablesNearestFirst()) {
@@ -80,6 +83,11 @@ export class Waiter {
       }
     }
     return undefined;
+  }
+
+  /** Waiters wander like this while every idle spot is taken or blocked. */
+  private findPathToRandomPlace(): Tile[] | undefined {
+    return this.restaurant.findPathBeside(this.person.position, this.restaurant.pickRandomTile());
   }
 
   private getServingTablesNearestFirst(): Furniture[] {
