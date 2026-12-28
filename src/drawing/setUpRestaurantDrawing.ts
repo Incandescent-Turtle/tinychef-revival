@@ -14,7 +14,7 @@ import {
   updateStoveLabel,
 } from "./furnitureLabels";
 import { loadImages } from "./loadImages";
-import { setUpCustomerDrawing } from "./setUpCustomerDrawing";
+import { setUpPeopleDrawing } from "./setUpPeopleDrawing";
 import { tileToScreen } from "./tilePosition";
 
 const BASE_ART_URL = "packs/base/assets/manifest.json";
@@ -70,7 +70,7 @@ export async function setUpRestaurantDrawing(
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
-  setUpCustomerDrawing(furnitureAndPeople, customers, clock, events, pixiApp);
+  setUpPeopleDrawing(furnitureAndPeople, customers, clock, events, pixiApp);
   setUpStoveClicks(viewport, restaurant, events);
 
   setUpPanAndZoom(viewport);
