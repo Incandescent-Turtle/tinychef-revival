@@ -1,6 +1,7 @@
 {
   "popularityMin": 30,
   "popularityMax": 100,
+  "popularityBonusPerMeal": 0.9,
   "popularityLossForGiveUp": 1,
   "referencePeopleCap": 50,
   "peopleCap": 5

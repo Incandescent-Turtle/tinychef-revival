@@ -58,10 +58,9 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
 - **A setting for how long the game runs in a hidden tab** (D44): 2 minutes by default, up to about 30. Say that popularity can drop in that time. Needs a settings screen.
 - **Finding a path from between two tiles**: it fails, because the search only moves in whole tiles. Needed when furniture can move, since a customer's chair can be moved while they walk to it.
+- **Selling the food left on customers' tables** (`04-customers-staff.md`) when everyone is sent home, such as after time away. For now it's thrown away. Goes with the coins earned while you were away.
 - **Dirty serving tables** (`03-cooking.md`): a serving table should need cleaning once its food runs out. For now it's empty straight away.
-- **Dirty tables** (`04-customers-staff.md`): customers should prefer a seat with a clean table, and give up after 10 seconds at a dirty one. Needs plates.
 - **Noticing a new table** (`04-customers-staff.md`): a customer whose seat has no table should start waiting for food if one is put in front of them. Needed when furniture can move.
-- **Popularity rising after a paid meal** (`04-customers-staff.md`). Needs customers who eat and pay.
 - **Saving popularity** (`07-saves.md`): it starts at 69.29 on every refresh. Needs saves.
 - **The people cap rising with level** (`04-customers-staff.md`): it stays at 5, the cap for the first levels. Needs levels.
 - **Idle waiters turning, and keeping off the tile inside the door** (`04-customers-staff.md` §7.1): an idle waiter should sometimes turn to face another way. They also shouldn't choose the tile just inside the door to wait on, which only matters if a serving table is next to it. Turning needs people drawn facing different ways.

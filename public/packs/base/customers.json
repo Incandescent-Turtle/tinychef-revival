@@ -3,5 +3,6 @@
   "minCustomers": 2,
   "waitForSeatTime": 5,
   "waitForTableTime": 10,
+  "waitForCleanTableTime": 10,
   "waitForFoodTime": 20
 }

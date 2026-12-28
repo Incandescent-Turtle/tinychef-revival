@@ -1,9 +1,8 @@
 import type { Events } from "../kernel/events";
 import type { Position } from "../kernel/position";
-import { Customer, type CustomerPatience, type SeatChoice } from "./Customer";
+import { Customer, type CustomerModules, type CustomerPatience, type SeatChoice } from "./Customer";
 import { Person, type PersonData } from "./Person";
-import type { Popularity } from "./Popularity";
-import type { Furniture, Restaurant } from "./Restaurant";
+import type { Furniture } from "./Restaurant";
 
 export interface CustomerData extends CustomerPatience {
   /** Seconds between checks for whether someone new should come in. */
@@ -14,8 +13,7 @@ export interface CustomerData extends CustomerPatience {
 
 export class CustomerManager {
   private customers: Customer[] = [];
-  private readonly restaurant: Restaurant;
-  private readonly popularity: Popularity;
+  private readonly modules: CustomerModules;
   private readonly customerData: CustomerData;
   private readonly personData: PersonData;
   private readonly events: Events;
@@ -23,14 +21,12 @@ export class CustomerManager {
   private arrivalCount = 0;
 
   constructor(
-    restaurant: Restaurant,
-    popularity: Popularity,
+    modules: CustomerModules,
     customerData: CustomerData,
     personData: PersonData,
     events: Events,
   ) {
-    this.restaurant = restaurant;
-    this.popularity = popularity;
+    this.modules = modules;
     this.customerData = customerData;
     this.personData = personData;
     this.events = events;
@@ -76,7 +72,7 @@ export class CustomerManager {
   }
 
   private getTargetCustomerCount(): number {
-    const { peopleCap, percent } = this.popularity;
+    const { peopleCap, percent } = this.modules.popularity;
     const customerCountFromPopularity = Math.floor((peopleCap * percent) / 100);
     return Math.max(customerCountFromPopularity, this.customerData.minCustomers);
   }
@@ -90,10 +86,10 @@ export class CustomerManager {
   private createCustomer(): Customer {
     this.arrivalCount += 1;
     const id = `customer${this.arrivalCount}`;
-    const { outside, inside } = this.restaurant.door;
+    const { outside, inside } = this.modules.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);
-    return new Customer(id, person, this.restaurant, this.popularity, this.customerData, (from) =>
+    return new Customer(id, person, this.modules, this.customerData, this.events, (from) =>
       this.pickSeat(from),
     );
   }
@@ -108,7 +104,7 @@ export class CustomerManager {
     choices.sort((a, b) => b.score - a.score || a.tieBreaker - b.tieBreaker);
 
     for (const { seat } of choices) {
-      const path = this.restaurant.findPath(from, seat);
+      const path = this.modules.restaurant.findPath(from, seat);
       if (path) {
         return { seatId: seat.id, path };
       }
@@ -118,11 +114,16 @@ export class CustomerManager {
 
   private getFreeSeats(): Furniture[] {
     const takenSeatIds = this.customers.map(({ seatId }) => seatId);
-    return this.restaurant.getFurnitureOfKind("chair").filter(({ id }) => !takenSeatIds.includes(id));
+    return this.modules.restaurant.getFurnitureOfKind("chair").filter(({ id }) => !takenSeatIds.includes(id));
   }
 
-  /** Customers prefer a seat with a table, because they can't be served without one. */
+  /** Customers prefer a seat with a table, because they can't be served without one. A clean table is better still. */
   private scoreSeat(seat: Furniture): number {
-    return this.restaurant.hasTable(seat.id) ? 1 : 0;
+    const { restaurant, plates } = this.modules;
+    const tableId = restaurant.tableIdBySeatId[seat.id];
+    if (!tableId) {
+      return 0;
+    }
+    return plates.hasDirtyPlate(tableId) ? 1 : 2;
   }
 }

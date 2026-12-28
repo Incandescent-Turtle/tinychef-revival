@@ -3,8 +3,9 @@ import type { Events } from "../kernel/events";
 export interface PopularityData {
   popularityMin: number;
   popularityMax: number;
-  /** The loss when the people cap equals `referencePeopleCap`. A smaller cap makes it bigger. */
+  popularityBonusPerMeal: number;
   popularityLossForGiveUp: number;
+  /** The bonus/loss above are for this cap; if the amount of customers is smaller, then the bonus/loss is bigger */
   referencePeopleCap: number;
   /** The most customers the restaurant can attract, when popularity is 100. */
   peopleCap: number;
@@ -30,10 +31,16 @@ export class Popularity {
     return this.data.peopleCap;
   }
 
+  raiseAfterPaidMeal(): void {
+    this.changeTo(this.currentPercent + this.scaleToPeopleCap(this.data.popularityBonusPerMeal));
+  }
+
   lowerAfterCustomerGivesUp(): void {
-    const { popularityLossForGiveUp, referencePeopleCap, peopleCap } = this.data;
-    const loss = (popularityLossForGiveUp * referencePeopleCap) / peopleCap;
-    this.changeTo(this.currentPercent - loss);
+    this.changeTo(this.currentPercent - this.scaleToPeopleCap(this.data.popularityLossForGiveUp));
+  }
+
+  private scaleToPeopleCap(amount: number): number {
+    return (amount * this.data.referencePeopleCap) / this.data.peopleCap;
   }
 
   private changeTo(percent: number): void {

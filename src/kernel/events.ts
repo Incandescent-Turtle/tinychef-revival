@@ -13,9 +13,11 @@ export interface GameEvents {
 
   // Economy
   coinsSpent: { amount: number; reason: string };
+  coinsEarned: { amount: number; source: string };
 
   // Customers
   customerArrived: { customerId: string };
+  customerPaid: { customerId: string; amount: number };
   customerLeft: { customerId: string };
 
   // Waiters

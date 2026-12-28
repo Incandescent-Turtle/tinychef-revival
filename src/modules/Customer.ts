@@ -1,9 +1,20 @@
+import type { Events } from "../kernel/events";
 import type { Position } from "../kernel/position";
+import type { Economy } from "./Economy";
+import type { Kitchen } from "./Kitchen";
 import type { Person } from "./Person";
+import type { PlateManager } from "./PlateManager";
 import type { Popularity } from "./Popularity";
 import type { Restaurant } from "./Restaurant";
 
-/** The seat a customer chose, and the way there. */
+export interface CustomerModules {
+  restaurant: Restaurant;
+  kitchen: Kitchen;
+  plates: PlateManager;
+  economy: Economy;
+  popularity: Popularity;
+}
+
 export interface SeatChoice {
   seatId: string;
   path: Position[];
@@ -14,6 +25,7 @@ export interface CustomerPatience {
   waitForSeatTime: number;
   /** For customers whose seat has no table. */
   waitForTableTime: number;
+  waitForCleanTableTime: number;
   waitForFoodTime: number;
 }
 
@@ -22,21 +34,32 @@ type CustomerState =
   | "waitingForSeat"
   | "walkingToSeat"
   | "waitingForTable"
+  | "waitingForCleanTable"
   | "waitingForFood"
+  | "eating"
+  | "finishedEating"
   | "waitingForWayOut"
   | "walkingToDoor"
   | "walkingOutOfDoor"
   | "gone";
 
 /** The states where a customer gives up if they wait too long. */
-type WaitingState = "waitingForSeat" | "waitingForTable" | "waitingForFood";
+type WaitingState = "waitingForSeat" | "waitingForTable" | "waitingForCleanTable" | "waitingForFood";
+
+const SEATED_STATES: CustomerState[] = [
+  "waitingForTable",
+  "waitingForCleanTable",
+  "waitingForFood",
+  "eating",
+  "finishedEating",
+];
 
 export class Customer {
   readonly id: string;
   readonly person: Person;
-  private readonly restaurant: Restaurant;
-  private readonly popularity: Popularity;
+  private readonly modules: CustomerModules;
   private readonly patience: CustomerPatience;
+  private readonly events: Events;
   private readonly pickSeat: (from: Position) => SeatChoice | undefined;
   private state: CustomerState = "arriving";
   private chosenSeatId: string | undefined;
@@ -45,21 +68,21 @@ export class Customer {
   constructor(
     id: string,
     person: Person,
-    restaurant: Restaurant,
-    popularity: Popularity,
+    modules: CustomerModules,
     patience: CustomerPatience,
+    events: Events,
     pickSeat: (from: Position) => SeatChoice | undefined,
   ) {
     this.id = id;
     this.person = person;
-    this.restaurant = restaurant;
-    this.popularity = popularity;
+    this.modules = modules;
     this.patience = patience;
+    this.events = events;
     this.pickSeat = pickSeat;
   }
 
   get isSeated(): boolean {
-    return this.state === "waitingForTable" || this.state === "waitingForFood";
+    return SEATED_STATES.includes(this.state);
   }
 
   /** True once they've walked out of the door. */
@@ -70,6 +93,11 @@ export class Customer {
   /** The seat they're sitting on or walking to. */
   get seatId(): string | undefined {
     return this.chosenSeatId;
+  }
+
+  /** The table at their seat, if there is one. */
+  private get tableId(): string | undefined {
+    return this.chosenSeatId && this.modules.restaurant.tableIdBySeatId[this.chosenSeatId];
   }
 
   update(seconds: number): void {
@@ -96,8 +124,19 @@ export class Customer {
         this.sitDown();
         break;
       case "waitingForTable":
-      case "waitingForFood":
         this.waitOrGiveUp();
+        break;
+      case "waitingForCleanTable":
+        this.checkForCleanTable();
+        break;
+      case "waitingForFood":
+        this.checkForFood();
+        break;
+      case "eating":
+        this.eat();
+        break;
+      case "finishedEating":
+        this.leave();
         break;
       case "waitingForWayOut":
         this.tryToSetPathToDoor();
@@ -126,12 +165,52 @@ export class Customer {
   }
 
   private sitDown(): void {
-    const hasTable = this.chosenSeatId !== undefined && this.restaurant.hasTable(this.chosenSeatId);
-    if (hasTable) {
+    if (!this.tableId) {
+      this.startWaiting("waitingForTable", this.patience.waitForTableTime);
+    } else if (this.modules.plates.hasDirtyPlate(this.tableId)) {
+      this.startWaiting("waitingForCleanTable", this.patience.waitForCleanTableTime);
+    } else {
+      this.startWaiting("waitingForFood", this.patience.waitForFoodTime);
+    }
+  }
+
+  private checkForCleanTable(): void {
+    if (this.tableId && !this.modules.plates.hasDirtyPlate(this.tableId)) {
       this.startWaiting("waitingForFood", this.patience.waitForFoodTime);
     } else {
-      this.startWaiting("waitingForTable", this.patience.waitForTableTime);
+      this.waitOrGiveUp();
     }
+  }
+
+  private checkForFood(): void {
+    if (this.tableId && this.modules.plates.hasFood(this.tableId)) {
+      this.state = "eating";
+    } else {
+      this.waitOrGiveUp();
+    }
+  }
+
+  /** Eats until the food is gone, and then pays for it. */
+  private eat(): void {
+    const { plates } = this.modules;
+    const plate = this.tableId && plates.platesByTableId[this.tableId];
+    if (!this.tableId || !plate) {
+      return;
+    }
+
+    plates.eatFrom(this.tableId, this.person.thinkInterval);
+    if (!plates.hasFood(this.tableId)) {
+      this.payFor(plate.recipeId);
+      this.state = "finishedEating";
+    }
+  }
+
+  private payFor(recipeId: string): void {
+    const { kitchen, economy, popularity } = this.modules;
+    const amount = kitchen.getRecipe(recipeId).servingPrice;
+    economy.earn({ amount, source: "meal" });
+    popularity.raiseAfterPaidMeal();
+    this.events.emit("customerPaid", { customerId: this.id, amount });
   }
 
   private startWaiting(state: WaitingState, seconds: number): void {
@@ -148,7 +227,12 @@ export class Customer {
   }
 
   private giveUp(): void {
-    this.popularity.lowerAfterCustomerGivesUp();
+    this.modules.popularity.lowerAfterCustomerGivesUp();
+    this.leave();
+  }
+
+  /** Frees their seat and sets off for the door. */
+  private leave(): void {
     this.chosenSeatId = undefined;
     if (!this.tryToSetPathToDoor()) {
       this.state = "waitingForWayOut";
@@ -157,7 +241,8 @@ export class Customer {
 
   /** Returns false, and stays put, if the way is blocked. */
   private tryToSetPathToDoor(): boolean {
-    const path = this.restaurant.findPath(this.person.position, this.restaurant.door.inside);
+    const { restaurant } = this.modules;
+    const path = restaurant.findPath(this.person.position, restaurant.door.inside);
     if (!path) {
       return false;
     }
@@ -173,7 +258,7 @@ export class Customer {
   }
 
   private setPathOutOfDoor(): void {
-    this.person.setPath([this.restaurant.door.outside]);
+    this.person.setPath([this.modules.restaurant.door.outside]);
     this.state = "walkingOutOfDoor";
   }
 }

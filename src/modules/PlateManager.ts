@@ -38,6 +38,12 @@ export class PlateManager {
     return state === "full" || state === "halfEaten";
   }
 
+  /** True until the plate has been cleaned away. */
+  hasDirtyPlate(tableId: string): boolean {
+    const state = this.plates[tableId]?.state;
+    return state === "dirty" || state === "beingCleaned";
+  }
+
   /** Puts a full plate on the table, replacing any plate that's already there. */
   putFoodOnTable(tableId: string, recipeId: string): void {
     this.plates[tableId] = {

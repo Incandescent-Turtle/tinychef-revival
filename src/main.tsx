@@ -40,7 +40,12 @@ const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 const plates = new PlateManager(plateData, events);
 const popularity = new Popularity(newGame.popularity, popularityData, events);
-const customers = new CustomerManager(restaurant, popularity, customerData, personData, events);
+const customers = new CustomerManager(
+  { restaurant, kitchen, plates, economy, popularity },
+  customerData,
+  personData,
+  events,
+);
 const waiters = new WaiterManager(restaurant, newGame.waiterCount, waiterData, personData, events);
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 

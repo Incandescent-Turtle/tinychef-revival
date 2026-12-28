@@ -15,11 +15,14 @@ export function CoinCounter({ economy, events }: CoinCounterProps) {
   const counter = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    events.on("coinsSpent", () => {
-      setCoins(economy.coins);
-      hop(counter.current);
-    });
+    events.on("coinsSpent", showCoins);
+    events.on("coinsEarned", showCoins);
   }, []);
+
+  function showCoins(): void {
+    setCoins(economy.coins);
+    hop(counter.current);
+  }
 
   return (
     <div ref={counter} class="counter">

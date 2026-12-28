@@ -61,10 +61,6 @@ export class Restaurant {
     return this.items.filter((item) => item.kind === kind);
   }
 
-  hasTable(seatId: string): boolean {
-    return this.tableIdBySeatId[seatId] !== undefined;
-  }
-
   /** The way around the furniture, or undefined if it's blocked. `to` can have furniture on it, such as a chair to sit on. */
   findPath(from: Tile, to: Tile): Tile[] | undefined {
     return findShortestPath(from, to, (tile) => this.isWalkable(tile));

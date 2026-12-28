@@ -66,6 +66,9 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `cookCancelled` | `kitchen` | `stoveId`, `recipeId` |
 | `dishSpoiled` | `kitchen` | `stoveId`, `recipeId` |
 | `dishServed` | `kitchen` | `recipeId`, `servingsAdded`, `servingTableId` |
+| `servingTaken` | `kitchen` | `recipeId`, `servingsLeft`, `servingTableId` |
+| `foodPutOnTable`, `plateEmptied` | `plates` | `tableId`, `recipeId` |
+| `plateCleaned` | `plates` | `tableId` |
 | `starEarned` | `recipes` | `recipeId`, `stars` |
 | `cookbookUnlocked` | `recipes` | `cookbookId` |
 | `furniturePlaced`, `furnitureMoved`, `furnitureRemoved` | `restaurant` | `furnitureId`, `x`, `y` |

@@ -16,6 +16,12 @@ export class Economy {
     return this.balance;
   }
 
+  /** The source says where they came from, such as "meal". */
+  earn({ amount, source }: { amount: number; source: string }): void {
+    this.balance += amount;
+    this.events.emit("coinsEarned", { amount, source });
+  }
+
   /** Takes the coins, or takes nothing if there aren't enough. The reason says what they're for, such as "recipe". */
   spend({ amount, reason }: { amount: number; reason: string }): ActionResult {
     // Free things aren't announced, because no coins were spent.
