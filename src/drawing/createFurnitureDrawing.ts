@@ -1,4 +1,4 @@
-import { Assets, Container, Graphics, Sprite, type Texture } from "pixi.js";
+import { Assets, Graphics, Sprite, type Container, type Texture } from "pixi.js";
 import type { Furniture, FurnitureKind } from "../modules/Restaurant";
 import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 
@@ -16,25 +16,21 @@ const BLOCK_SCALE = 0.8;
 
 const SHADOW_COLOR = "#000000";
 
-export function createFurnitureDrawing(furniture: readonly Furniture[]): Container {
-  // Pixi draws children with a higher zIndex on top of the others.
-  const layer = new Container({ sortableChildren: true });
-  for (const item of furniture) {
-    const drawing = createItemDrawing(item.kind);
-    const position = tileToScreen(item.column, item.row);
-    drawing.position.set(position.x, position.y);
-    // Furniture lower on the screen is closer to us, so it covers what's behind it.
-    drawing.zIndex = position.y;
-    // So we can tell which item was clicked.
-    drawing.label = item.id;
-    drawing.eventMode = "static";
-    layer.addChild(drawing);
-  }
-  return layer;
+/** Makes the drawing for one piece of furniture. */
+export function createFurnitureDrawing(item: Furniture): Container {
+  const drawing = createImageOrBlock(item.kind);
+  const position = tileToScreen(item.column, item.row);
+  drawing.position.set(position.x, position.y);
+  // Furniture lower on the screen is closer to us, so it covers what's behind it.
+  drawing.zIndex = position.y;
+  // So we can tell which item was clicked.
+  drawing.label = item.id;
+  drawing.eventMode = "static";
+  return drawing;
 }
 
-/** Draws the item's image, or a coloured block if it doesn't have one. */
-function createItemDrawing(kind: FurnitureKind): Container {
+/** Uses a coloured block for furniture that doesn't have an image. */
+function createImageOrBlock(kind: FurnitureKind): Container {
   const imageId = `furn.${kind}.main`;
   if (Assets.cache.has(imageId)) return createImageDrawing(Assets.get(imageId));
 

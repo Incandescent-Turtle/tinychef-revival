@@ -1,5 +1,5 @@
 import { Viewport } from "pixi-viewport";
-import { Application } from "pixi.js";
+import { Application, Container } from "pixi.js";
 import type { Clock } from "../kernel/Clock";
 import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
@@ -49,8 +49,11 @@ export async function setUpRestaurantDrawing(
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
   viewport.addChild(createFloorDrawing(restaurant.columns, restaurant.rows));
-  // People go in the same layer, so they can walk in front of furniture and behind it.
-  const furnitureAndPeople = createFurnitureDrawing(restaurant.furniture);
+  // Furniture and people share a layer that sorts them by zIndex, so people can walk in front of furniture and behind it.
+  const furnitureAndPeople = new Container({ sortableChildren: true });
+  for (const item of restaurant.furniture) {
+    furnitureAndPeople.addChild(createFurnitureDrawing(item));
+  }
   viewport.addChild(furnitureAndPeople);
   pixiApp.stage.addChild(viewport);
 
