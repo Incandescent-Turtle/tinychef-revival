@@ -10,6 +10,7 @@ export interface GameEvents {
 
   // Customers
   customerArrived: { customerId: string };
+  customerLeft: { customerId: string };
 
   // Clicks in the room
   stoveClicked: { stoveId: string };

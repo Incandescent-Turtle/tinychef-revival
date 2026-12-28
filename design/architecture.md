@@ -81,6 +81,7 @@ Each module keeps its data as plain JSON, so saving just means writing it out. T
 
 - The simulation runs in fixed steps, 10 per second. The drawing smooths the movement in between. The same start and the same inputs always give the same result.
 - Timers, such as a dish cooking, store the real time they finish (`07-saves.md`).
+- When the tab is hidden, the game runs normally for `secondsUntilAway`, then stops (D44). Dishes keep cooking, and people are cleared when the player comes back.
 - Time away is worked out with the formulas in `07-saves.md`, not by replaying every step.
 
 ## Text and assets (D41, D42)

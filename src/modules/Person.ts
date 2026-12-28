@@ -14,6 +14,7 @@ export interface PersonData {
 /** What customers and waiters have in common: walking, and stopping to think about what to do next. */
 export class Person {
   private currentPosition: Position;
+  private positionBefore: Position;
   /** The places left to walk to, in order. */
   private path: Position[] = [];
   private secondsUntilThink = 0;
@@ -21,11 +22,17 @@ export class Person {
 
   constructor(position: Position, data: PersonData) {
     this.currentPosition = position;
+    this.positionBefore = position;
     this.data = data;
   }
 
   get position(): Readonly<Position> {
     return this.currentPosition;
+  }
+
+  /** Where they were one step ago, so the drawing can glide between the two. */
+  get previousPosition(): Readonly<Position> {
+    return this.positionBefore;
   }
 
   get isWalking(): boolean {
@@ -38,6 +45,7 @@ export class Person {
 
   /** Walks, or waits for the next think if standing still. Returns true when it's time to think. */
   update(seconds: number): boolean {
+    this.positionBefore = this.currentPosition;
     if (this.isWalking) {
       this.walk(this.data.walkSpeed * seconds);
       const hasArrived = !this.isWalking;
@@ -74,7 +82,7 @@ function getDistance(from: Position, to: Position): number {
 }
 
 /** `fraction` is how much of the way to go, from 0 to 1. */
-function moveTowards(from: Position, to: Position, fraction: number): Position {
+export function moveTowards(from: Position, to: Position, fraction: number): Position {
   return {
     column: from.column + (to.column - from.column) * fraction,
     row: from.row + (to.row - from.row) * fraction,

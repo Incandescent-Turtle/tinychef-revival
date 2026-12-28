@@ -11,7 +11,7 @@ export interface CustomerData extends PersonData {
 }
 
 export class CustomerManager {
-  private readonly customers: Customer[] = [];
+  private customers: Customer[] = [];
   private readonly restaurant: Restaurant;
   private readonly data: CustomerData;
   private readonly events: Events;
@@ -34,6 +34,15 @@ export class CustomerManager {
     this.letCustomersIn(seconds);
     for (const customer of this.customers) {
       customer.update(seconds);
+    }
+  }
+
+  /** Empties the restaurant. New customers arrive as usual. */
+  removeEveryone(): void {
+    const leavingCustomers = this.customers;
+    this.customers = [];
+    for (const { id } of leavingCustomers) {
+      this.events.emit("customerLeft", { customerId: id });
     }
   }
 

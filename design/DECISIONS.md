@@ -67,3 +67,4 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D41 | Text | Always looked up by key, with one file per language in each pack. Mods may use plain text. |
 | D42 | Packs | One pack can hold values, text and assets. Missing assets show a labelled block. |
 | D43 | Turning mods on or off | Saves and reloads the game. |
+| D44 | Hidden tab | `[proposed]` The game runs normally for 2 minutes (`secondsUntilAway`), then stops and counts as time away. When you come back, the restaurant starts empty and new customers arrive, as in the original. The original counted anything over 60 seconds. Reason: switching tabs is more casual than leaving a phone app. |

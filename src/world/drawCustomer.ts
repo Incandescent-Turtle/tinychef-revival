@@ -1,5 +1,6 @@
 import { Container, Graphics } from "pixi.js";
 import type { Customer } from "../modules/Customer";
+import { moveTowards } from "../modules/Person";
 import { tileToScreen } from "./tilePosition";
 
 const SHIRT_COLORS = ["#3d7ea6", "#d1495b", "#7a5ea8", "#3f8f6b", "#e09f3e"];
@@ -39,10 +40,18 @@ export function createCustomerDrawing(): CustomerDrawing {
   return { container, legs, upperBody };
 }
 
-/** Moves the drawing to where the customer is, and sits it down when they do. */
-export function updateCustomerDrawing(drawing: CustomerDrawing, customer: Customer): void {
+/**
+ * Moves the drawing to where the customer is, and sits it down when they do.
+ * `fractionOfStep` comes from `Clock.getFractionOfStep`.
+ */
+export function updateCustomerDrawing(
+  drawing: CustomerDrawing,
+  customer: Customer,
+  fractionOfStep: number,
+): void {
   const { container, legs, upperBody } = drawing;
-  const position = tileToScreen(customer.position.column, customer.position.row);
+  const { column, row } = moveTowards(customer.previousPosition, customer.position, fractionOfStep);
+  const position = tileToScreen(column, row);
   container.position.set(position.x, position.y);
   // Just in front of a chair on the same tile.
   container.zIndex = position.y + 1;

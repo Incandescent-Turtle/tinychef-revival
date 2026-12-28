@@ -13,17 +13,17 @@
 - **Pathfinding**: the shortest way between two tiles, around the furniture.
 - **People**: what customers and waiters share: walking along a path, and thinking once a second.
 - **Customers arrive**: they come in at the door, choose a seat and sit down. Two for now, the original's minimum.
+- **Smooth walking**, and a clock that keeps the game running for 2 minutes after you hide its tab, then stops. The restaurant starts empty when you come back (D44).
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Smooth walking**: glide between steps instead of jumping, and decide what people do while the browser tab is hidden.
-2. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
-3. **Waiters arrive**: they come in and stand near the serving tables.
-4. **Waiters deliver**: they carry a portion to a seated customer.
-5. **Customers eat and pay**, then leave a dirty plate.
-6. **Cleaning**: a waiter clears the plate, or the player clicks it.
-7. **Save** in the browser, and carry on after a refresh.
+1. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
+2. **Waiters arrive**: they come in and stand near the serving tables.
+3. **Waiters deliver**: they carry a portion to a seated customer.
+4. **Customers eat and pay**, then leave a dirty plate.
+5. **Cleaning**: a waiter clears the plate, or the player clicks it.
+6. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -54,6 +54,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Faster pathfinding for big rooms**: fast enough up to about 30x30. If bigger rooms turn out slow, first remember which tiles have furniture, then switch the search to A*, and then remember whole routes until the furniture moves.
 - **Drawing furniture facing other ways** (`05-restaurant.md`): chairs have an angle, but there's only one chair image, and it faces the next column.
 - **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
+- **A setting for how long the game runs in a hidden tab** (D44): 2 minutes by default, up to about 30. Say that popularity can drop in that time. Needs a settings screen.
 - **A browser tab icon.**
 
 ## Later

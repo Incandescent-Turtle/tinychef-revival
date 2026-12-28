@@ -1,10 +1,10 @@
 import { Viewport } from "pixi-viewport";
 import { Application } from "pixi.js";
+import type { Clock } from "../kernel/Clock";
 import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
 import type { Kitchen } from "../modules/Kitchen";
 import type { Restaurant } from "../modules/Restaurant";
-import { createCustomerDrawing, updateCustomerDrawing } from "./drawCustomer";
 import { drawFloor } from "./drawFloor";
 import { drawFurniture } from "./drawFurniture";
 import {
@@ -14,6 +14,7 @@ import {
   updateStoveLabel,
 } from "./furnitureLabels";
 import { loadImages } from "./loadImages";
+import { setUpCustomerDrawing } from "./setUpCustomerDrawing";
 import { tileToScreen } from "./tilePosition";
 
 const IMAGE_MANIFEST_URL = "packs/base/assets/manifest.json";
@@ -27,6 +28,7 @@ export async function createWorld(
   restaurant: Restaurant,
   kitchen: Kitchen,
   customers: CustomerManager,
+  clock: Clock,
   events: Events,
 ): Promise<void> {
   const pixiApp = new Application();
@@ -62,13 +64,7 @@ export async function createWorld(
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
-  events.on("customerArrived", ({ customerId }) => {
-    const customer = customers.list.find(({ id }) => id === customerId);
-    if (!customer) return;
-    const drawing = createCustomerDrawing();
-    furnitureAndPeople.addChild(drawing.container);
-    pixiApp.ticker.add(() => updateCustomerDrawing(drawing, customer));
-  });
+  setUpCustomerDrawing(furnitureAndPeople, customers, clock, events, pixiApp);
   announceStoveClicks(viewport, restaurant, events);
 
   addPanAndZoom(viewport);

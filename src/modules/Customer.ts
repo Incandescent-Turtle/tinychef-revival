@@ -25,6 +25,10 @@ export class Customer {
     return this.person.position;
   }
 
+  get previousPosition(): Readonly<Position> {
+    return this.person.previousPosition;
+  }
+
   get isSeated(): boolean {
     return this.state === "seated";
   }

@@ -1,4 +1,5 @@
 import { render } from "preact";
+import { Clock, SECONDS_PER_STEP, type TimeData } from "./kernel/Clock";
 import { Events } from "./kernel/events";
 import { loadJson } from "./kernel/loadJson";
 import { CustomerManager, type CustomerData } from "./modules/CustomerManager";
@@ -13,30 +14,44 @@ const STARTING_ROOM_URL = "packs/base/room.json";
 const RECIPES_URL = "packs/base/recipes.json";
 const NEW_GAME_URL = "packs/base/newGame.json";
 const PEOPLE_URL = "packs/base/people.json";
-const STEPS_PER_SECOND = 10;
+const TIME_URL = "packs/base/time.json";
 
 const room = await loadJson<Room>(STARTING_ROOM_URL);
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
 const newGame = await loadJson<{ coins: number }>(NEW_GAME_URL);
 const peopleData = await loadJson<CustomerData>(PEOPLE_URL);
+const timeData = await loadJson<TimeData>(TIME_URL);
 const events = new Events();
 const restaurant = new Restaurant(room);
 const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id }) => id);
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 const customers = new CustomerManager(restaurant, peopleData, events);
+const clock = new Clock({ runStep, restart: () => customers.removeEveryone() }, timeData);
 
-await createWorld(getElement("world"), restaurant, kitchen, customers, events);
+await createWorld(getElement("world"), restaurant, kitchen, customers, clock, events);
 render(
   <App recipes={recipes} kitchen={kitchen} economy={economy} events={events} />,
   getElement("ui"),
 );
 
-setInterval(runStep, 1000 / STEPS_PER_SECOND);
+clock.start(Date.now());
+document.addEventListener("visibilitychange", updatePlayerPresence);
+// The game can open in a tab that's already hidden.
+updatePlayerPresence();
+setInterval(() => clock.update(Date.now()), SECONDS_PER_STEP * 1000);
+
+function updatePlayerPresence(): void {
+  if (document.hidden) {
+    clock.playerLeft(Date.now());
+  } else {
+    clock.playerReturned(Date.now());
+  }
+}
 
 function runStep(): void {
   kitchen.finishReadyDishes(Date.now());
-  customers.update(1 / STEPS_PER_SECOND);
+  customers.update(SECONDS_PER_STEP);
 }
 
 function getElement(id: string): HTMLElement {

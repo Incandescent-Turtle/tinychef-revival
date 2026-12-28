@@ -72,6 +72,7 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `furnitureBought`, `furnitureSold` | `shop` | `furnitureId`, `price` |
 | `upgradeUnlocked` | `upgrades` | `kind`, `newLimit` |
 | `customerArrived`, `customerPaid`, `customerGaveUp` | `customers` | `customerId`, plus `amount` or `reason` |
+| `customerLeft` | `customers` | `customerId`. Sent whenever a customer is removed, whatever the reason |
 | `popularityChanged` | `customers` | `from`, `to` |
 | `dayStarted` | kernel clock | `date` |
 
