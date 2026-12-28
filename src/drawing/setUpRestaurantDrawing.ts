@@ -17,7 +17,9 @@ import { loadImages } from "./loadImages";
 import { setUpCustomerDrawing } from "./setUpCustomerDrawing";
 import { tileToScreen } from "./tilePosition";
 
-const IMAGE_MANIFEST_URL = "packs/base/assets/manifest.json";
+const BASE_ART_URL = "packs/base/assets/manifest.json";
+/** Art that replaces ours while developing, if there is any. Set in `.env.development.local`, which hosted builds ignore. */
+const REPLACEMENT_ART_URL: string | undefined = import.meta.env.VITE_REPLACEMENT_ART;
 const BACKGROUND_COLOR = "#f6e7cf";
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2;
@@ -44,7 +46,8 @@ export async function setUpRestaurantDrawing(
 
   // The most that images and text get enlarged on this screen.
   const maxScale = MAX_ZOOM * window.devicePixelRatio;
-  await loadImages(IMAGE_MANIFEST_URL, maxScale);
+  const artUrls = REPLACEMENT_ART_URL ? [BASE_ART_URL, REPLACEMENT_ART_URL] : [BASE_ART_URL];
+  await loadImages(artUrls, maxScale);
 
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });

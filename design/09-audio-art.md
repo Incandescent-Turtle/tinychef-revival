@@ -5,7 +5,7 @@ Every image and sound is looked up by a stable asset id through a pack manifest.
 Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 
 ## 1. Rules `[proposed]`
-1. All art and sound is our own or openly licensed. No TinyCo art, sound or logo (D27).
+1. All art and sound is our own or openly licensed. No TinyCo art, sound or logo (D27). While developing, `VITE_REPLACEMENT_ART` in `.env.development.local` can point to the manifest of another art folder, kept out of git. Its images replace ours with the same id. Hosted builds ignore it.
 2. Game code, data tables and mods refer to asset ids, never file names.
 3. Attribution goes in `ASSETS.md`, generated from pack metadata.
 

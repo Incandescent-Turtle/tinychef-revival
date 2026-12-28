@@ -50,3 +50,10 @@ Dishes cost coins now. The soup and the chicken took 75 of the 1,000 you start w
 ![Two customers sitting at tables, and a dish cooking on a stove](07-customers.png)
 
 Customers walk in and choose a seat. They'll be waiting a while, because there are no waiters yet.
+
+## 8. A familiar look
+*December 27, 2026*
+
+![The same restaurant drawn with the original game's furniture and customers](08-original-art.png)
+
+Same state as above (well, things were added behind the scenes...), but with original art!
