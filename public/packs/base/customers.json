@@ -1,4 +1,7 @@
 {
   "arrivalCheckInterval": 1,
-  "minCustomers": 2
+  "minCustomers": 2,
+  "waitForSeatTime": 5,
+  "waitForTableTime": 10,
+  "waitForFoodTime": 20
 }

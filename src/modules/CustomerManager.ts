@@ -1,10 +1,10 @@
 import type { Events } from "../kernel/events";
 import type { Position } from "../kernel/position";
-import { Customer, type SeatChoice } from "./Customer";
+import { Customer, type CustomerPatience, type SeatChoice } from "./Customer";
 import { Person, type PersonData } from "./Person";
 import type { Furniture, Restaurant } from "./Restaurant";
 
-export interface CustomerData {
+export interface CustomerData extends CustomerPatience {
   /** Seconds between checks for whether someone new should come in. */
   arrivalCheckInterval: number;
   /** Customers keep coming until there are this many. */
@@ -43,13 +43,17 @@ export class CustomerManager {
     for (const customer of this.customers) {
       customer.update(seconds);
     }
+    this.removeCustomers(this.customers.filter((customer) => customer.isGone));
   }
 
   /** Clears out every customer at once. New ones arrive as usual. */
   removeAll(): void {
-    const leavingCustomers = this.customers;
-    this.customers = [];
-    for (const { id } of leavingCustomers) {
+    this.removeCustomers(this.customers);
+  }
+
+  private removeCustomers(customersToRemove: Customer[]): void {
+    this.customers = this.customers.filter((customer) => !customersToRemove.includes(customer));
+    for (const { id } of customersToRemove) {
       this.events.emit("customerLeft", { customerId: id });
     }
   }
@@ -70,10 +74,11 @@ export class CustomerManager {
 
   private createCustomer(): Customer {
     this.arrivals += 1;
+    const id = `customer${this.arrivals}`;
     const { outside, inside } = this.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);
-    return new Customer(`customer${this.arrivals}`, person, (from) => this.pickSeat(from));
+    return new Customer(id, person, this.restaurant, this.customerData, (from) => this.pickSeat(from));
   }
 
   /** Picks the best free seat they can walk to, or a random one of the best. */
@@ -101,7 +106,6 @@ export class CustomerManager {
 
   /** Customers prefer a seat with a table, because they can't be served without one. */
   private scoreSeat(seat: Furniture): number {
-    const hasTable = this.restaurant.tableIdBySeatId[seat.id] !== undefined;
-    return hasTable ? 1 : 0;
+    return this.restaurant.hasTable(seat.id) ? 1 : 0;
   }
 }

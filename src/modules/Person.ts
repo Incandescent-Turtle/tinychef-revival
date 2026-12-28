@@ -37,6 +37,11 @@ export class Person {
     return this.isTimeToThink;
   }
 
+  /** Seconds between thinks. */
+  get thinkInterval(): number {
+    return this.data.thinkInterval;
+  }
+
   get isWalking(): boolean {
     return this.path.length > 0;
   }
