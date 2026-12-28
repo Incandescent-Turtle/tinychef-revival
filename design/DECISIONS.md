@@ -1,6 +1,6 @@
 # Decisions
 
-Choices made for the remake, cited as `(D<n>)` in the design pages. Four are still open; the rest are settled.
+Choices made for the remake, cited as `(D<n>)` in the design pages. Five are still open; the rest are settled.
 
 ## Open
 
@@ -23,6 +23,11 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 - (a) publish the original values as the base data pack
 - (b) ship our own values, tuned to play like the original
 - (c) ship our own values, and let players load original values they supply themselves
+
+**D45. Who looks after plates.** `modules.md` gives the plates on tables to the `customers` module, but waiters bring and clear them, the player can clear them too, and a dirty plate stays after its customer leaves. Needed before waiters deliver food.
+- (a) `customers`, as written now
+- (b) `restaurant`, next to the tables the plates sit on
+- (c) a small module of its own, which customers, waiters and the player all ask
 
 ## Settled
 
