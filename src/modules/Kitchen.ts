@@ -110,6 +110,21 @@ export class Kitchen {
     return { ok: true };
   }
 
+  /** Takes one serving from a serving table, and returns the id of its recipe. Returns undefined if there's no food there. */
+  takeServing(servingTableId: string): string | undefined {
+    const food = this.food[servingTableId];
+    if (!food) {
+      return undefined;
+    }
+
+    food.servings -= 1;
+    if (food.servings === 0) {
+      delete this.food[servingTableId];
+    }
+    this.events.emit("servingTaken", { recipeId: food.recipeId, servingsLeft: food.servings, servingTableId });
+    return food.recipeId;
+  }
+
   /** Finds a serving table that already has this food, or else an empty one. */
   private findServingTableIdFor(recipeId: string): string | undefined {
     const tableWithSameFood = this.servingTableIds.find((id) => this.food[id]?.recipeId === recipeId);

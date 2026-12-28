@@ -17,9 +17,10 @@ That rule is what makes modding work: every coin spent goes through one place, s
 | `shop` | nothing of its own | what's for sale; buying and selling furniture and decorations | 05 |
 | `upgrades` | how many stoves, serving tables and waiters you may have | raising those limits, hiring waiters and buying a bigger room; some are free at a level, and bucks unlock them early | 02, 05 |
 | `kitchen` | what's on each stove and serving table (one kitchen per restaurant) | timers, spoiling, recovery, serving, quick sell | 03 |
-| `customers` | customers, plates on tables | arriving, finding a seat, waiting, eating, paying, giving up | 04 |
+| `customers` | customers | arriving, finding a seat, waiting, eating, paying, giving up | 04 |
+| `plates` | the plate on each customers' table | food being eaten, dirty plates, cleaning them (D45) | 04 |
 | `popularity` | how popular the restaurant is | goes down when a customer gives up, and up when one pays | 04 |
-| `waiters` | waiters and their current jobs | carrying food, clearing tables | 04 |
+| `waiters` | waiters and their current jobs | carrying food, cleaning tables | 04 |
 | `away` | nothing of its own | works out what happened while you were gone | 07 |
 | `tutorial` | which step you're on | guides a new player | 08 |
 | `news` | which posts you've read | the news board | 08 |

@@ -7,6 +7,7 @@ import { CustomerManager, type CustomerData } from "./modules/CustomerManager";
 import { Economy } from "./modules/Economy";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
 import type { PersonData } from "./modules/Person";
+import { PlateManager, type PlateData } from "./modules/PlateManager";
 import { Popularity, type PopularityData } from "./modules/Popularity";
 import { Restaurant, type Room } from "./modules/Restaurant";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
@@ -19,6 +20,7 @@ const NEW_GAME_URL = "packs/base/newGame.json";
 const PEOPLE_URL = "packs/base/people.json";
 const CUSTOMERS_URL = "packs/base/customers.json";
 const WAITERS_URL = "packs/base/waiters.json";
+const PLATES_URL = "packs/base/plates.json";
 const POPULARITY_URL = "packs/base/popularity.json";
 const TIME_URL = "packs/base/time.json";
 
@@ -28,6 +30,7 @@ const newGame = await loadJson<{ coins: number; popularity: number; waiterCount:
 const personData = await loadJson<PersonData>(PEOPLE_URL);
 const customerData = await loadJson<CustomerData>(CUSTOMERS_URL);
 const waiterData = await loadJson<WaiterData>(WAITERS_URL);
+const plateData = await loadJson<PlateData>(PLATES_URL);
 const popularityData = await loadJson<PopularityData>(POPULARITY_URL);
 const timeData = await loadJson<TimeData>(TIME_URL);
 const events = new Events();
@@ -35,6 +38,7 @@ const restaurant = new Restaurant(room);
 const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id }) => id);
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
+const plates = new PlateManager(plateData, events);
 const popularity = new Popularity(newGame.popularity, popularityData, events);
 const customers = new CustomerManager(restaurant, popularity, customerData, personData, events);
 const waiters = new WaiterManager(restaurant, newGame.waiterCount, waiterData, personData, events);
@@ -64,11 +68,13 @@ function runStep(): void {
   kitchen.markFinishedDishesReady(Date.now());
   customers.update(SECONDS_PER_STEP);
   waiters.update(SECONDS_PER_STEP);
+  plates.update(SECONDS_PER_STEP);
 }
 
 function emptyRestaurant(): void {
   customers.removeAll();
   waiters.removeAll();
+  plates.removeAll();
 }
 
 function getElement(id: string): HTMLElement {

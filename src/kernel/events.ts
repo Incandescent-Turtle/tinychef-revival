@@ -4,6 +4,12 @@ export interface GameEvents {
   cookStarted: { stoveId: string; recipeId: string; finishAt: number };
   cookFinished: { stoveId: string; recipeId: string };
   dishServed: { recipeId: string; servingsAdded: number; servingTableId: string };
+  servingTaken: { recipeId: string; servingsLeft: number; servingTableId: string };
+
+  // Plates on customers' tables
+  foodPutOnTable: { tableId: string; recipeId: string };
+  plateEmptied: { tableId: string; recipeId: string };
+  plateCleaned: { tableId: string };
 
   // Economy
   coinsSpent: { amount: number; reason: string };
