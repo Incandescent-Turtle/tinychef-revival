@@ -1,5 +1,7 @@
 # Tiny Chef Revival
 
+**An unofficial fan remake of Tiny Chef (TinyChef), the 2010 iPhone restaurant game by TinyCo that shut down in 2015.**
+
 ![The original Tiny Chef logo](docs/original-logo.png)
 
 *The original game's logo, which belongs to its owners.*
