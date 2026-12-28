@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Plate: shadow, rim, middle -->
+  <ellipse cx="40" cy="33" rx="22" ry="12" fill="#000000" opacity="0.15" />
+  <ellipse cx="40" cy="31" rx="22" ry="12" fill="#ffffff" />
+  <ellipse cx="40" cy="31" rx="15" ry="7.5" fill="#e4e4ea" />
+
+  <!-- Sauce and crumbs -->
+  <path fill="#c98f55" opacity="0.6" d="M31 31 Q35 27.5 42 29 Q48 30 46 33 Q41 35.5 36 34.5 Q31 34 31 31 Z" />
+  <circle cx="35" cy="29.5" r="1.2" fill="#8a4b20" />
+  <circle cx="45" cy="31" r="1.4" fill="#8a4b20" />
+  <circle cx="40" cy="33.5" r="1.2" fill="#6a994e" />
+</svg>

@@ -1,5 +1,6 @@
-import { Assets, Graphics, Sprite, type Container, type Texture } from "pixi.js";
+import { Assets, Container, Graphics, Sprite, type Texture } from "pixi.js";
 import type { Angle, Furniture, FurnitureKind } from "../modules/Restaurant";
+import { showImageOnTile } from "./showImageOnTile";
 import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 
 /** What each kind of furniture looks like until it has a picture. Heights are in pixels. */
@@ -18,7 +19,8 @@ const SHADOW_COLOR = "#000000";
 
 /** Makes the drawing for one piece of furniture. */
 export function createFurnitureDrawing(item: Furniture): Container {
-  const drawing = createImageOrBlock(item.kind, item.angle);
+  const drawing = new Container();
+  drawing.addChild(createImageOrBlock(item.kind, item.angle));
   const position = tileToScreen(item.column, item.row);
   drawing.position.set(position.x, position.y);
   // Furniture lower on the screen is closer to us, so it covers what's behind it.
@@ -40,15 +42,10 @@ function createImageOrBlock(kind: FurnitureKind, angle: Angle): Container {
   return createBlockDrawing(color, height);
 }
 
-/**
- * Images are one tile wide, and their bottom edge touches the front corner of the tile.
- * They show furniture facing the next row (90 degrees).
- */
+/** Images show furniture facing the next row (90 degrees). */
 function createImageDrawing(image: Texture, angle: Angle): Sprite {
-  const sprite = new Sprite(image);
-  // The anchor is the point of the image that goes on the middle of the tile, from 0 to 1.
-  const distanceFromBottom = TILE_HEIGHT / 2;
-  sprite.anchor.set(0.5, 1 - distanceFromBottom / image.height);
+  const sprite = new Sprite();
+  showImageOnTile(sprite, image);
   if (isMirroredAt(angle)) {
     sprite.scale.x = -1;
   }

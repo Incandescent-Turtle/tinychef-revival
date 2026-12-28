@@ -4,6 +4,7 @@ import type { Clock } from "../kernel/Clock";
 import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
 import type { Kitchen } from "../modules/Kitchen";
+import type { PlateManager } from "../modules/PlateManager";
 import type { Restaurant } from "../modules/Restaurant";
 import type { WaiterManager } from "../modules/WaiterManager";
 import { createFloorDrawing } from "./createFloorDrawing";
@@ -15,6 +16,7 @@ import {
   updateStoveLabel,
 } from "./furnitureLabels";
 import { loadImages } from "./loadImages";
+import { createPlateDrawing, updatePlateDrawing } from "./plateDrawing";
 import { setUpPeopleDrawing } from "./setUpPeopleDrawing";
 import { tileToScreen } from "./tilePosition";
 
@@ -30,6 +32,7 @@ export async function setUpRestaurantDrawing(
   element: HTMLElement,
   restaurant: Restaurant,
   kitchen: Kitchen,
+  plates: PlateManager,
   customers: CustomerManager,
   waiters: WaiterManager,
   clock: Clock,
@@ -57,7 +60,13 @@ export async function setUpRestaurantDrawing(
   // Furniture and people share a layer that sorts them by zIndex, so people can walk in front of furniture and behind it.
   const furnitureAndPeople = new Container({ sortableChildren: true });
   for (const item of restaurant.furniture) {
-    furnitureAndPeople.addChild(createFurnitureDrawing(item));
+    const furnitureDrawing = createFurnitureDrawing(item);
+    furnitureAndPeople.addChild(furnitureDrawing);
+    if (item.kind === "table") {
+      const plateDrawing = createPlateDrawing();
+      furnitureDrawing.addChild(plateDrawing);
+      pixiApp.ticker.add(() => updatePlateDrawing(plateDrawing, plates.platesByTableId[item.id]));
+    }
   }
   viewport.addChild(furnitureAndPeople);
   pixiApp.stage.addChild(viewport);

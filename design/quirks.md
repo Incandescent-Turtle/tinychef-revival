@@ -45,3 +45,4 @@ All of these are `[original]` behaviour. Section numbers are in `04-customers-st
 | Q16 | A shortcut for walking in a straight line is never used | Leave it out |
 | Q17 | An unknown recipe turns into a default one | Report it and skip it |
 | Q19 | `popularityToPatronsPower` is never used | Keep it in the data, unused |
+| Q24 | Waiters have cleaning pictures that are never used: they stand still while they clean | Show them `[proposed]` (D47) |

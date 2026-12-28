@@ -57,7 +57,16 @@ const waiters = new WaiterManager(
 );
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 
-await setUpRestaurantDrawing(getElement("restaurant"), restaurant, kitchen, customers, waiters, clock, events);
+await setUpRestaurantDrawing(
+  getElement("restaurant"),
+  restaurant,
+  kitchen,
+  plates,
+  customers,
+  waiters,
+  clock,
+  events,
+);
 render(
   <App recipes={recipes} kitchen={kitchen} economy={economy} popularity={popularity} events={events} />,
   getElement("ui"),

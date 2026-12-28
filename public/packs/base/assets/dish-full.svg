@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Plate: shadow, rim, middle -->
+  <ellipse cx="40" cy="33" rx="22" ry="12" fill="#000000" opacity="0.15" />
+  <ellipse cx="40" cy="31" rx="22" ry="12" fill="#ffffff" />
+  <ellipse cx="40" cy="31" rx="15" ry="7.5" fill="#e4e4ea" />
+
+  <!-- A heap of food, with greens on top -->
+  <path fill="#b8692e" d="M25 31 Q26 17 40 16 Q54 17 55 31 Q48 37.5 40 37.5 Q32 37.5 25 31 Z" />
+  <path fill="#d98b45" d="M27.5 28 Q30 18.5 40 18 Q50 18.5 52.5 28 Q46 32 40 32 Q34 32 27.5 28 Z" />
+  <circle cx="36" cy="18.5" r="4" fill="#6a994e" />
+  <circle cx="43" cy="17.5" r="4.5" fill="#7fb35f" />
+</svg>

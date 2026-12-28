@@ -18,11 +18,12 @@
 - **Waiters arrive**: one comes in at the door, and stands beside a serving table.
 - **Customers eat and pay**, which raises popularity, then leave a dirty plate.
 - **Waiters work**: they take the nearest job, carrying food to a hungry customer or cleaning a dirty table.
+- **Drawing plates** on customers' tables: full, half-eaten or dirty. Every dish looks the same for now.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Drawing plates**, and waiters carrying and cleaning them.
+1. **Drawing waiters carrying food and cleaning** (D47).
 2. **Cleaning by hand**: the player clicks a dirty plate.
 3. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
 
@@ -55,6 +56,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Faster pathfinding for big rooms**: fast enough up to about 30x30. If bigger rooms turn out slow, first remember which tiles have furniture, then switch the search to A*, and then remember whole routes until the furniture moves.
 - **A finished Fried Chicken on one stove in a new game** (`05-restaurant.md` §8): it's there for the tutorial. Needs that recipe and the tutorial.
 - **Diagonal steps** (`04-customers-staff.md` §8): people should squeeze between furniture diagonally when there's no other way. It never comes up in the starting room.
+- **A picture for each dish** (`09-audio-art.md` §3): plates always use `dish.default`. They should use the recipe's own picture when there is one.
 - **Drawing furniture from behind** (`05-restaurant.md`): furniture facing the previous row or column needs a back image, and a chair's back rest should be drawn over the person sitting there.
 - **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
 - **A setting for how long the game runs in a hidden tab** (D44): 2 minutes by default, up to about 30. Say that popularity can drop in that time. Needs a settings screen.

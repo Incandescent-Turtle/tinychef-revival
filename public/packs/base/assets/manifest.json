@@ -3,5 +3,8 @@
   "furn.servingTable.main": { "file": "serving-table.svg" },
   "furn.table.main": { "file": "table.svg" },
   "furn.chair.main": { "file": "chair.svg" },
-  "furn.plant.main": { "file": "plant.svg" }
+  "furn.plant.main": { "file": "plant.svg" },
+  "dish.default.full": { "file": "dish-full.svg" },
+  "dish.default.half": { "file": "dish-half.svg" },
+  "plate.dirty": { "file": "plate-dirty.svg" }
 }

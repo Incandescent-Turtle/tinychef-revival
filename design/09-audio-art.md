@@ -24,6 +24,8 @@ Lowercase, dot-separated, stable, language independent.
 | Category | Pattern | Example |
 |---|---|---|
 | Dish image | `dish.<recipeId>.<variant>`, variant in full, half, serve, stove, stovehalf, stovebad, thumb | `dish.friedchicken.stovebad` |
+| Dish with no picture of its own | `dish.default.<variant>` | `dish.default.half` |
+| Dirty plate, the same for every dish | `plate.dirty` | |
 | Furniture | `furn.<furnitureId>.<view>`, view = main, thumb, or `n/e/s/w` orientation, `back`/`front` layer | `furn.basic-red-stove.thumb` |
 | Wall, floor, door | `wall.<id>`, `floor.<id>`, `door.<id>.<state>` | |
 | Person atlas | `person.<patron1..5 or server1..2>`; frames `person.<id>.<anim>.<facing>.<n>` | `person.server1.carry.front.2` |
