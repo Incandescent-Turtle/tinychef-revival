@@ -30,6 +30,17 @@ Table `Furniture` (800 live rows ship, D7; the class table below describes the 7
 
 Items with `hasFaceUpFrames` rotate in 90 deg steps; others with `canRotate` flip 180; angle kept in [0,360). `unlockedAtLevel > 0` on only 9 legacy rows. All rows are pack data.
 
+Drawing by angle [original]. Every item turned in 90 deg steps has two images, a front and a back, and mirroring them covers all four directions:
+
+| Angle | Faces | Image |
+|---|---|---|
+| 0 | next column | front, mirrored |
+| 90 | next row | front |
+| 180 | previous column | back |
+| 270 | previous row | back, mirrored |
+
+Items with one image use it at every angle, and it is also mirrored at 0 and 270. A chair's back rest is a separate image, drawn over the person sitting there at 180 and 270.
+
 Class behaviour [original]:
 - `Stove`: holds a cook activity, faces up. `Table`: holds the plate and assigned waiter, links to at most one `Chair`, can be dirty. `Chair`: holds the seated person and its table. `ServingTable`: holds one food activity; only the same recipe merges into it. Props are visual only.
 - No furniture class affects popularity, customer count or income. Luxury is a display number only.

@@ -20,8 +20,8 @@ export interface Furniture {
   kind: FurnitureKind;
   column: number;
   row: number;
-  /** Which way it faces, defaulting to 0 */
-  angle?: Angle;
+  /** Which way it faces. */
+  angle: Angle;
 }
 
 export type FurnitureKind = "stove" | "servingTable" | "table" | "chair" | "plant";
@@ -105,7 +105,7 @@ export class Restaurant {
   }
 
   private findTableInFrontOf(chair: Furniture): Furniture | undefined {
-    const step = STEP_FORWARD[chair.angle ?? 0];
+    const step = STEP_FORWARD[chair.angle];
     const column = chair.column + step.column;
     const row = chair.row + step.row;
     return this.getFurnitureOfKind("table").find((table) => table.column === column && table.row === row);

@@ -1,5 +1,5 @@
 import { Assets, Graphics, Sprite, type Container, type Texture } from "pixi.js";
-import type { Furniture, FurnitureKind } from "../modules/Restaurant";
+import type { Angle, Furniture, FurnitureKind } from "../modules/Restaurant";
 import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 
 /** What each kind of furniture looks like until it has a picture. Heights are in pixels. */
@@ -18,7 +18,7 @@ const SHADOW_COLOR = "#000000";
 
 /** Makes the drawing for one piece of furniture. */
 export function createFurnitureDrawing(item: Furniture): Container {
-  const drawing = createImageOrBlock(item.kind);
+  const drawing = createImageOrBlock(item.kind, item.angle);
   const position = tileToScreen(item.column, item.row);
   drawing.position.set(position.x, position.y);
   // Furniture lower on the screen is closer to us, so it covers what's behind it.
@@ -30,23 +30,34 @@ export function createFurnitureDrawing(item: Furniture): Container {
 }
 
 /** Uses a coloured block for furniture that doesn't have an image. */
-function createImageOrBlock(kind: FurnitureKind): Container {
+function createImageOrBlock(kind: FurnitureKind, angle: Angle): Container {
   const imageId = `furn.${kind}.main`;
   if (Assets.cache.has(imageId)) {
-    return createImageDrawing(Assets.get(imageId));
+    return createImageDrawing(Assets.get(imageId), angle);
   }
 
   const { color, height } = BLOCK_LOOKS[kind];
   return createBlockDrawing(color, height);
 }
 
-/** Images are one tile wide, and their bottom edge touches the front corner of the tile. */
-function createImageDrawing(image: Texture): Sprite {
+/**
+ * Images are one tile wide, and their bottom edge touches the front corner of the tile.
+ * They show furniture facing the next row (90 degrees).
+ */
+function createImageDrawing(image: Texture, angle: Angle): Sprite {
   const sprite = new Sprite(image);
   // The anchor is the point of the image that goes on the middle of the tile, from 0 to 1.
   const distanceFromBottom = TILE_HEIGHT / 2;
   sprite.anchor.set(0.5, 1 - distanceFromBottom / image.height);
+  if (isMirroredAt(angle)) {
+    sprite.scale.x = -1;
+  }
   return sprite;
+}
+
+/** Rows and columns run down the screen to opposite sides, so mirroring an image that faces the next row makes it face the next column. */
+function isMirroredAt(angle: Angle): boolean {
+  return angle === 0 || angle === 270;
 }
 
 /** Draws a box. We see three of its faces: the top, and the two that face us. */

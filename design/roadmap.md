@@ -52,7 +52,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Letting mods step in when coins are spent** (`architecture.md`): `canBuy` and `beforeSpend`. Needed for modding.
 - **An interface for each module** (`modding.md`), listing what a replacement must offer, and one each for customers and waiters. Wait for the modding step, because the lists will keep changing until then.
 - **Faster pathfinding for big rooms**: fast enough up to about 30x30. If bigger rooms turn out slow, first remember which tiles have furniture, then switch the search to A*, and then remember whole routes until the furniture moves.
-- **Drawing furniture facing other ways** (`05-restaurant.md`): chairs have an angle, but there's only one chair image, and it faces the next column.
+- **Drawing furniture from behind** (`05-restaurant.md`): furniture facing the previous row or column needs a back image, and a chair's back rest should be drawn over the person sitting there.
 - **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
 - **A setting for how long the game runs in a hidden tab** (D44): 2 minutes by default, up to about 30. Say that popularity can drop in that time. Needs a settings screen.
 - **Finding a path from between two tiles**: it fails, because the search only moves in whole tiles. Needed when furniture can move, since a customer's chair can be moved while they walk to it.
