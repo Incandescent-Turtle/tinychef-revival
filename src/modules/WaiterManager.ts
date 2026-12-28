@@ -1,7 +1,8 @@
 import type { Events } from "../kernel/events";
+import { IdleSpotFinder, type IdleSpotData } from "./IdleSpotFinder";
 import { Person, type PersonData } from "./Person";
 import type { Restaurant } from "./Restaurant";
-import { Waiter, type IdleSpotData } from "./Waiter";
+import { Waiter } from "./Waiter";
 
 export interface WaiterData extends IdleSpotData {
   /** Seconds between checks for whether another waiter should come in. */
@@ -16,6 +17,7 @@ export class WaiterManager {
   private readonly waiterData: WaiterData;
   private readonly personData: PersonData;
   private readonly events: Events;
+  private readonly idleSpotFinder: IdleSpotFinder;
   private secondsUntilArrivalCheck: number;
   private arrivalCount = 0;
 
@@ -31,6 +33,9 @@ export class WaiterManager {
     this.waiterData = waiterData;
     this.personData = personData;
     this.events = events;
+    this.idleSpotFinder = new IdleSpotFinder(restaurant, waiterData, () =>
+      this.waiters.map(({ person }) => person),
+    );
     this.secondsUntilArrivalCheck = waiterData.arrivalCheckInterval;
   }
 
@@ -79,8 +84,6 @@ export class WaiterManager {
     const { outside, inside } = this.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);
-    return new Waiter(id, person, this.restaurant, this.waiterData, () =>
-      this.waiters.filter((waiter) => waiter.id !== id),
-    );
+    return new Waiter(id, person, this.restaurant, this.idleSpotFinder);
   }
 }
