@@ -3,7 +3,7 @@ import { Customer, type SeatChoice } from "./Customer";
 import { Person, type PersonData, type Position } from "./Person";
 import type { Furniture, Restaurant } from "./Restaurant";
 
-export interface CustomerData extends PersonData {
+export interface CustomerData {
   /** Seconds between checks for whether someone new should come in. */
   arrivalInterval: number;
   /** Customers keep coming until there are this many. */
@@ -13,16 +13,23 @@ export interface CustomerData extends PersonData {
 export class CustomerManager {
   private customers: Customer[] = [];
   private readonly restaurant: Restaurant;
-  private readonly data: CustomerData;
+  private readonly customerData: CustomerData;
+  private readonly personData: PersonData;
   private readonly events: Events;
   private secondsUntilArrival: number;
   private arrivals = 0;
 
-  constructor(restaurant: Restaurant, data: CustomerData, events: Events) {
+  constructor(
+    restaurant: Restaurant,
+    customerData: CustomerData,
+    personData: PersonData,
+    events: Events,
+  ) {
     this.restaurant = restaurant;
-    this.data = data;
+    this.customerData = customerData;
+    this.personData = personData;
     this.events = events;
-    this.secondsUntilArrival = data.arrivalInterval;
+    this.secondsUntilArrival = customerData.arrivalInterval;
   }
 
   get list(): readonly Customer[] {
@@ -49,9 +56,9 @@ export class CustomerManager {
   private letCustomersIn(seconds: number): void {
     this.secondsUntilArrival -= seconds;
     if (this.secondsUntilArrival > 0) return;
-    this.secondsUntilArrival += this.data.arrivalInterval;
+    this.secondsUntilArrival += this.customerData.arrivalInterval;
 
-    if (this.customers.length < this.data.minCustomers) {
+    if (this.customers.length < this.customerData.minCustomers) {
       const customer = this.createCustomer();
       this.customers.push(customer);
       this.events.emit("customerArrived", { customerId: customer.id });
@@ -61,7 +68,7 @@ export class CustomerManager {
   private createCustomer(): Customer {
     this.arrivals += 1;
     const { outside, inside } = this.restaurant.door;
-    const person = new Person(outside, this.data);
+    const person = new Person(outside, this.personData);
     person.walkAlong([inside]);
     return new Customer(`customer${this.arrivals}`, person, (from) => this.pickSeat(from));
   }
