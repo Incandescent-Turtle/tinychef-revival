@@ -52,7 +52,7 @@ Chair-table pairing, run after every move, add or remove [original]:
 - `[proposed]` `furniture[]` order is the save order and must stay stable. Reason: deterministic pairing.
 
 Blocking [original]:
-- Pathing is 4-neighbour A* over 1..W x 1..H; furniture blocks, people never do, the door is passable. The game does not veto layouts that wall off the door or a stove; blocked people show the `blocked` emote and retry; customers eventually give up (popularity loss).
+- Pathing is A* over 1..W x 1..H, with diagonal steps only as a last resort (`04-customers-staff.md` §8); furniture blocks, people never do, the door is passable. The game does not veto layouts that wall off the door or a stove; blocked people show the `blocked` emote and retry; customers eventually give up (popularity loss).
 - `[proposed]` Keep no placement veto; show the same blocked message; optionally warn when a drop would seal inside point (1,2). Reason: a UI nicety, original behaviour kept.
 
 ## 4. Buying, moving, selling [original]

@@ -99,7 +99,8 @@ Status 1 is reserved (original 0.1 prep step, never entered in 1.6.6); keep the 
 | 3 | served to a table | 5 | recipe cleared; portions, XP, mastery +1 |
 | 4 | recovery paid | 3 | spoil timer reset to a full `spoilTime` |
 | 4, 5 | tap / trash | 6 | timer = `cleaningTime`; recipe cleared; event "tapClean" |
-| 2, 3 | trash in stove info | 6 | no refund |
+| 2 | trash in stove info | 6 | no refund |
+| 3 | trash in the serve dialog | 5 | no refund; the stove still needs cleaning |
 | 6 | timer < 0 | 0 | free |
 
 - Only statuses 2, 3, 6 run timers. Save per stove: `recipeID, status, timerRemaining`.
@@ -128,7 +129,7 @@ Tapping a done stove opens a dialog: dish name, thumbnail, "spoils in" time, tra
 
 - Serve: candidate tables are empty, or hold the same recipe and are not a dirty plate. On success: table adds `servings` portions (new pile, or add to the same recipe's pile); player XP += `Recipes.xp`; `addMasteryCount`; stove to 5; event "recipeServed". If none fits the dish waits on the stove with its spoil timer running.
 - `Recipes.xp` comes from the live table `[original, live]`; a row with no value defaults to the gross (`servings * servingPrice`), tagged `source: invented` (D13).
-- One recipe per table, no cap on portions. Pile fields: `recipe`, `servings` (float), `status` (1 dirty plate, 2 cleaning, 3 food). A waiter takes one portion (needs `servings >= 1`); the pile image switches to "half" at `servings <= Recipe.servings / 2`; at 0 it becomes a dirty plate. Dirty plate: tap, `cleaningTime` clean, table empty. Tapping a pile shows name, servings left, price per serving, and a trash button (discard after the clean, no refund).
+- One recipe per table, no cap on portions. Pile fields: `recipe`, `servings` (float), `status` (1 dirty plate, 2 cleaning, 3 food). A waiter takes one portion (needs `servings >= 1`); the pile looks the same until it runs out (only a customer's plate has a half-eaten image); at 0 it becomes a dirty plate. Waiters don't clean serving tables. Dirty plate: tap, `cleaningTime` clean, table empty. Tapping a pile shows name, servings left, price per serving, and a trash button (discard after the clean, no refund).
 - Eating: portion loses `dt / eatingTime` per tick; when empty the customer pays `servingPrice` coins (coins only, no XP) and popularity rises (see `04-customers-staff.md`).
 - Quick sell (bucks): whole pile for coins `servings * servingPrice`; bucks cost 1 if value < 100, else `floor(value / 50)`; grants the item's XP, clears the pile. Detail in `02-economy.md`.
 - The "servings combined" dialog is never shown in the original; merging is silent.
@@ -147,7 +148,7 @@ Tapping a done stove opens a dialog: dish name, thumbnail, "spoils in" time, tra
 - World advances by `tick(dt)` per frame (all people, furniture, door); nothing runs while paused.
 - No server: save a wall-clock timestamp at save/suspend; on load `dt = max(0, now - saved)` `[proposed]` (replaces server `time_slept`; clock-rollback handling in `07-saves.md`). A save with no timestamp uses 1800 s as the original local load did.
 - Run `catchUp(dt)` first when `dt > 60 s` or on the first tick after launch. Then run `tick(dt)` once with the whole `dt` and the loop rule of section 4.
-- `catchUp` sells serving tables down: `rate = min(chairsAtTable, peopleCap) / averageVisitTime`; `runsOut = totalServings / rate` (0 if rate 0); `f = dt / runsOut`; if `runsOut == 0` or `f >= 1` cash out every pile, else each pile sells `servings * f`. Cash out = `servingPrice * portions` coins, no XP, no popularity change. Emptied piles become dirty plates; customers and their plates are removed. Nothing is cleaned offline.
+- `catchUp` sells serving tables down: `rate = min(chairsAtTable, peopleCap) / averageVisitTime`; `runsOut = totalServings / rate` (0 if rate 0); `f = dt / runsOut`; if `runsOut == 0` or `f >= 1` cash out every pile, else each pile sells `servings * f`, rounded down to whole portions. Cash out = `servingPrice * portions` coins, no XP, no popularity change. Emptied piles become dirty plates; customers and their plates are removed. Nothing is cleaned offline.
 - "While you were gone" modal: show coins gained when `dt > 60 s` (original: coins only; no richer summary, D9). Spoiled-dish batch modal covers spoilage (4.1).
 
 ## 9. Stove and serving-table caps [original]

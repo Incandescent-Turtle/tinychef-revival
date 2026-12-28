@@ -1,6 +1,6 @@
 # 04 Customers and staff: arrivals, popularity, patience, seating, waiters, cleaning
 
-Spawning, popularity, customer and waiter state machines, pathfinding, emotes, staffing, offline sales. Faithful to the original, quirks included, unless marked `[proposed]`.
+Spawning, popularity, customer and waiter state machines, pathfinding, emotes, staffing, offline sales. Faithful to the original, quirks included, unless marked `[proposed]` or listed under "Not copied" in `quirks.md`.
 
 Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 
@@ -17,7 +17,7 @@ Customers spawn at the door, find a chair, wait for a waiter to bring one portio
 | Arrival | `spawnTimer += dt`; above 1.0 reset to 0 and run `updateHeadcount`. |
 | Path end | AI runs once immediately when a walk path ends. |
 
-- AI timers do not advance while walking. Nothing runs in decorate mode or while a modal pauses the game; the time that passed is applied when the pause ends.
+- AI timers do not advance while walking. Nothing runs in decorate mode or while a modal pauses the game; the time that passed is applied when the pause ends. Entering decorate mode also sends everyone home and clears the customers' tables, cashing out any food left on them.
 - The think length is a data value `restaurantAIInterval`, default 1.0 `[proposed]` (the original hardcoded it and the key was dead). Reason: mods can retune without touching the quirks.
 
 ## 3. Arrival rule [original]
@@ -78,7 +78,9 @@ Countdowns drop 1.0 per think and expire when `countdown < 0` after decrement (s
 Countdown data (`GameLogicParameters`): `waitForSeatTime` 5 (state 1), `waitForTableTime` 10 (state 2), `waitAtDirtyTable` 10 (state 3), `waitForFoodTime` 20 (state 5; live, bundled 10).
 
 - `takeSeat`: no table: state 2 + `noTable` emote. Table dirty with no assigned waiter (`needsCleaning`): state 3 + `dirtyTable` emote. Otherwise state 5, emote cleared (a dirty table with an assigned waiter counts as not dirty).
-- Eating: plate loses `dt / eatingTime` (data 15) per think; use integer thinks, 15 thinks `[proposed]` (the original hardcoded 15, with float rounding giving 15 or 16 s).
+- Eating: plate loses `dt / eatingTime` (data 15) per think; the original hardcoded the 15, and rounding leaves a crumb after 15 thinks, so a meal takes 16 `[inferred]`. We count `eatingTime` + 1 whole thinks `[proposed]`. Reason: the same length without depending on rounding. The first bite is on the think after the food is noticed.
+- The plate looks half-eaten once half or less is left, on the 8th think.
+- The last bite and the payment are on the same think. The customer stays seated for one more, and the chair is free once they set off for the door.
 - Removing a customer's chair resets the customer to state 0.
 
 ### 5.1 Seat choice [original]
@@ -89,7 +91,7 @@ Countdown data (`GameLogicParameters`): `waitForSeatTime` 5 (state 1), `waitForT
 The customer does not choose a dish or waiter; it eats whatever plate is placed.
 
 ### 5.2 Give-up [original]
-Popularity step down, release chair, path to the door inside point, state 8 (path failure: `blocked`, retry). No coins, no XP. The emote persists until state 8 clears it.
+Popularity step down, release chair, path to the door inside point, state 8. Path failure: `blocked`, and retry on the next think. The original lowers popularity again on every retry; we lower it once (`quirks.md`). No coins, no XP. The emote persists until state 8 clears it.
 
 ### 5.3 Payment [original]
 ```
@@ -126,8 +128,8 @@ States: 0 idle / find work; 1 going to dirty table; 2 cleaning; 3 going to servi
 | 0 | `pickJob` | 1, 3, 4 or 5 |
 | 1 (beside dirty table) | `beginClean` on plate; true: `countdown = cleaningTime`, state 2; false (already cleaning): reset, `pickJob` | 2 or 0 |
 | 2 (cleaning) | `countdown -= 1`; stay while `countdown > 0` and plate remains; else `beginClean` again, reset, `pickJob` | 0 |
-| 3 (beside serving table) | if target table still has a hungry patron and `assignedWaiter` is nil or me: `takePortion`, carry (animation `carry`), `goServe`; failure: reset, `pickJob` | 4 or 0 |
-| 4 (beside customer's table) | if chair still has a person and table has no food: put plate down (animation back to `walk`); reset, `pickJob` | 0 |
+| 3 (beside serving table) | if target table still has a hungry patron and `assignedWaiter` is nil or me: `takePortion`, carry (animation `carry`), `goServe`; otherwise: reset, `pickJob`. No portion left: `pickFoodSource` for another serving table; none: reset, `pickJob` `[proposed]` (the original keeps trying, `quirks.md`) | 4, 3 or 0 |
+| 4 (beside customer's table) | if chair still has a person and table has no food: put plate down (animation back to `walk`); reset, `pickJob`. If not, the waiter keeps the portion for the next hungry customer | 0 |
 | 5 (idle spot) | face angle 0 or 90 at random, reset, `pickJob` | 0 |
 
 `clearJob`: state 0, clear food source and table, release `table.assignedWaiter` if me, idle, clear emote.
@@ -143,17 +145,17 @@ for t in cands:
 none worked: clear emote; pickIdleSpot()
 ```
 - `needsServing`: chair's person physically at the chair, table has no fresh plate, `assignedWaiter` nil. `needsCleaning`: dirty plate (status 1 or 2), no assigned waiter. Dirty and hungry tables are ranked together by distance only.
-- `goTidy(t)`: fails if the plate is already being cleaned. Path to the table, end excluded (stop beside it); else to the chair position. Success: state 1, `t.assignedWaiter = me`. Failure: `blocked`, next candidate. `goServe(t)`: same paths; success: state 4, `assignedWaiter = me`.
+- `goTidy(t)`: fails if the plate is already being cleaned. Path to the table or its chair, end excluded (stop beside it): whichever is nearer the waiter is tried first, then the other. Success: state 1, `t.assignedWaiter = me`. Failure: `blocked`, next candidate. `goServe(t)`: same paths; success: state 4, `assignedWaiter = me`.
 - `pickFoodSource`: serving tables with portions sorted by distance; none: `noFood` emote, fail. Pick random index `r`; if `dist(source[r]) < 2 * dist(source[0])` move it to the front (factor 2.0 is a data constant). Try in order; first with a path wins (state 3); all fail: `blocked`.
 - A waiter carries one portion. Waiters fetch only from serving tables, never stoves.
-- `pickIdleSpot`: if the nearest serving table is within a threshold and no other idle waiter is within 0.5 tiles, stay; else go through the serving tables nearest first, trying the empty squares around each one (all 8, diagonals included) in random order and skipping any with another stationary waiter within 0.5 tiles; first reachable becomes the destination (state 5). The threshold is √2 tiles `[inferred]`, so diagonally next to a table counts. Our pack uses 1.5 `[proposed]`. Reason: waiters stop on whole tiles, so it gives the same result and rounding can't rule out the diagonal.
+- `pickIdleSpot`: if the nearest serving table is within a threshold and no other idle waiter is within 0.5 tiles, stay; else go through the serving tables nearest first, trying the empty squares around each one (all 8, diagonals included, but not the tile just inside the door) in random order and skipping any with another stationary waiter within 0.5 tiles; first reachable becomes the destination (state 5). None at all: head for a random tile in the room, end excluded, staying in state 0. While staying put, each think has a 1 in 4 chance of turning to angle 0 or 90. The threshold is √2 tiles `[inferred]`, so diagonally next to a table counts. Our pack uses 1.5 `[proposed]`. Reason: waiters stop on whole tiles, so it gives the same result and rounding can't rule out the diagonal.
 
 ### 7.2 Cleaning [original]
 - A plate cleans over `cleaningTime` 1 s (live; bundled 2) on its own timer, started by whoever calls `beginClean`. Player tap on a dirty plate (status 1) starts the same clean and resets any waiter assigned to it. At the end the plate is removed and `plateCleaned` posts.
 - The waiter's state-2 countdown only bounds how long it stays in state 2. Waiters never clean stoves.
 
 ### 7.3 Assignment [original]
-`table.assignedWaiter` stops two waiters taking one job; set by `goTidy`/`goServe`, cleared by `clearJob`, by `beginClean` on that table, or by a player tap.
+`table.assignedWaiter` stops two waiters doing one job. It isn't set while a waiter is still fetching the food, so several can set off for the same customer, and those who find the table claimed when they reach the food give up. Set by `goTidy`/`goServe`, cleared by `clearJob`, by `beginClean` on that table, or by a player tap.
 
 ### 7.4 Waiter count [original]
 - Original: `waiterCount` saved per restaurant; `updateHeadcount` adds/removes one waiter per call to match. Hires came from a config list `Waiters` (offers: `name`, `slots`, `unlockedAtLevel`, `price` coins, `premiumPrice` bucks, `unlockEarlyModifier`; key name inferred, not bundled). No auto-increase on level-up; `Level.waiterCount` is only a fallback when a loaded restaurant has `waiterCount == 0`.
@@ -167,10 +169,10 @@ none worked: clear emote; pickIdleSpot()
 | Grid | up to 64x64, coordinates from 1 (default map 63x63) |
 | Passable | x, y in [1, mapSize], cell empty or the door |
 | Blockers | furniture footprints only; people never block |
-| Neighbors | 4 orthogonal |
-| Algorithm | A*, unit cost, Manhattan heuristic, open list sorted by estimated total |
+| Neighbors | 4 orthogonal at cost 1, and 4 diagonal at cost 99, so diagonals are a last resort. Only the tile stepped onto has to be passable |
+| Algorithm | A*, Manhattan heuristic, open list sorted by estimated total |
 | Goal test | node within 1.0 of goal |
-| Include end | customers: true (chair, door); waiters: false |
+| Include end | customers: true (chair, door); waiters: true for idle spots, otherwise false, so they stop on the tile above, below or to either side of the target that they reach first |
 | Failure | open list empty or open count above 1023: "No Path Found" |
 | Path shape | straight runs collapsed to turning points; start/goal truncated to int tiles |
 | Speed | `walkSpeed` 1.7 tiles/s, all people (live; bundled 1.4) |
@@ -202,33 +204,11 @@ Same model as `03-cooking.md` section 8 (`catchUp` when `dt > 60 s` or the first
 rate    = min(chairsAtTable, peopleCap) / averageVisitTime   // portions/s, averageVisitTime = 30 (live)
 runsOut = totalPortionsOnServingTables / rate                   // 0 if rate is 0
 ratio = dt / runsOut
-runsOut == 0 or ratio >= 1: cash out all; else each pile cashes out portions * ratio
+runsOut == 0 or ratio >= 1: cash out all; else each pile cashes out portions * ratio, rounded down
 clear every person and plate; popularity restored to its pre-absence value
 ```
 Coins only (`servingPrice * portions`), no XP, no popularity change. People are rebuilt by normal spawning on resume. `dt = now - savedTimestamp` replaces the server value; no timestamp uses 1800 s `[proposed]`. Modal shows coins gained when `dt > 60 s` (D9).
 
-## 11. Quirks kept [original]
+## 11. Quirks
 
-Kept as the original unless noted.
-
-| # | Quirk | Decision |
-|---|---|---|
-| Q1 | wait data X lasts X+1 thinks | keep (balance was tuned on it) |
-| Q2 | patience ticks on whole seconds and not while walking | keep; tick phase starts at 0 on spawn |
-| Q3 | `eatingTime` unused in original | wire it (default 15), same result |
-| Q4 | `restaurantAIInterval` unwired | wire it (default 1.0) |
-| Q5 | eating 15 or 16 s | count 15 integer thinks |
-| Q6 | dirty table with assigned waiter lets customer wait | keep |
-| Q7 | customer with no table can still pay if a table pairs later | keep |
-| Q8 | no spawn limits (core feedback loop) | keep |
-| Q9 | leaving customers count toward `customers` | keep |
-| Q10 | one spawn per second | keep |
-| Q11 | seat choice ignores distance | keep |
-| Q12 | waiter job by distance, dirty and hungry mixed | keep |
-| Q13 | serving-table pick random unless over 2x nearest | keep, 2.0 as data constant |
-| Q14 | waiter vanishes when `waiterCount` drops | clean up (idle first) |
-| Q15 | failed path leaves state unchanged | keep |
-| Q16 | unused straight-line walk shortcut | drop |
-| Q17 | unknown recipe resolves to default | flag and skip |
-| Q18 | popularity is not truncated to an integer | float |
-| Q19 | `popularityToPatronsPower` unused | keep unused |
+Odd behaviour, and whether we copy it, is listed in `quirks.md`.

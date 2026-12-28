@@ -76,7 +76,7 @@ Defaults for the sound event map. Event ids are `[proposed]`; original names in 
 | `prize.wheelShown`, `.spinning`, `.tick`, `.revealed`, `.claimed` | five spinner sounds | after v1 |
 
 Music: `music.loading` until the game scene starts, then `music.game` loop. The HUD sound button mutes all sound and music; the mute flag persists as `soundMuted` `[original]`.
-Eating clips: random pick, with a minimum gap since the last one of 1.5 s `[placeholder]` (the original gap is unknown; replaceable).
+Eating clips: random pick, with a minimum gap since the last one of 5 s `[original]`.
 The original had no level-up sound in 0.1; 1.6.2+ played `levelupfix` for level-up, so v1 uses it `[original]`.
 
 ## 7. Formats `[proposed]`

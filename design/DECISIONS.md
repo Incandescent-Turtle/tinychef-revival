@@ -73,3 +73,4 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Five are sti
 | D42 | Packs | One pack can hold values, text and assets. Missing assets show a labelled block. |
 | D43 | Turning mods on or off | Saves and reloads the game. |
 | D44 | Hidden tab | `[proposed]` The game runs normally for 2 minutes (`secondsUntilAway`), then stops and counts as time away. When you come back, the restaurant starts empty and new customers arrive, as in the original. The original counted anything over 60 seconds. Reason: switching tabs is more casual than leaving a phone app. |
+| D46 | Quirks | Copy the original's quirks, unless one punishes the player for something they can't see or copying it gains nothing. Three aren't copied: repeated popularity loss when the way out is blocked, idle waiters avoiding the last row and column, and waiters stuck waiting for food that ran out. Listed in `quirks.md`. |

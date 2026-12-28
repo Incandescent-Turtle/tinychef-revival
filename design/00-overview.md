@@ -46,7 +46,7 @@ Each rule is `[original]` unless marked.
  6. Customers arrive: target = floor(peopleCap * popularity / 100), at least minPeople (2)
  7. Customer takes a chair at a table, waits for food
  8. Waiter carries a serving to the customer
- 9. Customer eats (15 s), pays servingPrice ....... +coins, +popularity (no XP, no tip)
+ 9. Customer eats (16 s), pays servingPrice ....... +coins, +popularity (no XP, no tip)
 10. Dirty plate is cleaned (waiter or player tap)
 11. Coins / XP spent: furniture (+Furniture.xp), expansions, slots, recipes -> back to 1
     Failure branches: no seat / no table / no food / dirty table -> customer gives up, -popularity
@@ -120,7 +120,8 @@ Key rules in one place:
 | `07-saves.md` | save format, offline catch-up |
 | `08-ui-flow.md` | screens, modals, tutorial |
 | `09-audio-art.md` | asset ids, pack manifest, own art and audio |
-| `DECISIONS.md` | decisions D1 to D43 (D11, D31, D32 and D33 are open) |
+| `quirks.md` | odd things the original does, and whether we copy them |
+| `DECISIONS.md` | decisions, settled and open |
 | `modules.md` | the parts the game is built from, and what each looks after (draft) |
 | `events.md` | how events work, and the list of them (draft) |
 | `modding.md` | what mods can do: hooking, cancelling, wrapping, replacing and JSON rules (draft) |
