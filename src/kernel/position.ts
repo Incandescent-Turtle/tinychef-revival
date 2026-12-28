@@ -9,6 +9,16 @@ export interface Position {
   row: number;
 }
 
+/** The four tiles that share an edge with this one, even if they're outside the room. */
+export function getNeighbours({ column, row }: Tile): Tile[] {
+  return [
+    { column: column + 1, row },
+    { column: column - 1, row },
+    { column, row: row + 1 },
+    { column, row: row - 1 },
+  ];
+}
+
 export function getDistance(from: Position, to: Position): number {
   return Math.hypot(to.column - from.column, to.row - from.row);
 }

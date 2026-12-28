@@ -12,6 +12,10 @@ export interface GameEvents {
   customerArrived: { customerId: string };
   customerLeft: { customerId: string };
 
+  // Waiters
+  waiterArrived: { waiterId: string };
+  waiterLeft: { waiterId: string };
+
   // Popularity
   popularityChanged: { from: number; to: number };
 

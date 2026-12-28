@@ -1,4 +1,4 @@
-import type { Tile } from "./position";
+import { getNeighbours, type Tile } from "./position";
 
 interface Step {
   tile: Tile;
@@ -47,15 +47,6 @@ function tracePath(lastStep: Step): Tile[] {
     step = step.previousStep;
   }
   return path.reverse();
-}
-
-function getNeighbours({ column, row }: Tile): Tile[] {
-  return [
-    { column: column + 1, row },
-    { column: column - 1, row },
-    { column, row: row + 1 },
-    { column, row: row - 1 },
-  ];
 }
 
 function isSameTile(a: Tile, b: Tile): boolean {

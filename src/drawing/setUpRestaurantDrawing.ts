@@ -5,6 +5,7 @@ import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
 import type { Kitchen } from "../modules/Kitchen";
 import type { Restaurant } from "../modules/Restaurant";
+import type { WaiterManager } from "../modules/WaiterManager";
 import { createFloorDrawing } from "./createFloorDrawing";
 import { createFurnitureDrawing } from "./createFurnitureDrawing";
 import {
@@ -30,6 +31,7 @@ export async function setUpRestaurantDrawing(
   restaurant: Restaurant,
   kitchen: Kitchen,
   customers: CustomerManager,
+  waiters: WaiterManager,
   clock: Clock,
   events: Events,
 ): Promise<void> {
@@ -70,7 +72,7 @@ export async function setUpRestaurantDrawing(
     viewport.addChild(label);
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
-  setUpPeopleDrawing(furnitureAndPeople, customers, clock, events, pixiApp);
+  setUpPeopleDrawing(furnitureAndPeople, customers, waiters, clock, events, pixiApp);
   setUpStoveClicks(viewport, restaurant, events);
 
   setUpPanAndZoom(viewport);
