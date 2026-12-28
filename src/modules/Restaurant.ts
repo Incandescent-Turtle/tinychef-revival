@@ -42,23 +42,19 @@ export class Restaurant {
   readonly rows: number;
   readonly door: Readonly<Door>;
   private readonly items: Furniture[];
-  private readonly tableIds: Record<string, string>;
+  /** The id of each seat's table, by seat id. A seat that isn't listed has no table. Each chair is one seat, with the same id. */
+  readonly tableIdBySeatId: Readonly<Record<string, string>>;
 
   constructor(room: Room) {
     this.columns = room.columns;
     this.rows = room.rows;
     this.door = room.door;
     this.items = room.furniture;
-    this.tableIds = this.pairChairsWithTables();
+    this.tableIdBySeatId = this.pairSeatsWithTables();
   }
 
   get furniture(): readonly Readonly<Furniture>[] {
     return this.items;
-  }
-
-  /** The id of each chair's table, by chair id. A chair that isn't listed has no table. */
-  get tableIdByChairId(): Readonly<Record<string, string>> {
-    return this.tableIds;
   }
 
   getFurnitureOfKind(kind: FurnitureKind): Readonly<Furniture>[] {
@@ -77,18 +73,18 @@ export class Restaurant {
   }
 
   /** Gives each chair the table it faces. A table only takes one chair, so the first chair in the list gets it. */
-  private pairChairsWithTables(): Record<string, string> {
-    const tableIdByChairId: Record<string, string> = {};
+  private pairSeatsWithTables(): Record<string, string> {
+    const tableIdBySeatId: Record<string, string> = {};
     const takenTableIds = new Set<string>();
 
     for (const chair of this.getFurnitureOfKind("chair")) {
       const table = this.findTableInFrontOf(chair);
       if (table && !takenTableIds.has(table.id)) {
-        tableIdByChairId[chair.id] = table.id;
+        tableIdBySeatId[chair.id] = table.id;
         takenTableIds.add(table.id);
       }
     }
-    return tableIdByChairId;
+    return tableIdBySeatId;
   }
 
   private findTableInFrontOf(chair: Furniture): Furniture | undefined {

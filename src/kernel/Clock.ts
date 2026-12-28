@@ -28,7 +28,7 @@ export class Clock {
   }
 
   /** Call this once everything has loaded, so the loading time doesn't count. */
-  start(now: number): void {
+  setStartTime(now: number): void {
     this.lastUpdate = now;
   }
 

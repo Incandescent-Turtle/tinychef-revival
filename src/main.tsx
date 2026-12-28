@@ -38,7 +38,7 @@ render(
   getElement("ui"),
 );
 
-clock.start(Date.now());
+clock.setStartTime(Date.now());
 document.addEventListener("visibilitychange", updatePlayerPresence);
 // The game can open in a tab that's already hidden.
 updatePlayerPresence();
@@ -53,7 +53,7 @@ function updatePlayerPresence(): void {
 }
 
 function runStep(): void {
-  kitchen.finishReadyDishes(Date.now());
+  kitchen.markFinishedDishesReady(Date.now());
   customers.update(SECONDS_PER_STEP);
 }
 

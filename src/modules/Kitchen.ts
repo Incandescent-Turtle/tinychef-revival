@@ -79,7 +79,7 @@ export class Kitchen {
   }
 
   /** Marks every dish whose time is up as ready. Call this regularly. */
-  finishReadyDishes(now: number): void {
+  markFinishedDishesReady(now: number): void {
     for (const [stoveId, dish] of Object.entries(this.dishes)) {
       const justFinished = !dish.isReady && now >= dish.finishAt;
       if (justFinished) {
@@ -97,7 +97,7 @@ export class Kitchen {
     }
 
     const { recipeId } = dish;
-    const servingTableId = this.findServingTableFor(recipeId);
+    const servingTableId = this.findServingTableIdFor(recipeId);
     if (!servingTableId) {
       return { ok: false, message: "All your serving tables are full" };
     }
@@ -106,12 +106,12 @@ export class Kitchen {
     const servingsAlreadyThere = this.food[servingTableId]?.servings ?? 0;
     this.food[servingTableId] = { recipeId, servings: servingsAlreadyThere + servings };
     delete this.dishes[stoveId];
-    this.events.emit("dishServed", { recipeId, servings, servingTableId });
+    this.events.emit("dishServed", { recipeId, servingsAdded: servings, servingTableId });
     return { ok: true };
   }
 
   /** Finds a serving table that already has this food, or else an empty one. */
-  private findServingTableFor(recipeId: string): string | undefined {
+  private findServingTableIdFor(recipeId: string): string | undefined {
     const tableWithSameFood = this.servingTableIds.find((id) => this.food[id]?.recipeId === recipeId);
     const emptyTable = this.servingTableIds.find((id) => !this.food[id]);
     return tableWithSameFood ?? emptyTable;

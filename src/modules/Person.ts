@@ -41,7 +41,7 @@ export class Person {
     return this.path.length > 0;
   }
 
-  walkAlong(path: Position[]): void {
+  setPath(path: Position[]): void {
     this.path = [...path];
   }
 

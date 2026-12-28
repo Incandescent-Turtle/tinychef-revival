@@ -1,9 +1,9 @@
 import type { Position } from "../kernel/position";
 import type { Person } from "./Person";
 
-/** The chair a customer chose, and the way there. */
+/** The seat a customer chose, and the way there. */
 export interface SeatChoice {
-  chairId: string;
+  seatId: string;
   path: Position[];
 }
 
@@ -14,7 +14,7 @@ export class Customer {
   readonly person: Person;
   private readonly pickSeat: (from: Position) => SeatChoice | undefined;
   private state: CustomerState = "lookingForSeat";
-  private chosenChairId: string | undefined;
+  private chosenSeatId: string | undefined;
 
   constructor(id: string, person: Person, pickSeat: (from: Position) => SeatChoice | undefined) {
     this.id = id;
@@ -26,9 +26,9 @@ export class Customer {
     return this.state === "seated";
   }
 
-  /** The chair they're sitting on or walking to. */
-  get chairId(): string | undefined {
-    return this.chosenChairId;
+  /** The seat they're sitting on or walking to. */
+  get seatId(): string | undefined {
+    return this.chosenSeatId;
   }
 
   update(seconds: number): void {
@@ -52,14 +52,14 @@ export class Customer {
     }
   }
 
-  /** If there's no seat, they stay where they are and look again at their next think. */
+  /** If there's no free seat, they stay where they are and look again at their next think. */
   private lookForSeat(): void {
-    const seat = this.pickSeat(this.person.position);
-    if (!seat) {
+    const choice = this.pickSeat(this.person.position);
+    if (!choice) {
       return;
     }
-    this.chosenChairId = seat.chairId;
-    this.person.walkAlong(seat.path);
+    this.chosenSeatId = choice.seatId;
+    this.person.setPath(choice.path);
     this.state = "walkingToSeat";
   }
 }

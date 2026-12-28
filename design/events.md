@@ -31,7 +31,7 @@ stop(); // stop listening
 game.events.on("beforeSpend", (event) => event.cancel("Not today!"));
 
 // Announcing
-game.events.emit("dishServed", { recipeId, servings, tableId });
+game.events.emit("dishServed", { recipeId, servingsAdded, servingTableId });
 
 // Announcing a before event
 const { cancelled, reason } = game.events.emitBefore("beforeSpend", { amount, currency });
@@ -65,7 +65,7 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `cookFinished` | `kitchen` | `stoveId`, `recipeId`, `spoilsAt` |
 | `cookCancelled` | `kitchen` | `stoveId`, `recipeId` |
 | `dishSpoiled` | `kitchen` | `stoveId`, `recipeId` |
-| `dishServed` | `kitchen` | `recipeId`, `servings`, `servingTableId` |
+| `dishServed` | `kitchen` | `recipeId`, `servingsAdded`, `servingTableId` |
 | `starEarned` | `recipes` | `recipeId`, `stars` |
 | `cookbookUnlocked` | `recipes` | `cookbookId` |
 | `furniturePlaced`, `furnitureMoved`, `furnitureRemoved` | `restaurant` | `furnitureId`, `x`, `y` |

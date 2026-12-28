@@ -6,7 +6,7 @@ import type { Furniture, Restaurant } from "./Restaurant";
 
 export interface CustomerData {
   /** Seconds between checks for whether someone new should come in. */
-  arrivalInterval: number;
+  arrivalCheckInterval: number;
   /** Customers keep coming until there are this many. */
   minCustomers: number;
 }
@@ -17,7 +17,7 @@ export class CustomerManager {
   private readonly customerData: CustomerData;
   private readonly personData: PersonData;
   private readonly events: Events;
-  private secondsUntilArrival: number;
+  private secondsUntilArrivalCheck: number;
   private arrivals = 0;
 
   constructor(
@@ -30,7 +30,7 @@ export class CustomerManager {
     this.customerData = customerData;
     this.personData = personData;
     this.events = events;
-    this.secondsUntilArrival = customerData.arrivalInterval;
+    this.secondsUntilArrivalCheck = customerData.arrivalCheckInterval;
   }
 
   get list(): readonly Customer[] {
@@ -39,7 +39,7 @@ export class CustomerManager {
 
   /** Call this on every step of the game. */
   update(seconds: number): void {
-    this.letCustomersIn(seconds);
+    this.updateArrivals(seconds);
     for (const customer of this.customers) {
       customer.update(seconds);
     }
@@ -54,12 +54,12 @@ export class CustomerManager {
     }
   }
 
-  private letCustomersIn(seconds: number): void {
-    this.secondsUntilArrival -= seconds;
-    if (this.secondsUntilArrival > 0) {
+  private updateArrivals(seconds: number): void {
+    this.secondsUntilArrivalCheck -= seconds;
+    if (this.secondsUntilArrivalCheck > 0) {
       return;
     }
-    this.secondsUntilArrival += this.customerData.arrivalInterval;
+    this.secondsUntilArrivalCheck += this.customerData.arrivalCheckInterval;
 
     if (this.customers.length < this.customerData.minCustomers) {
       const customer = this.createCustomer();
@@ -72,36 +72,36 @@ export class CustomerManager {
     this.arrivals += 1;
     const { outside, inside } = this.restaurant.door;
     const person = new Person(outside, this.personData);
-    person.walkAlong([inside]);
+    person.setPath([inside]);
     return new Customer(`customer${this.arrivals}`, person, (from) => this.pickSeat(from));
   }
 
-  /** Picks the best free chair they can walk to, or a random one of the best. */
+  /** Picks the best free seat they can walk to, or a random one of the best. */
   private pickSeat(from: Position): SeatChoice | undefined {
-    const choices = this.getFreeChairs().map((chair) => ({
-      chair,
-      score: this.scoreChair(chair),
+    const choices = this.getFreeSeats().map((seat) => ({
+      seat,
+      score: this.scoreSeat(seat),
       tieBreaker: Math.random(),
     }));
     choices.sort((a, b) => b.score - a.score || a.tieBreaker - b.tieBreaker);
 
-    for (const { chair } of choices) {
-      const path = this.restaurant.findPath(from, chair);
+    for (const { seat } of choices) {
+      const path = this.restaurant.findPath(from, seat);
       if (path) {
-        return { chairId: chair.id, path };
+        return { seatId: seat.id, path };
       }
     }
     return undefined;
   }
 
-  private getFreeChairs(): Furniture[] {
-    const takenChairIds = this.customers.map(({ chairId }) => chairId);
-    return this.restaurant.getFurnitureOfKind("chair").filter(({ id }) => !takenChairIds.includes(id));
+  private getFreeSeats(): Furniture[] {
+    const takenSeatIds = this.customers.map(({ seatId }) => seatId);
+    return this.restaurant.getFurnitureOfKind("chair").filter(({ id }) => !takenSeatIds.includes(id));
   }
 
-  /** Customers prefer a chair with a table, because they can't be served without one. */
-  private scoreChair(chair: Furniture): number {
-    const hasTable = this.restaurant.tableIdByChairId[chair.id] !== undefined;
+  /** Customers prefer a seat with a table, because they can't be served without one. */
+  private scoreSeat(seat: Furniture): number {
+    const hasTable = this.restaurant.tableIdBySeatId[seat.id] !== undefined;
     return hasTable ? 1 : 0;
   }
 }

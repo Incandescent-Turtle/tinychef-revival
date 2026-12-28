@@ -3,7 +3,7 @@ export interface GameEvents {
   // Kitchen
   cookStarted: { stoveId: string; recipeId: string; finishAt: number };
   cookFinished: { stoveId: string; recipeId: string };
-  dishServed: { recipeId: string; servings: number; servingTableId: string };
+  dishServed: { recipeId: string; servingsAdded: number; servingTableId: string };
 
   // Economy
   coinsSpent: { amount: number; reason: string };

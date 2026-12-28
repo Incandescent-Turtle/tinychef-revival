@@ -63,4 +63,5 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Core mod pack**: official mods with alternative mechanics and extra content that don't belong in the faithful base game. Candidates are the prep mini-game (D6), bigger Chef Bucks payouts (D10) and perhaps the bucks-to-coins exchange (D11).
 - **More dishes**: perhaps recipes that were removed before 1.6.6, and new ones of our own, with our own art.
 - **Several doors**: custom restaurants can have more than one, each with a weight for how often customers use it. The original only ever had 1.
+- **Couches and booths**: furniture with several seats, and tables that serve more than one customer. In the original, each table serves only one. Needs furniture that covers several tiles.
 - **The ultimate guide**: a full walkthrough of the game with screenshots, covering XP and levels (with a graph of both XP curves), every cookbook with its dishes, star requirement and how it unlocks, every neighborhood, recipes, furniture, staff, expansions and the Academy.
