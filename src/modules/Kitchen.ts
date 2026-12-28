@@ -43,12 +43,12 @@ export class Kitchen {
   }
 
   /** The dish on each stove, by stove id. A stove that isn't listed is empty. */
-  get dishesByStove(): Readonly<Record<string, Readonly<DishOnStove>>> {
+  get dishesByStoveId(): Readonly<Record<string, Readonly<DishOnStove>>> {
     return this.dishes;
   }
 
   /** The food on each serving table, by serving table id. One that isn't listed is empty. */
-  get foodByServingTable(): Readonly<Record<string, Readonly<FoodOnServingTable>>> {
+  get foodByServingTableId(): Readonly<Record<string, Readonly<FoodOnServingTable>>> {
     return this.food;
   }
 

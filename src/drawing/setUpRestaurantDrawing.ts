@@ -65,9 +65,9 @@ export async function setUpRestaurantDrawing(
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
   setUpCustomerDrawing(furnitureAndPeople, customers, clock, events, pixiApp);
-  announceStoveClicks(viewport, restaurant, events);
+  setUpStoveClicks(viewport, restaurant, events);
 
-  addPanAndZoom(viewport);
+  setUpPanAndZoom(viewport);
   centerRoom(viewport, restaurant);
   pixiApp.renderer.on("resize", (screenWidth, screenHeight) => {
     // Keeps the player looking at the same place.
@@ -77,7 +77,7 @@ export async function setUpRestaurantDrawing(
   });
 }
 
-function announceStoveClicks(viewport: Viewport, restaurant: Restaurant, events: Events): void {
+function setUpStoveClicks(viewport: Viewport, restaurant: Restaurant, events: Events): void {
   // "clicked" doesn't fire when the player was dragging the room around.
   viewport.on("clicked", ({ event }) => {
     const item = restaurant.furniture.find(({ id }) => id === event.target.label);
@@ -85,7 +85,7 @@ function announceStoveClicks(viewport: Viewport, restaurant: Restaurant, events:
   });
 }
 
-function addPanAndZoom(viewport: Viewport): void {
+function setUpPanAndZoom(viewport: Viewport): void {
   viewport.drag().pinch().wheel().clampZoom({ minScale: MIN_ZOOM, maxScale: MAX_ZOOM });
 
   // Keeps some of the room at the centre of the screen, so the player can't lose it.

@@ -21,7 +21,7 @@ export function createStoveLabel(stove: Furniture, maxScale: number): Text {
 
 /** Shows the dish on the stove, and how long it has left. */
 export function updateStoveLabel(label: Text, stoveId: string, kitchen: Kitchen): void {
-  const dish = kitchen.dishesByStove[stoveId];
+  const dish = kitchen.dishesByStoveId[stoveId];
   if (!dish) {
     label.text = "";
     return;
@@ -42,7 +42,7 @@ export function createServingTableLabel(servingTable: Furniture, maxScale: numbe
 
 /** Shows the food on the serving table, and how many servings are left. */
 export function updateServingTableLabel(label: Text, servingTableId: string, kitchen: Kitchen): void {
-  const food = kitchen.foodByServingTable[servingTableId];
+  const food = kitchen.foodByServingTableId[servingTableId];
   if (!food) {
     label.text = "";
     return;

@@ -1,7 +1,7 @@
 import type { Person, Position } from "./Person";
 
-/** A chair to sit on, and the way there. */
-export interface Seat {
+/** The chair a customer chose, and the way there. */
+export interface SeatChoice {
   chairId: string;
   path: Position[];
 }
@@ -11,11 +11,11 @@ type CustomerState = "lookingForSeat" | "walkingToSeat" | "seated";
 export class Customer {
   readonly id: string;
   readonly person: Person;
-  private readonly pickSeat: (from: Position) => Seat | undefined;
+  private readonly pickSeat: (from: Position) => SeatChoice | undefined;
   private state: CustomerState = "lookingForSeat";
-  private seat: Seat | undefined;
+  private chosenChairId: string | undefined;
 
-  constructor(id: string, person: Person, pickSeat: (from: Position) => Seat | undefined) {
+  constructor(id: string, person: Person, pickSeat: (from: Position) => SeatChoice | undefined) {
     this.id = id;
     this.person = person;
     this.pickSeat = pickSeat;
@@ -27,18 +27,20 @@ export class Customer {
 
   /** The chair they're sitting on or walking to. */
   get chairId(): string | undefined {
-    return this.seat?.chairId;
+    return this.chosenChairId;
   }
 
   update(seconds: number): void {
-    const shouldThink = this.person.update(seconds);
-    if (shouldThink) this.think();
+    this.person.update(seconds);
+    if (this.person.isReadyToThink) {
+      this.think();
+    }
   }
 
   private think(): void {
     switch (this.state) {
       case "lookingForSeat":
-        this.goToSeat();
+        this.lookForSeat();
         break;
       case "walkingToSeat":
         // People don't think while walking, so they've arrived.
@@ -50,10 +52,13 @@ export class Customer {
   }
 
   /** If there's no seat, they stay where they are and look again at their next think. */
-  private goToSeat(): void {
-    this.seat = this.pickSeat(this.person.position);
-    if (!this.seat) return;
-    this.person.walkAlong(this.seat.path);
+  private lookForSeat(): void {
+    const seat = this.pickSeat(this.person.position);
+    if (!seat) {
+      return;
+    }
+    this.chosenChairId = seat.chairId;
+    this.person.walkAlong(seat.path);
     this.state = "walkingToSeat";
   }
 }

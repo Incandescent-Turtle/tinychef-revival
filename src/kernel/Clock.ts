@@ -9,7 +9,7 @@ export interface TimeData {
 /** Runs the game in steps of the same length, however often the browser lets it. `now` is always `Date.now()`. */
 export class Clock {
   private readonly runStep: () => void;
-  private readonly restart: () => void;
+  private readonly onReturnFromAway: () => void;
   private readonly secondsUntilAway: number;
   private lastUpdate = 0;
   /** Undefined while the player is here. */
@@ -17,13 +17,13 @@ export class Clock {
   /** Time that has passed but isn't enough for a whole step yet. */
   private leftoverSeconds = 0;
 
-  /** `restart` is called when the player comes back after being away. */
+  /** `onReturnFromAway` is called when the player comes back after being away. */
   constructor(
-    { runStep, restart }: { runStep: () => void; restart: () => void },
+    { runStep, onReturnFromAway }: { runStep: () => void; onReturnFromAway: () => void },
     { secondsUntilAway }: TimeData,
   ) {
     this.runStep = runStep;
-    this.restart = restart;
+    this.onReturnFromAway = onReturnFromAway;
     this.secondsUntilAway = secondsUntilAway;
   }
 
@@ -42,7 +42,7 @@ export class Clock {
     this.leftAt = undefined;
     if (wasAway) {
       this.lastUpdate = now;
-      this.restart();
+      this.onReturnFromAway();
     }
   }
 
@@ -56,7 +56,7 @@ export class Clock {
 
     // The computer can go to sleep with the game open, so nobody left but a lot of time has passed.
     if (secondsPassed > this.secondsUntilAway) {
-      this.restart();
+      this.onReturnFromAway();
       return;
     }
 

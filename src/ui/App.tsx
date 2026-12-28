@@ -21,7 +21,7 @@ export function App({ recipes, kitchen, economy, events }: AppProps) {
 
   useEffect(() => {
     events.on("stoveClicked", ({ stoveId }) => {
-      const dish = kitchen.dishesByStove[stoveId];
+      const dish = kitchen.dishesByStoveId[stoveId];
       if (!dish) setChosenStoveId(stoveId);
       if (dish?.isReady) serve(stoveId);
     });

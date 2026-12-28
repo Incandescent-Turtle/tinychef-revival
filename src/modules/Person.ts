@@ -18,6 +18,7 @@ export class Person {
   /** The places left to walk to, in order. */
   private path: Position[] = [];
   private secondsUntilThink = 0;
+  private isTimeToThink = false;
   private readonly data: PersonData;
 
   constructor(position: Position, data: PersonData) {
@@ -35,6 +36,11 @@ export class Person {
     return this.positionBefore;
   }
 
+  /** True for one step, when they've just arrived somewhere or their wait is over. */
+  get isReadyToThink(): boolean {
+    return this.isTimeToThink;
+  }
+
   get isWalking(): boolean {
     return this.path.length > 0;
   }
@@ -43,19 +49,21 @@ export class Person {
     this.path = [...path];
   }
 
-  /** Walks, or waits for the next think if standing still. Returns true when it's time to think. */
-  update(seconds: number): boolean {
+  /** Walks, or waits for the next think if standing still. */
+  update(seconds: number): void {
     this.positionBefore = this.currentPosition;
     if (this.isWalking) {
       this.walk(this.data.walkSpeed * seconds);
       const hasArrived = !this.isWalking;
-      return hasArrived;
+      this.isTimeToThink = hasArrived;
+      return;
     }
 
     this.secondsUntilThink -= seconds;
-    if (this.secondsUntilThink > 0) return false;
-    this.secondsUntilThink += this.data.thinkInterval;
-    return true;
+    this.isTimeToThink = this.secondsUntilThink <= 0;
+    if (this.isTimeToThink) {
+      this.secondsUntilThink += this.data.thinkInterval;
+    }
   }
 
   private walk(distance: number): void {

@@ -57,7 +57,7 @@ export class Restaurant {
   }
 
   /** The id of each chair's table, by chair id. A chair that isn't listed has no table. */
-  get tableIdByChair(): Readonly<Record<string, string>> {
+  get tableIdByChairId(): Readonly<Record<string, string>> {
     return this.tableIds;
   }
 
@@ -78,17 +78,17 @@ export class Restaurant {
 
   /** Gives each chair the table it faces. A table only takes one chair, so the first chair in the list gets it. */
   private pairChairsWithTables(): Record<string, string> {
-    const tableIdByChair: Record<string, string> = {};
+    const tableIdByChairId: Record<string, string> = {};
     const takenTableIds = new Set<string>();
 
     for (const chair of this.getFurnitureOfKind("chair")) {
       const table = this.findTableInFrontOf(chair);
       if (table && !takenTableIds.has(table.id)) {
-        tableIdByChair[chair.id] = table.id;
+        tableIdByChairId[chair.id] = table.id;
         takenTableIds.add(table.id);
       }
     }
-    return tableIdByChair;
+    return tableIdByChairId;
   }
 
   private findTableInFrontOf(chair: Furniture): Furniture | undefined {

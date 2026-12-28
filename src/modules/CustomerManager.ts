@@ -1,5 +1,5 @@
 import type { Events } from "../kernel/events";
-import { Customer, type Seat } from "./Customer";
+import { Customer, type SeatChoice } from "./Customer";
 import { Person, type PersonData, type Position } from "./Person";
 import type { Furniture, Restaurant } from "./Restaurant";
 
@@ -7,7 +7,7 @@ export interface CustomerData extends PersonData {
   /** Seconds between checks for whether someone new should come in. */
   arrivalInterval: number;
   /** Customers keep coming until there are this many. */
-  minPeople: number;
+  minCustomers: number;
 }
 
 export class CustomerManager {
@@ -37,8 +37,8 @@ export class CustomerManager {
     }
   }
 
-  /** Empties the restaurant. New customers arrive as usual. */
-  removeEveryone(): void {
+  /** Clears out every customer at once. New ones arrive as usual. */
+  removeAll(): void {
     const leavingCustomers = this.customers;
     this.customers = [];
     for (const { id } of leavingCustomers) {
@@ -51,7 +51,7 @@ export class CustomerManager {
     if (this.secondsUntilArrival > 0) return;
     this.secondsUntilArrival += this.data.arrivalInterval;
 
-    if (this.customers.length < this.data.minPeople) {
+    if (this.customers.length < this.data.minCustomers) {
       const customer = this.createCustomer();
       this.customers.push(customer);
       this.events.emit("customerArrived", { customerId: customer.id });
@@ -67,7 +67,7 @@ export class CustomerManager {
   }
 
   /** Picks the best free chair they can walk to, or a random one of the best. */
-  private pickSeat(from: Position): Seat | undefined {
+  private pickSeat(from: Position): SeatChoice | undefined {
     const choices = this.getFreeChairs().map((chair) => ({
       chair,
       score: this.scoreChair(chair),
@@ -89,7 +89,7 @@ export class CustomerManager {
 
   /** Customers prefer a chair with a table, because they can't be served without one. */
   private scoreChair(chair: Furniture): number {
-    const hasTable = this.restaurant.tableIdByChair[chair.id] !== undefined;
+    const hasTable = this.restaurant.tableIdByChairId[chair.id] !== undefined;
     return hasTable ? 1 : 0;
   }
 }

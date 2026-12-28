@@ -27,7 +27,7 @@ const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id 
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 const customers = new CustomerManager(restaurant, peopleData, events);
-const clock = new Clock({ runStep, restart: () => customers.removeEveryone() }, timeData);
+const clock = new Clock({ runStep, onReturnFromAway: () => customers.removeAll() }, timeData);
 
 await setUpRestaurantDrawing(getElement("restaurant"), restaurant, kitchen, customers, clock, events);
 render(
