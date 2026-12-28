@@ -12,18 +12,18 @@
 - **Restaurant module**: owns the room and its furniture, and pairs each chair with the table it faces.
 - **Pathfinding**: the shortest way between two tiles, around the furniture.
 - **People**: what customers and waiters share: walking along a path, and thinking once a second.
-- **Customers arrive**: they come in at the door, choose a seat and sit down. Two for now, the original's minimum.
+- **Customers arrive**: they come in at the door, choose a seat and sit down. However unpopular the restaurant is, they come until there are two, the original's minimum.
 - **Smooth walking**, and a clock that keeps the game running for 2 minutes after you hide its tab, then stops. The restaurant starts empty when you come back (D44).
+- **Customers give up**: they leave when they've waited too long, which lowers popularity. Popularity decides how many come.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Customers give up**: they leave when they've waited too long. Popularity decides how many come.
-2. **Waiters arrive**: they come in and stand near the serving tables.
-3. **Waiters deliver**: they carry a portion to a seated customer.
-4. **Customers eat and pay**, then leave a dirty plate.
-5. **Cleaning**: a waiter clears the plate, or the player clicks it.
-6. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
+1. **Waiters arrive**: they come in and stand near the serving tables.
+2. **Waiters deliver**: they carry a portion to a seated customer.
+3. **Customers eat and pay**, then leave a dirty plate.
+4. **Cleaning**: a waiter clears the plate, or the player clicks it.
+5. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -61,6 +61,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Popularity rising after a paid meal** (`04-customers-staff.md`). Needs customers who eat and pay.
 - **Saving popularity** (`07-saves.md`): it starts at 69.29 on every refresh. Needs saves.
 - **The people cap rising with level** (`04-customers-staff.md`): it stays at 5, the cap for the first levels. Needs levels.
+- **Tests**: removed for now. Write them once more systems are built and work together.
 - **A browser tab icon.**
 
 ## Later

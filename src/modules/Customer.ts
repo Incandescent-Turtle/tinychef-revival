@@ -28,6 +28,9 @@ type CustomerState =
   | "walkingOutOfDoor"
   | "gone";
 
+/** The states where a customer gives up if they wait too long. */
+type WaitingState = "waitingForSeat" | "waitingForTable" | "waitingForFood";
+
 export class Customer {
   readonly id: string;
   readonly person: Person;
@@ -97,7 +100,7 @@ export class Customer {
         this.waitOrGiveUp();
         break;
       case "waitingForWayOut":
-        this.tryToGoToDoor();
+        this.tryToLeave();
         break;
       case "walkingToDoor":
         this.walkOutOfDoor();
@@ -131,7 +134,7 @@ export class Customer {
     }
   }
 
-  private startWaiting(state: CustomerState, seconds: number): void {
+  private startWaiting(state: WaitingState, seconds: number): void {
     this.state = state;
     this.secondsUntilGivingUp = seconds;
   }
@@ -147,13 +150,13 @@ export class Customer {
   private giveUp(): void {
     this.popularity.lowerAfterCustomerGivesUp();
     this.chosenSeatId = undefined;
-    if (!this.tryToGoToDoor()) {
+    if (!this.tryToLeave()) {
       this.state = "waitingForWayOut";
     }
   }
 
   /** Returns false, and stays put, if the way is blocked. */
-  private tryToGoToDoor(): boolean {
+  private tryToLeave(): boolean {
     const path = this.restaurant.findPath(this.person.position, this.restaurant.door.inside);
     if (!path) {
       return false;

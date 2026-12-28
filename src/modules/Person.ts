@@ -46,6 +46,7 @@ export class Person {
     return this.path.length > 0;
   }
 
+  /** They follow it on the next updates, replacing any path they were already on. */
   setPath(path: Position[]): void {
     this.path = [...path];
   }

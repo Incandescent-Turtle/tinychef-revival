@@ -8,7 +8,7 @@ import type { Furniture, Restaurant } from "./Restaurant";
 export interface CustomerData extends CustomerPatience {
   /** Seconds between checks for whether someone new should come in. */
   arrivalCheckInterval: number;
-  /** Customers keep coming until there are this many. */
+  /** Customers keep coming until there are at least this many, however unpopular the restaurant is. */
   minCustomers: number;
 }
 
@@ -20,7 +20,7 @@ export class CustomerManager {
   private readonly personData: PersonData;
   private readonly events: Events;
   private secondsUntilArrivalCheck: number;
-  private arrivals = 0;
+  private arrivalCount = 0;
 
   constructor(
     restaurant: Restaurant,
@@ -69,16 +69,27 @@ export class CustomerManager {
     }
     this.secondsUntilArrivalCheck += this.customerData.arrivalCheckInterval;
 
-    if (this.customers.length < this.customerData.minCustomers) {
-      const customer = this.createCustomer();
-      this.customers.push(customer);
-      this.events.emit("customerArrived", { customerId: customer.id });
+    // As in the original, customers on their way out still count, and free seats make no difference.
+    if (this.customers.length < this.getTargetCustomerCount()) {
+      this.letCustomerIn();
     }
   }
 
+  private getTargetCustomerCount(): number {
+    const { peopleCap, percent } = this.popularity;
+    const customerCountFromPopularity = Math.floor((peopleCap * percent) / 100);
+    return Math.max(customerCountFromPopularity, this.customerData.minCustomers);
+  }
+
+  private letCustomerIn(): void {
+    const customer = this.createCustomer();
+    this.customers.push(customer);
+    this.events.emit("customerArrived", { customerId: customer.id });
+  }
+
   private createCustomer(): Customer {
-    this.arrivals += 1;
-    const id = `customer${this.arrivals}`;
+    this.arrivalCount += 1;
+    const id = `customer${this.arrivalCount}`;
     const { outside, inside } = this.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);

@@ -24,6 +24,8 @@ You can click a stove, pay for a dish, cook it and put it on a serving table. Cu
 
 I intend to host a free-to-play, offline-friendly version of the game once it is finished. A website for this project will be set up, as well as an email list.
 
+Tiny Chef Revival is still in development. If you'd like to see it finished, a star helps other people find it.
+
 ## What's here
 
 The [`design/`](design/00-overview.md) folder explains how the game should work, system by system:
