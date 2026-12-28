@@ -64,3 +64,10 @@ Same state as above (well, things were added behind the scenes...), but with ori
 ![A waiter standing beside the serving tables, with customers at their tables and a dish cooking on each stove](09-waiters.png)
 
 A waiter comes in at the door and stands beside the serving tables. They don't carry any food yet. The art is from the original game, and belongs to its owners. Also added popularity, shown next to the coins.
+
+## 10. The real starting room
+*December 28, 2026*
+
+![The original starting room, with stoves and serving tables on the left, and customers at tables along the back](10-starting-room.png)
+
+The furniture now stands where it does at the start of the original game, and turns to face the right way. The art is from the original game, and belongs to its owners.

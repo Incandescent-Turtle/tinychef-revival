@@ -16,7 +16,7 @@ So, here is Tiny Chef Revival: an unofficial fan remake of **Tiny Chef**, TinyCo
 
 ## Progress so far
 
-![A small isometric restaurant in the original game's art, with customers at their tables, a waiter by the serving tables and a dish cooking on each stove](docs/progress/09-waiters.png)
+![A small isometric restaurant in the original game's art, with customers at their tables, a waiter by the serving tables and a dish on each stove. Same starting layout as the real game](docs/progress/10-starting-room.png)
 
 *The remake running with some of the original game's art, which belongs to its owners. That art isn't included here: the game comes with [its own](docs/progress/07-customers.png).*
 

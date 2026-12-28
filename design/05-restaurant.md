@@ -112,7 +112,12 @@ Slot caps (per restaurant):
 The live config holds the original starting restaurant: 6x8, 4 tables, 4 chairs, 2 stoves (one with finished Fried Chicken, for the tutorial), 2 serving tables, 2 plants, 1 waiter, popularity 69.29. Other neighborhoods start 8x9 (Winter Wonderland 6x8).
 
 New game: that restaurant, level 1, 1,000 coins and 15 bucks (both still `[placeholder]`, `02-economy.md` §8).
-- Item ids and tiles go in the pack, taken from the live `DefaultRestaurant`.
+- Tiles (column, row), all at angle 0:
+  - stoves (1,6) and (1,8), with the finished Fried Chicken on (1,8)
+  - serving tables (3,8) and (3,7)
+  - chairs (2,3), (2,2), (5,2) and (5,3), each facing a table in the next column: (3,3), (3,2), (6,2) and (6,3)
+  - plants (6,4) and (3,4)
+- The table at (6,3) has no free tile beside it, so waiters can only serve it from beside its chair (`04-customers-staff.md` §7.1).
 - Caps `maxNumberOfStoves` 2, `maxNumberOfServingTables` 3 (live offer tables, `02-economy.md` §7), `waiterCount` 1.
 - `[proposed]` Load-time check: the layout must leave a walkable path from the door to every chair.
 

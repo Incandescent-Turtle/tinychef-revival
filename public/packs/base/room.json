@@ -6,19 +6,19 @@
     "inside": { "column": 1, "row": 2 }
   },
   "furniture": [
-    { "id": "stove1", "kind": "stove", "column": 2, "row": 2, "angle": 90 },
-    { "id": "stove2", "kind": "stove", "column": 3, "row": 1, "angle": 90 },
-    { "id": "servingTable1", "kind": "servingTable", "column": 5, "row": 1, "angle": 90 },
-    { "id": "servingTable2", "kind": "servingTable", "column": 6, "row": 1, "angle": 90 },
-    { "id": "chair1", "kind": "chair", "column": 2, "row": 4, "angle": 0 },
-    { "id": "table1", "kind": "table", "column": 3, "row": 4, "angle": 90 },
-    { "id": "chair2", "kind": "chair", "column": 5, "row": 4, "angle": 0 },
-    { "id": "table2", "kind": "table", "column": 6, "row": 4, "angle": 90 },
-    { "id": "chair3", "kind": "chair", "column": 2, "row": 7, "angle": 0 },
-    { "id": "table3", "kind": "table", "column": 3, "row": 7, "angle": 90 },
-    { "id": "chair4", "kind": "chair", "column": 5, "row": 7, "angle": 0 },
-    { "id": "table4", "kind": "table", "column": 6, "row": 7, "angle": 90 },
-    { "id": "plant1", "kind": "plant", "column": 1, "row": 1, "angle": 90 },
-    { "id": "plant2", "kind": "plant", "column": 1, "row": 8, "angle": 90 }
+    { "id": "stove1", "kind": "stove", "column": 1, "row": 6, "angle": 0 },
+    { "id": "stove2", "kind": "stove", "column": 1, "row": 8, "angle": 0 },
+    { "id": "servingTable1", "kind": "servingTable", "column": 3, "row": 8, "angle": 0 },
+    { "id": "servingTable2", "kind": "servingTable", "column": 3, "row": 7, "angle": 0 },
+    { "id": "chair1", "kind": "chair", "column": 2, "row": 3, "angle": 0 },
+    { "id": "table1", "kind": "table", "column": 3, "row": 3, "angle": 0 },
+    { "id": "chair2", "kind": "chair", "column": 2, "row": 2, "angle": 0 },
+    { "id": "table2", "kind": "table", "column": 3, "row": 2, "angle": 0 },
+    { "id": "chair3", "kind": "chair", "column": 5, "row": 2, "angle": 0 },
+    { "id": "table3", "kind": "table", "column": 6, "row": 2, "angle": 0 },
+    { "id": "chair4", "kind": "chair", "column": 5, "row": 3, "angle": 0 },
+    { "id": "table4", "kind": "table", "column": 6, "row": 3, "angle": 0 },
+    { "id": "plant1", "kind": "plant", "column": 6, "row": 4, "angle": 0 },
+    { "id": "plant2", "kind": "plant", "column": 3, "row": 4, "angle": 0 }
   ]
 }
