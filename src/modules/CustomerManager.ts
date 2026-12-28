@@ -1,6 +1,7 @@
 import type { Events } from "../kernel/events";
+import type { Position } from "../kernel/position";
 import { Customer, type SeatChoice } from "./Customer";
-import { Person, type PersonData, type Position } from "./Person";
+import { Person, type PersonData } from "./Person";
 import type { Furniture, Restaurant } from "./Restaurant";
 
 export interface CustomerData {

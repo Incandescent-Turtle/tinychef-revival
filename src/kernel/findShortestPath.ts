@@ -1,7 +1,4 @@
-export interface Tile {
-  column: number;
-  row: number;
-}
+import type { Tile } from "./position";
 
 interface Step {
   tile: Tile;

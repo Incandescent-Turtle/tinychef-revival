@@ -1,8 +1,4 @@
-/** Like a tile, but it can be partway between two. */
-export interface Position {
-  column: number;
-  row: number;
-}
+import { getDistance, getPositionBetween, type Position } from "../kernel/position";
 
 export interface PersonData {
   /** In tiles per second. */
@@ -73,7 +69,7 @@ export class Person {
     while (nextStop) {
       const distanceToStop = getDistance(this.currentPosition, nextStop);
       if (distanceToStop > distanceLeft) {
-        this.currentPosition = moveTowards(this.currentPosition, nextStop, distanceLeft / distanceToStop);
+        this.currentPosition = getPositionBetween(this.currentPosition, nextStop, distanceLeft / distanceToStop);
         return;
       }
       // Any distance left over goes towards the next stop, so turning a corner doesn't slow them down.
@@ -83,16 +79,4 @@ export class Person {
       nextStop = this.path[0];
     }
   }
-}
-
-function getDistance(from: Position, to: Position): number {
-  return Math.hypot(to.column - from.column, to.row - from.row);
-}
-
-/** `fraction` is how much of the way to go, from 0 to 1. */
-export function moveTowards(from: Position, to: Position, fraction: number): Position {
-  return {
-    column: from.column + (to.column - from.column) * fraction,
-    row: from.row + (to.row - from.row) * fraction,
-  };
 }

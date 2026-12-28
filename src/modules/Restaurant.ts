@@ -1,5 +1,5 @@
-import { findShortestPath, type Tile } from "../kernel/findShortestPath";
-import type { Position } from "./Person";
+import { findShortestPath } from "../kernel/findShortestPath";
+import type { Position, Tile } from "../kernel/position";
 
 export interface Room {
   columns: number;

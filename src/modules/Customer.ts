@@ -1,4 +1,5 @@
-import type { Person, Position } from "./Person";
+import type { Position } from "../kernel/position";
+import type { Person } from "./Person";
 
 /** The chair a customer chose, and the way there. */
 export interface SeatChoice {

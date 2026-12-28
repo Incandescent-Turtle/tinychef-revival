@@ -1,5 +1,6 @@
 import { Container, Graphics } from "pixi.js";
-import { moveTowards, type Person } from "../modules/Person";
+import { getPositionBetween } from "../kernel/position";
+import type { Person } from "../modules/Person";
 import { tileToScreen } from "./tilePosition";
 
 const SHIRT_COLORS = ["#3d7ea6", "#d1495b", "#7a5ea8", "#3f8f6b", "#e09f3e"];
@@ -50,7 +51,7 @@ export function updatePersonFigure(
   fractionOfStep: number,
 ): void {
   const { container, legs, upperBody } = figure;
-  const { column, row } = moveTowards(person.previousPosition, person.position, fractionOfStep);
+  const { column, row } = getPositionBetween(person.previousPosition, person.position, fractionOfStep);
   const position = tileToScreen(column, row);
   container.position.set(position.x, position.y);
   // Just in front of a chair on the same tile.
