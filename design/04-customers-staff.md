@@ -30,7 +30,7 @@ waiters   = people with a waiter AI
 wantW     = restaurant.waiterCount
 if waiters < wantW: add ONE random waiter at the door
 elif waiters > wantW: remove ONE waiter
-cap    = peopleCap(level, restaurantIndex)
+cap    = customerCap(level, restaurantIndex)
 target = floor(cap * popularity / 100)   // 0 if not positive
 if customers < target or customers < minPeople: add ONE random patron at the door
 ```
@@ -41,7 +41,7 @@ if customers < target or customers < minPeople: add ONE random patron at the doo
 - Patron type uniform over `Person` rows with `isWaiter` false; waiter type uniform over server1, server2; duplicates allowed.
 - Removing a waiter: pick an idle one (state 0 or 5) and release its table assignment; if none idle, defer to the next call `[proposed]`. Reason: the original could leave a table stuck on a vanished waiter (only reachable by lowering `waiterCount`).
 
-### 3.1 `peopleCap` (`Levels.peopleCaps`, per restaurant index) [original]
+### 3.1 `customerCap` (`Levels.peopleCaps`, per restaurant index) [original]
 
 Original: `peopleCaps[]` per level from live config; empty array returns 5; index clamped to `[0, count-1]`; index = the restaurant's position in the player's list. Live ladder for restaurant 0, shipped as data: 5 (L0-2), 6 (L3), 8 (L6), 10 (L9), 11 (L12), 12 (L17), 13 (L21), 14 (L23), 15 (L26), 16 (L30), 17 (L34), 18 (L38+). Restaurants 1..5 use the same ladder at `level - 10*i`; 6..8 reach 18 at L106/116/125. [original, live]
 
@@ -51,12 +51,12 @@ Original: `peopleCaps[]` per level from live config; empty array returns 5; inde
 |---|---|
 | Start | 69.29 for a new game (live starting restaurant, `05-restaurant.md` §8); clamped to at least `popularityMin` |
 | Range | clamp `[popularityMin = 30, 100]` (live; bundled 10); the 100 is `popularityMax` in our pack |
-| Paid meal | `popularity += popularityBonusPerMeal * 50 / peopleCap` (bonus 0.9) |
-| Give-up | `popularity -= popularityLossForGiveUp * 50 / peopleCap` (loss 1.0); the 50 is `referencePeopleCap` in our pack |
+| Paid meal | `popularity += popularityBonusPerMeal * 50 / customerCap` (bonus 0.9) |
+| Give-up | `popularity -= popularityLossForGiveUp * 50 / customerCap` (loss 1.0); the 50 is `referenceCustomerCap` in our pack |
 | Offline | unchanged by time away |
 
 - Popularity is a float; no truncation. `popularityToPatronsPower` (0.435) stays in data but is ignored in v1; a mod may enable `cap * (popularity/100)^power`.
-- HUD: `M = (peopleCap - 5) * 10 + 20`; text `"%d/%d" % (int(popularity / 100 * M), int(M))`; the label animates on change.
+- HUD: `M = (customerCap - 5) * 10 + 20`; text `"%d/%d" % (int(popularity / 100 * M), int(M))`; the label animates on change.
 
 ## 5. Customer state machine [original]
 
@@ -96,7 +96,7 @@ Popularity step down, release chair, path to the door inside point, state 8. Pat
 ### 5.3 Payment [original]
 ```
 coins += recipe.servingPrice          // plate's recipe
-popularity += popularityBonusPerMeal * 50 / peopleCap   (clamped)
+popularity += popularityBonusPerMeal * 50 / customerCap   (clamped)
 coin float-up UI, "customerPaid" sound
 ```
 No XP, no tip. The dirty plate stays (status 1) until cleaned.
@@ -201,7 +201,7 @@ Prefix mapping: patrons `stand` and `walk` = `patronN-walk`, `sit` = `patronN-si
 
 Same model as `03-cooking.md` section 8 (`catchUp` when `dt > 60 s` or the first tick after launch):
 ```
-rate    = min(chairsAtTable, peopleCap) / averageVisitTime   // portions/s, averageVisitTime = 30 (live)
+rate    = min(chairsAtTable, customerCap) / averageVisitTime   // portions/s, averageVisitTime = 30 (live)
 runsOut = totalPortionsOnServingTables / rate                   // 0 if rate is 0
 ratio = dt / runsOut
 runsOut == 0 or ratio >= 1: cash out all; else each pile cashes out portions * ratio, rounded down

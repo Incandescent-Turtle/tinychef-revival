@@ -148,7 +148,7 @@ Tapping a done stove opens a dialog: dish name, thumbnail, "spoils in" time, tra
 - World advances by `tick(dt)` per frame (all people, furniture, door); nothing runs while paused.
 - No server: save a wall-clock timestamp at save/suspend; on load `dt = max(0, now - saved)` `[proposed]` (replaces server `time_slept`; clock-rollback handling in `07-saves.md`). A save with no timestamp uses 1800 s as the original local load did.
 - Run `catchUp(dt)` first when `dt > 60 s` or on the first tick after launch. Then run `tick(dt)` once with the whole `dt` and the loop rule of section 4.
-- `catchUp` sells serving tables down: `rate = min(chairsAtTable, peopleCap) / averageVisitTime`; `runsOut = totalServings / rate` (0 if rate 0); `f = dt / runsOut`; if `runsOut == 0` or `f >= 1` cash out every pile, else each pile sells `servings * f`, rounded down to whole portions. Cash out = `servingPrice * portions` coins, no XP, no popularity change. Emptied piles become dirty plates; customers and their plates are removed. Nothing is cleaned offline.
+- `catchUp` sells serving tables down: `rate = min(chairsAtTable, customerCap) / averageVisitTime`; `runsOut = totalServings / rate` (0 if rate 0); `f = dt / runsOut`; if `runsOut == 0` or `f >= 1` cash out every pile, else each pile sells `servings * f`, rounded down to whole portions. Cash out = `servingPrice * portions` coins, no XP, no popularity change. Emptied piles become dirty plates; customers and their plates are removed. Nothing is cleaned offline.
 - "While you were gone" modal: show coins gained when `dt > 60 s` (original: coins only; no richer summary, D9). Spoiled-dish batch modal covers spoilage (4.1).
 
 ## 9. Stove and serving-table caps [original]

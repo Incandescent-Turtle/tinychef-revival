@@ -72,8 +72,8 @@ export class CustomerManager {
   }
 
   private getTargetCustomerCount(): number {
-    const { peopleCap, percent } = this.modules.popularity;
-    const customerCountFromPopularity = Math.floor((peopleCap * percent) / 100);
+    const { customerCap, percent } = this.modules.popularity;
+    const customerCountFromPopularity = Math.floor((customerCap * percent) / 100);
     return Math.max(customerCountFromPopularity, this.customerData.minCustomers);
   }
 

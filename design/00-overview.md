@@ -43,7 +43,7 @@ Each rule is `[original]` unless marked.
  3. Stove cooks for cookTime ...................... (instant cook / finish cost bucks)
  4. Dish finishes; spoils after spoilTime if left .. spoilTimeScaleFactor 2.0, minSpoilTimeSeconds 3600 (live)
  5. Player serves it to a serving table ........... +Recipe.xp (live), +1 mastery count, maybe a star
- 6. Customers arrive: target = floor(peopleCap * popularity / 100), at least minPeople (2)
+ 6. Customers arrive: target = floor(customerCap * popularity / 100), at least minPeople (2)
  7. Customer takes a chair at a table, waits for food
  8. Waiter carries a serving to the customer
  9. Customer eats (16 s), pays servingPrice ....... +coins, +popularity (no XP, no tip)
@@ -89,8 +89,8 @@ Key rules in one place:
 | Coins | Regular currency. Earned by serving customers and selling; spent on recipes, furniture, expansions, slots. |
 | Chef Bucks ("bucks") | Premium currency. One balance each for coins and bucks `[proposed]` (D20). |
 | XP, Level | Running XP total; level from the XP curve (D13, D30); gates recipes, furniture, expansions and slot offers; pays 1 buck per level crossed. |
-| Popularity | Number from 30 to 100 per restaurant, starting at 69.29 in a new game; raises the customer target. Gain per paid meal, loss per give-up, scaled by `50 / peopleCap`. |
-| peopleCap | Per-restaurant customer cap from the level table (D14). `minPeople` default 2. |
+| Popularity | Number from 30 to 100 per restaurant, starting at 69.29 in a new game; raises the customer target. Gain per paid meal, loss per give-up, scaled by `50 / customerCap`. |
+| customerCap | Per-restaurant customer cap from the level table (D14). `minPeople` default 2. |
 | Slot / offer | A purchasable cap raise: stove slot, serving-table slot, waiter, restaurant. Caps are saved per restaurant. |
 | Servings | Portions per finished dish; each customer eats one. |
 | Serving table | Furniture that holds servings for waiters. Our term everywhere. |

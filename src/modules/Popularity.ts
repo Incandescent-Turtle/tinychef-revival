@@ -3,12 +3,13 @@ import type { Events } from "../kernel/events";
 export interface PopularityData {
   popularityMin: number;
   popularityMax: number;
+  /** Before scaling: see `scaleToCustomerCap`. */
   popularityBonusPerMeal: number;
+  /** Before scaling: see `scaleToCustomerCap`. */
   popularityLossForGiveUp: number;
-  /** The bonus/loss above are for this cap; if the amount of customers is smaller, then the bonus/loss is bigger */
-  referencePeopleCap: number;
+  referenceCustomerCap: number;
   /** The most customers the restaurant can attract, when popularity is 100. */
-  peopleCap: number;
+  customerCap: number;
 }
 
 /** Looks after how popular the restaurant is, as a percentage. Nothing else may change it. */
@@ -27,20 +28,24 @@ export class Popularity {
     return this.currentPercent;
   }
 
-  get peopleCap(): number {
-    return this.data.peopleCap;
+  get customerCap(): number {
+    return this.data.customerCap;
   }
 
   raiseAfterPaidMeal(): void {
-    this.changeTo(this.currentPercent + this.scaleToPeopleCap(this.data.popularityBonusPerMeal));
+    this.changeTo(this.currentPercent + this.scaleToCustomerCap(this.data.popularityBonusPerMeal));
   }
 
   lowerAfterCustomerGivesUp(): void {
-    this.changeTo(this.currentPercent - this.scaleToPeopleCap(this.data.popularityLossForGiveUp));
+    this.changeTo(this.currentPercent - this.scaleToCustomerCap(this.data.popularityLossForGiveUp));
   }
 
-  private scaleToPeopleCap(amount: number): number {
-    return (amount * this.data.referencePeopleCap) / this.data.peopleCap;
+  /**
+   * Each customer matters more in a small restaurant. With a reference cap of 50,
+   * an amount of 0.9 becomes 9 when the customer cap is 5, but only 2.5 when it's 18.
+   */
+  private scaleToCustomerCap(amount: number): number {
+    return (amount * this.data.referenceCustomerCap) / this.data.customerCap;
   }
 
   private changeTo(percent: number): void {

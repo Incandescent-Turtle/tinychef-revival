@@ -77,7 +77,7 @@ Level-up pays the bonus for every level crossed `[original]` (D17). Placeholders
 | Field | Default |
 |---|---|
 | `curvedXPNeeded` | live cumulative curve, levels 0..264 `[original, live]`; two versions exist, both ship and are swappable, default is the faster one, `ae3178e1` `[proposed]` (D30). Fractional level `levelNum + (xp - curved[n]) / (curved[n+1] - curved[n])` |
-| `peopleCaps` (array indexed by restaurant slot; index past the end clamps to the last entry) | live ladder, restaurant 0: 5 at L0-2 rising to 18 at L38+ `[original, live]`; never 0 (popularity steps divide by it); the original's empty-array fallback is 5 |
+| `peopleCaps` (array indexed by restaurant slot; index past the end clamps to the last entry) | the original's name for the customer cap, which our code and pages call `customerCap`; live ladder, restaurant 0: 5 at L0-2 rising to 18 at L38+ `[original, live]`; never 0 (popularity steps divide by it); the original's empty-array fallback is 5 |
 | `coinsOffers` | not used |
 
 Waiter-count fallback: if a restaurant's saved `waiterCount` is 0 at load, use the level's `waiterCount` `[original]`.
@@ -99,8 +99,8 @@ Bundled rows (superseded by the live table): 7x8 1000/10 L3; 8x8 2000/20 L5; 8x9
 | `eatingTime` | 15.0 | the original ignored this and hardcoded 15 s per serving; the remake reads it `[proposed]` (same value) |
 | `popularityMin` | 30.0 (live; bundled 10) | lower clamp |
 | `popularityToPatronsPower` | 0.435 | unused by base rules; kept for an optional curved arrival mode `[proposed]` |
-| `popularityBonusPerMeal` | 0.9 | gain per paid meal (x 50 / peopleCap) |
-| `popularityLossForGiveUp` | 1.0 | loss per give-up (x 50 / peopleCap) |
+| `popularityBonusPerMeal` | 0.9 | gain per paid meal (x 50 / customerCap) |
+| `popularityLossForGiveUp` | 1.0 | loss per give-up (x 50 / customerCap) |
 | `averageVisitTime` | 30.0 (live; bundled 24) | offline model: s per chair per customer |
 | `restaurantAIInterval` | 1.0 | called `thinkInterval` in our pack; wired to the AI tick `[proposed]` (the original hardcoded 1.0 s) |
 

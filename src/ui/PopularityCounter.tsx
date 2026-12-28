@@ -20,7 +20,7 @@ export function PopularityCounter({ popularity, events }: PopularityCounterProps
     });
   }, []);
 
-  const totalPoints = getTotalPoints(popularity.peopleCap);
+  const totalPoints = getTotalPoints(popularity.customerCap);
   const points = Math.floor((percent / 100) * totalPoints);
 
   return (
@@ -31,7 +31,7 @@ export function PopularityCounter({ popularity, events }: PopularityCounterProps
   );
 }
 
-/** As in the original, a people cap of 5 gives a total of 20, and each extra customer adds 10. */
-function getTotalPoints(peopleCap: number): number {
-  return (peopleCap - 5) * 10 + 20;
+/** As in the original, a customer cap of 5 gives a total of 20, and each extra customer adds 10. */
+function getTotalPoints(customerCap: number): number {
+  return (customerCap - 5) * 10 + 20;
 }
