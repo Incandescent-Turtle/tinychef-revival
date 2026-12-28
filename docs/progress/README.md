@@ -57,3 +57,10 @@ Customers walk in and choose a seat. They'll be waiting a while, because there a
 ![The same restaurant drawn with the original game's furniture and customers](08-original-art.png)
 
 Same state as above (well, things were added behind the scenes...), but with original art!
+
+## 9. A waiter
+*December 28, 2026*
+
+![A waiter standing beside the serving tables, with customers at their tables and a dish cooking on each stove](09-waiters.png)
+
+A waiter comes in at the door and stands beside the serving tables. They don't carry any food yet. The art is from the original game, and belongs to its owners. Also added popularity, shown next to the coins.
