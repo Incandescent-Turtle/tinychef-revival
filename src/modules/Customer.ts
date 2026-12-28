@@ -6,6 +6,7 @@ import type { Person } from "./Person";
 import type { PlateManager } from "./PlateManager";
 import type { Popularity } from "./Popularity";
 import type { Restaurant } from "./Restaurant";
+import type { TableClaims } from "./TableClaims";
 
 export interface CustomerModules {
   restaurant: Restaurant;
@@ -13,6 +14,7 @@ export interface CustomerModules {
   plates: PlateManager;
   economy: Economy;
   popularity: Popularity;
+  tableClaims: TableClaims;
 }
 
 export interface SeatChoice {
@@ -96,7 +98,7 @@ export class Customer {
   }
 
   /** The table at their seat, if there is one. */
-  private get tableId(): string | undefined {
+  get tableId(): string | undefined {
     return this.chosenSeatId && this.modules.restaurant.tableIdBySeatId[this.chosenSeatId];
   }
 
@@ -165,11 +167,13 @@ export class Customer {
   }
 
   private sitDown(): void {
+    const { plates, tableClaims } = this.modules;
     if (!this.tableId) {
       this.startWaiting("waitingForTable", this.patience.waitForTableTime);
-    } else if (this.modules.plates.hasDirtyPlate(this.tableId)) {
+    } else if (plates.hasDirtyPlate(this.tableId) && !tableClaims.isClaimed(this.tableId)) {
       this.startWaiting("waitingForCleanTable", this.patience.waitForCleanTableTime);
     } else {
+      // A dirty table is fine if a waiter is already on their way to clean it.
       this.startWaiting("waitingForFood", this.patience.waitForFoodTime);
     }
   }

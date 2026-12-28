@@ -27,9 +27,19 @@ export class PlateManager {
     this.events = events;
   }
 
+  /** In seconds. */
+  get cleaningTime(): number {
+    return this.data.cleaningTime;
+  }
+
   /** The plate on each table, by table id. A table that isn't listed has none. */
   get platesByTableId(): Readonly<Record<string, Readonly<Plate>>> {
     return this.plates;
+  }
+
+  /** Whether there's any plate on the table, full or dirty. */
+  hasPlate(tableId: string): boolean {
+    return this.plates[tableId] !== undefined;
   }
 
   /** Whether there's something to eat on the table. */
@@ -42,6 +52,10 @@ export class PlateManager {
   hasDirtyPlate(tableId: string): boolean {
     const state = this.plates[tableId]?.state;
     return state === "dirty" || state === "beingCleaned";
+  }
+
+  isBeingCleaned(tableId: string): boolean {
+    return this.plates[tableId]?.state === "beingCleaned";
   }
 
   /** Puts a full plate on the table, replacing any plate that's already there. */

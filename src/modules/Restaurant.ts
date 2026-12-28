@@ -1,5 +1,5 @@
 import { findShortestPath } from "../kernel/findShortestPath";
-import type { Position, Tile } from "../kernel/position";
+import { sortNearestFirst, type Position, type Tile } from "../kernel/position";
 
 export interface Room {
   columns: number;
@@ -61,6 +61,18 @@ export class Restaurant {
     return this.items.filter((item) => item.kind === kind);
   }
 
+  getFurnitureById(id: string): Readonly<Furniture> {
+    const item = this.items.find((furniture) => furniture.id === id);
+    if (!item) {
+      throw new Error(`There's no furniture with the id "${id}"`);
+    }
+    return item;
+  }
+
+  getSeatAtTable(tableId: string): Readonly<Furniture> | undefined {
+    return this.getFurnitureOfKind("chair").find((chair) => this.tableIdBySeatId[chair.id] === tableId);
+  }
+
   /** The way around the furniture, or undefined if it's blocked. `to` can have furniture on it, such as a chair to sit on. */
   findPath(from: Tile, to: Tile): Tile[] | undefined {
     return findShortestPath(from, to, (tile) => this.isWalkable(tile));
@@ -70,6 +82,19 @@ export class Restaurant {
   findPathBeside(from: Tile, to: Tile): Tile[] | undefined {
     const path = this.findPath(from, to);
     return path?.slice(0, -1);
+  }
+
+  /** Tries whichever is nearer first. Some tables can only be reached from beside their seat. */
+  findPathBesideTableOrSeat(from: Tile, table: Furniture): Tile[] | undefined {
+    const seat = this.getSeatAtTable(table.id);
+    const places = seat ? [table, seat] : [table];
+    for (const place of sortNearestFirst(places, from)) {
+      const path = this.findPathBeside(from, place);
+      if (path) {
+        return path;
+      }
+    }
+    return undefined;
   }
 
   /** It can be any tile in the room, even one with furniture on it. */

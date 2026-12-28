@@ -1,5 +1,6 @@
 {
   "arrivalCheckInterval": 1,
   "maxIdleDistanceFromServingTable": 1.5,
-  "minDistanceBetweenIdleWaiters": 0.5
+  "minDistanceBetweenIdleWaiters": 0.5,
+  "servingTableDistanceLimit": 2
 }

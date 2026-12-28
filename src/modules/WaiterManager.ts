@@ -1,41 +1,56 @@
 import type { Events } from "../kernel/events";
+import type { CustomerManager } from "./CustomerManager";
 import { IdleSpotFinder, type IdleSpotData } from "./IdleSpotFinder";
 import { Person, type PersonData } from "./Person";
-import type { Restaurant } from "./Restaurant";
-import { Waiter } from "./Waiter";
+import { ServingTablePicker, type ServingTablePickerData } from "./ServingTablePicker";
+import { TableJobFinder } from "./TableJobFinder";
+import { Waiter, type WaiterModules } from "./Waiter";
 
-export interface WaiterData extends IdleSpotData {
+export interface WaiterManagerModules extends WaiterModules {
+  customers: CustomerManager;
+}
+
+export interface WaiterData extends IdleSpotData, ServingTablePickerData {
   /** Seconds between checks for whether another waiter should come in. */
   arrivalCheckInterval: number;
 }
 
 export class WaiterManager {
   private waiters: Waiter[] = [];
-  private readonly restaurant: Restaurant;
+  private readonly modules: WaiterManagerModules;
   /** Waiters come in until there are this many. */
   private readonly waiterCount: number;
   private readonly waiterData: WaiterData;
   private readonly personData: PersonData;
   private readonly events: Events;
+  private readonly tableJobFinder: TableJobFinder;
   private readonly idleSpotFinder: IdleSpotFinder;
+  private readonly servingTablePicker: ServingTablePicker;
   private secondsUntilArrivalCheck: number;
   private arrivalCount = 0;
 
   constructor(
-    restaurant: Restaurant,
+    modules: WaiterManagerModules,
     waiterCount: number,
     waiterData: WaiterData,
     personData: PersonData,
     events: Events,
   ) {
-    this.restaurant = restaurant;
+    this.modules = modules;
     this.waiterCount = waiterCount;
     this.waiterData = waiterData;
     this.personData = personData;
     this.events = events;
-    this.idleSpotFinder = new IdleSpotFinder(restaurant, waiterData, () =>
+    this.tableJobFinder = new TableJobFinder(
+      modules.restaurant,
+      modules.plates,
+      modules.customers,
+      modules.tableClaims,
+    );
+    this.idleSpotFinder = new IdleSpotFinder(modules.restaurant, waiterData, () =>
       this.waiters.map(({ person }) => person),
     );
+    this.servingTablePicker = new ServingTablePicker(modules.restaurant, modules.kitchen, waiterData);
     this.secondsUntilArrivalCheck = waiterData.arrivalCheckInterval;
   }
 
@@ -55,6 +70,7 @@ export class WaiterManager {
   removeAll(): void {
     const removedWaiters = this.waiters;
     this.waiters = [];
+    this.modules.tableClaims.releaseAll();
     for (const { id } of removedWaiters) {
       this.events.emit("waiterLeft", { waiterId: id });
     }
@@ -81,9 +97,16 @@ export class WaiterManager {
   private createWaiter(): Waiter {
     this.arrivalCount += 1;
     const id = `waiter${this.arrivalCount}`;
-    const { outside, inside } = this.restaurant.door;
+    const { outside, inside } = this.modules.restaurant.door;
     const person = new Person(outside, this.personData);
     person.setPath([inside]);
-    return new Waiter(id, person, this.restaurant, this.idleSpotFinder);
+    return new Waiter(
+      id,
+      person,
+      this.modules,
+      this.tableJobFinder,
+      this.servingTablePicker,
+      this.idleSpotFinder,
+    );
   }
 }

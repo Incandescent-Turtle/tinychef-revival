@@ -16,14 +16,15 @@
 - **Smooth walking**, and a clock that keeps the game running for 2 minutes after you hide its tab, then stops. The restaurant starts empty when you come back (D44).
 - **Customers give up**: they leave when they've waited too long, which lowers popularity. Popularity decides how many come.
 - **Waiters arrive**: one comes in at the door, and stands beside a serving table.
+- **Customers eat and pay**, which raises popularity, then leave a dirty plate.
+- **Waiters work**: they take the nearest job, carrying food to a hungry customer or cleaning a dirty table.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Waiters deliver**: they carry a portion to a seated customer.
-2. **Customers eat and pay**, then leave a dirty plate.
-3. **Cleaning**: a waiter clears the plate, or the player clicks it.
-4. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
+1. **Drawing plates**, and waiters carrying and cleaning them.
+2. **Cleaning by hand**: the player clicks a dirty plate.
+3. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 

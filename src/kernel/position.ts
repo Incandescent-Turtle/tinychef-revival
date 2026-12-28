@@ -23,6 +23,10 @@ export function getDistance(from: Position, to: Position): number {
   return Math.hypot(to.column - from.column, to.row - from.row);
 }
 
+export function sortNearestFirst<Item extends Position>(items: readonly Item[], from: Position): Item[] {
+  return items.toSorted((a, b) => getDistance(from, a) - getDistance(from, b));
+}
+
 /** `fraction` is how far along the way it is, from 0 to 1. */
 export function getPositionBetween(from: Position, to: Position, fraction: number): Position {
   return {

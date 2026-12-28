@@ -10,6 +10,7 @@ import type { PersonData } from "./modules/Person";
 import { PlateManager, type PlateData } from "./modules/PlateManager";
 import { Popularity, type PopularityData } from "./modules/Popularity";
 import { Restaurant, type Room } from "./modules/Restaurant";
+import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
 import { App } from "./ui/App";
 import "./style.css";
@@ -39,14 +40,21 @@ const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id 
 const economy = new Economy(newGame.coins, events);
 const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 const plates = new PlateManager(plateData, events);
+const tableClaims = new TableClaims();
 const popularity = new Popularity(newGame.popularity, popularityData, events);
 const customers = new CustomerManager(
-  { restaurant, kitchen, plates, economy, popularity },
+  { restaurant, kitchen, plates, economy, popularity, tableClaims },
   customerData,
   personData,
   events,
 );
-const waiters = new WaiterManager(restaurant, newGame.waiterCount, waiterData, personData, events);
+const waiters = new WaiterManager(
+  { restaurant, kitchen, plates, customers, tableClaims },
+  newGame.waiterCount,
+  waiterData,
+  personData,
+  events,
+);
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 
 await setUpRestaurantDrawing(getElement("restaurant"), restaurant, kitchen, customers, waiters, clock, events);

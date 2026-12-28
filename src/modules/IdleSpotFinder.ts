@@ -1,5 +1,5 @@
 import { pickRandom } from "../kernel/pickRandom";
-import { getDistance, type Position, type Tile } from "../kernel/position";
+import { getDistance, sortNearestFirst, type Position, type Tile } from "../kernel/position";
 import type { Person } from "./Person";
 import type { Furniture, Restaurant } from "./Restaurant";
 
@@ -32,18 +32,28 @@ export class IdleSpotFinder {
     return this.isNearServingTable(waiter.position) && !this.isTakenByAnotherWaiter(waiter.position, waiter);
   }
 
+  /** To a free spot, or to a random place in the room if there isn't one, so they wander until there is. */
+  findPathForIdleWaiter(waiter: Person): Tile[] | undefined {
+    return this.findPathToFreeSpot(waiter) ?? this.findPathToRandomPlace(waiter);
+  }
+
   /**
    * Picks a random spot around the nearest serving table, or around the next nearest if that one has none.
    * Undefined if every spot is taken or blocked.
    */
-  findPathToIdleSpot(waiter: Person): Tile[] | undefined {
-    for (const servingTable of this.getServingTablesNearestFirst(waiter.position)) {
+  private findPathToFreeSpot(waiter: Person): Tile[] | undefined {
+    const servingTables = this.restaurant.getFurnitureOfKind("servingTable");
+    for (const servingTable of sortNearestFirst(servingTables, waiter.position)) {
       const path = pickRandom(this.findPathsToSpotsAround(servingTable, waiter));
       if (path) {
         return path;
       }
     }
     return undefined;
+  }
+
+  private findPathToRandomPlace(waiter: Person): Tile[] | undefined {
+    return this.restaurant.findPathBeside(waiter.position, this.restaurant.pickRandomTile());
   }
 
   private isNearServingTable(position: Position): boolean {
@@ -59,11 +69,6 @@ export class IdleSpotFinder {
         !otherWaiter.isWalking &&
         getDistance(position, otherWaiter.position) < this.data.minDistanceBetweenIdleWaiters,
     );
-  }
-
-  private getServingTablesNearestFirst(position: Position): Furniture[] {
-    const servingTables = this.restaurant.getFurnitureOfKind("servingTable");
-    return servingTables.sort((a, b) => getDistance(position, a) - getDistance(position, b));
   }
 
   private findPathsToSpotsAround(servingTable: Furniture, waiter: Person): Tile[][] {

@@ -37,6 +37,11 @@ export class CustomerManager {
     return this.customers;
   }
 
+  /** The customer who's sitting at the table, or on their way to it. */
+  getCustomerAtTable(tableId: string): Customer | undefined {
+    return this.customers.find((customer) => customer.tableId === tableId);
+  }
+
   /** Call this on every step of the game. */
   update(seconds: number): void {
     this.updateArrivals(seconds);
