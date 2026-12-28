@@ -1,4 +1,5 @@
 import { render } from "preact";
+import { setUpRestaurantDrawing } from "./drawing/setUpRestaurantDrawing";
 import { Clock, SECONDS_PER_STEP, type TimeData } from "./kernel/Clock";
 import { Events } from "./kernel/events";
 import { loadJson } from "./kernel/loadJson";
@@ -7,7 +8,6 @@ import { Economy } from "./modules/Economy";
 import { Kitchen, type Recipe } from "./modules/Kitchen";
 import { Restaurant, type Room } from "./modules/Restaurant";
 import { App } from "./ui/App";
-import { createWorld } from "./world/createWorld";
 import "./style.css";
 
 const STARTING_ROOM_URL = "packs/base/room.json";
@@ -29,7 +29,7 @@ const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
 const customers = new CustomerManager(restaurant, peopleData, events);
 const clock = new Clock({ runStep, restart: () => customers.removeEveryone() }, timeData);
 
-await createWorld(getElement("world"), restaurant, kitchen, customers, clock, events);
+await setUpRestaurantDrawing(getElement("restaurant"), restaurant, kitchen, customers, clock, events);
 render(
   <App recipes={recipes} kitchen={kitchen} economy={economy} events={events} />,
   getElement("ui"),

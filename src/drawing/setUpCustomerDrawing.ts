@@ -2,7 +2,7 @@ import type { Application, Container } from "pixi.js";
 import type { Clock } from "../kernel/Clock";
 import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
-import { createCustomerDrawing, updateCustomerDrawing, type CustomerDrawing } from "./drawCustomer";
+import { createPersonFigure, updatePersonFigure, type PersonFigure } from "./personFigure";
 
 /** Adds a figure when a customer arrives, removes it when they leave, and moves them all on every redraw. */
 export function setUpCustomerDrawing(
@@ -12,23 +12,23 @@ export function setUpCustomerDrawing(
   events: Events,
   pixiApp: Application,
 ): void {
-  const drawings = new Map<string, CustomerDrawing>();
+  const figures = new Map<string, PersonFigure>();
 
   events.on("customerArrived", ({ customerId }) => {
-    const drawing = createCustomerDrawing();
-    drawings.set(customerId, drawing);
-    furnitureAndPeople.addChild(drawing.container);
+    const figure = createPersonFigure();
+    figures.set(customerId, figure);
+    furnitureAndPeople.addChild(figure.container);
   });
   events.on("customerLeft", ({ customerId }) => {
-    drawings.get(customerId)?.container.destroy({ children: true });
-    drawings.delete(customerId);
+    figures.get(customerId)?.container.destroy({ children: true });
+    figures.delete(customerId);
   });
   pixiApp.ticker.add(() => {
     const fractionOfStep = clock.getFractionOfStep(Date.now());
     for (const customer of customers.list) {
-      const drawing = drawings.get(customer.id);
-      if (drawing) {
-        updateCustomerDrawing(drawing, customer, fractionOfStep);
+      const figure = figures.get(customer.id);
+      if (figure) {
+        updatePersonFigure(figure, customer.person, customer.isSeated, fractionOfStep);
       }
     }
   });

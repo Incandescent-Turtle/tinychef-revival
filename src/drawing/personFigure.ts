@@ -1,6 +1,5 @@
 import { Container, Graphics } from "pixi.js";
-import type { Customer } from "../modules/Customer";
-import { moveTowards } from "../modules/Person";
+import { moveTowards, type Person } from "../modules/Person";
 import { tileToScreen } from "./tilePosition";
 
 const SHIRT_COLORS = ["#3d7ea6", "#d1495b", "#7a5ea8", "#3f8f6b", "#e09f3e"];
@@ -15,14 +14,14 @@ const BODY_HEIGHT = 24;
 const HEAD_RADIUS = 9;
 const SEAT_HEIGHT = 18;
 
-export interface CustomerDrawing {
+export interface PersonFigure {
   container: Container;
   legs: Graphics;
   upperBody: Graphics;
 }
 
 /** Draws a simple figure, until there are pictures of people. (0, 0) is the floor between their feet. */
-export function createCustomerDrawing(): CustomerDrawing {
+export function createPersonFigure(): PersonFigure {
   const shirtColor = SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)];
 
   const legs = new Graphics();
@@ -41,21 +40,22 @@ export function createCustomerDrawing(): CustomerDrawing {
 }
 
 /**
- * Moves the drawing to where the customer is, and sits it down when they do.
+ * Moves the figure to where the person is, and sits it down when they do.
  * `fractionOfStep` comes from `Clock.getFractionOfStep`.
  */
-export function updateCustomerDrawing(
-  drawing: CustomerDrawing,
-  customer: Customer,
+export function updatePersonFigure(
+  figure: PersonFigure,
+  person: Person,
+  isSeated: boolean,
   fractionOfStep: number,
 ): void {
-  const { container, legs, upperBody } = drawing;
-  const { column, row } = moveTowards(customer.previousPosition, customer.position, fractionOfStep);
+  const { container, legs, upperBody } = figure;
+  const { column, row } = moveTowards(person.previousPosition, person.position, fractionOfStep);
   const position = tileToScreen(column, row);
   container.position.set(position.x, position.y);
   // Just in front of a chair on the same tile.
   container.zIndex = position.y + 1;
 
-  legs.visible = !customer.isSeated;
-  upperBody.y = customer.isSeated ? -SEAT_HEIGHT : -LEG_LENGTH;
+  legs.visible = !isSeated;
+  upperBody.y = isSeated ? -SEAT_HEIGHT : -LEG_LENGTH;
 }

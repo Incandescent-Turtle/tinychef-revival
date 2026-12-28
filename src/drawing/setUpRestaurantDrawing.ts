@@ -5,8 +5,8 @@ import type { Events } from "../kernel/events";
 import type { CustomerManager } from "../modules/CustomerManager";
 import type { Kitchen } from "../modules/Kitchen";
 import type { Restaurant } from "../modules/Restaurant";
-import { drawFloor } from "./drawFloor";
-import { drawFurniture } from "./drawFurniture";
+import { createFloorDrawing } from "./createFloorDrawing";
+import { createFurnitureDrawing } from "./createFurnitureDrawing";
 import {
   createServingTableLabel,
   createStoveLabel,
@@ -23,7 +23,7 @@ const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 2;
 
 /** Starts PixiJS inside the given element and draws the restaurant. */
-export async function createWorld(
+export async function setUpRestaurantDrawing(
   element: HTMLElement,
   restaurant: Restaurant,
   kitchen: Kitchen,
@@ -48,9 +48,9 @@ export async function createWorld(
 
   // A Viewport is a container the player can pan and zoom.
   const viewport = new Viewport({ events: pixiApp.renderer.events });
-  viewport.addChild(drawFloor(restaurant.columns, restaurant.rows));
+  viewport.addChild(createFloorDrawing(restaurant.columns, restaurant.rows));
   // People go in the same layer, so they can walk in front of furniture and behind it.
-  const furnitureAndPeople = drawFurniture(restaurant.furniture);
+  const furnitureAndPeople = createFurnitureDrawing(restaurant.furniture);
   viewport.addChild(furnitureAndPeople);
   pixiApp.stage.addChild(viewport);
 

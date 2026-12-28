@@ -10,7 +10,7 @@ type CustomerState = "lookingForSeat" | "walkingToSeat" | "seated";
 
 export class Customer {
   readonly id: string;
-  private readonly person: Person;
+  readonly person: Person;
   private readonly pickSeat: (from: Position) => Seat | undefined;
   private state: CustomerState = "lookingForSeat";
   private seat: Seat | undefined;
@@ -19,14 +19,6 @@ export class Customer {
     this.id = id;
     this.person = person;
     this.pickSeat = pickSeat;
-  }
-
-  get position(): Readonly<Position> {
-    return this.person.position;
-  }
-
-  get previousPosition(): Readonly<Position> {
-    return this.person.previousPosition;
   }
 
   get isSeated(): boolean {
@@ -59,7 +51,7 @@ export class Customer {
 
   /** If there's no seat, they stay where they are and look again at their next think. */
   private goToSeat(): void {
-    this.seat = this.pickSeat(this.position);
+    this.seat = this.pickSeat(this.person.position);
     if (!this.seat) return;
     this.person.walkAlong(this.seat.path);
     this.state = "walkingToSeat";

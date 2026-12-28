@@ -4,8 +4,8 @@ import { TILE_HEIGHT, TILE_WIDTH, tileToScreen } from "./tilePosition";
 const LIGHT_TILE_COLOR = "#e8c39e";
 const DARK_TILE_COLOR = "#d9ab82";
 
-/** Draws a checkered floor. Tiles are numbered from 1, because 0 is where the walls go. */
-export function drawFloor(columns: number, rows: number): Graphics {
+/** Makes a checkered floor. Tiles are numbered from 1, because 0 is where the walls go. */
+export function createFloorDrawing(columns: number, rows: number): Graphics {
   const floor = new Graphics();
   for (let column = 1; column <= columns; column++) {
     for (let row = 1; row <= rows; row++) {

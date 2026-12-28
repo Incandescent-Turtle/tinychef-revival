@@ -16,11 +16,11 @@ const BLOCK_SCALE = 0.8;
 
 const SHADOW_COLOR = "#000000";
 
-export function drawFurniture(furniture: readonly Furniture[]): Container {
+export function createFurnitureDrawing(furniture: readonly Furniture[]): Container {
   // Pixi draws children with a higher zIndex on top of the others.
   const layer = new Container({ sortableChildren: true });
   for (const item of furniture) {
-    const drawing = drawItem(item.kind);
+    const drawing = createItemDrawing(item.kind);
     const position = tileToScreen(item.column, item.row);
     drawing.position.set(position.x, position.y);
     // Furniture lower on the screen is closer to us, so it covers what's behind it.
@@ -34,16 +34,16 @@ export function drawFurniture(furniture: readonly Furniture[]): Container {
 }
 
 /** Draws the item's image, or a coloured block if it doesn't have one. */
-function drawItem(kind: FurnitureKind): Container {
+function createItemDrawing(kind: FurnitureKind): Container {
   const imageId = `furn.${kind}.main`;
-  if (Assets.cache.has(imageId)) return drawImage(Assets.get(imageId));
+  if (Assets.cache.has(imageId)) return createImageDrawing(Assets.get(imageId));
 
   const { color, height } = BLOCK_LOOKS[kind];
-  return drawBlock(color, height);
+  return createBlockDrawing(color, height);
 }
 
 /** Images are one tile wide, and their bottom edge touches the front corner of the tile. */
-function drawImage(image: Texture): Sprite {
+function createImageDrawing(image: Texture): Sprite {
   const sprite = new Sprite(image);
   // The anchor is the point of the image that goes on the middle of the tile, from 0 to 1.
   const distanceFromBottom = TILE_HEIGHT / 2;
@@ -52,7 +52,7 @@ function drawImage(image: Texture): Sprite {
 }
 
 /** Draws a box. We see three of its faces: the top, and the two that face us. */
-function drawBlock(color: string, height: number): Graphics {
+function createBlockDrawing(color: string, height: number): Graphics {
   const halfWidth = (TILE_WIDTH / 2) * BLOCK_SCALE;
   const halfDepth = (TILE_HEIGHT / 2) * BLOCK_SCALE;
 
