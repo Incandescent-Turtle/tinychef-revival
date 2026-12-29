@@ -20,12 +20,12 @@
 - **Waiters work**: they take the nearest job, carrying food to a hungry customer or cleaning a dirty table.
 - **Drawing plates** on customers' tables: full, half-eaten or dirty. Every dish looks the same for now.
 - **Drawing waiters at work**: carrying a covered dish, and cleaning a table (D47).
+- **Cleaning by hand**: click a table to clean its dirty plate.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Cleaning by hand**: the player clicks a dirty plate.
-2. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
+1. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -63,6 +63,7 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Finding a path from between two tiles**: it fails, because the search only moves in whole tiles. Needed when furniture can move, since a customer's chair can be moved while they walk to it.
 - **Selling the food left on customers' tables** (`04-customers-staff.md`) when everyone is sent home, such as after time away. For now it's thrown away. Goes with the coins earned while you were away.
 - **Dirty serving tables** (`03-cooking.md`): a serving table should need cleaning once its food runs out. For now it's empty straight away.
+- **A progress bar while cleaning** (`08-ui-flow.md`): a plate looks dirty until it's gone.
 - **Noticing a new table** (`04-customers-staff.md`): a customer whose seat has no table should start waiting for food if one is put in front of them. Needed when furniture can move.
 - **Saving popularity** (`07-saves.md`): it starts at 69.29 on every refresh. Needs saves.
 - **The customer cap rising with level** (`04-customers-staff.md`): it stays at 5, the cap for the first levels. Needs levels.

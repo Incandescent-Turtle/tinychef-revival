@@ -10,6 +10,7 @@ import type { PersonData } from "./modules/Person";
 import { PlateManager, type PlateData } from "./modules/PlateManager";
 import { Popularity, type PopularityData } from "./modules/Popularity";
 import { Restaurant, type Room } from "./modules/Restaurant";
+import { setUpCleaningByHand } from "./modules/setUpCleaningByHand";
 import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
 import { App } from "./ui/App";
@@ -57,6 +58,7 @@ const waiters = new WaiterManager(
 );
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 
+setUpCleaningByHand(plates, events);
 await setUpRestaurantDrawing(
   getElement("restaurant"),
   restaurant,
