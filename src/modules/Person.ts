@@ -51,6 +51,10 @@ export class Person {
     this.path = [...path];
   }
 
+  stopAtNextTile(): void {
+    this.path = this.path.slice(0, 1);
+  }
+
   /** Walks, or waits for the next think if standing still. */
   update(seconds: number): void {
     this.positionBefore = this.currentPosition;

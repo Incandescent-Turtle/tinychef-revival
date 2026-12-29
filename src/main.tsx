@@ -58,7 +58,7 @@ const waiters = new WaiterManager(
 );
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 
-setUpCleaningByHand(plates, events);
+setUpCleaningByHand(plates, waiters, events);
 await setUpRestaurantDrawing(
   getElement("restaurant"),
   restaurant,

@@ -157,6 +157,13 @@ export class Waiter {
     return true;
   }
 
+  cancelWalkToDirtyTable(tableId: string): void {
+    if (this.job?.step === "walkingToDirtyTable" && this.job.tableId === tableId) {
+      this.dropJob();
+      this.person.stopAtNextTile();
+    }
+  }
+
   private startCleaning(tableId: string): void {
     const { plates } = this.modules;
     if (plates.startCleaning(tableId)) {

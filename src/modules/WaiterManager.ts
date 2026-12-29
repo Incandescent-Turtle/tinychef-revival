@@ -66,6 +66,12 @@ export class WaiterManager {
     }
   }
 
+  cancelWalkToDirtyTable(tableId: string): void {
+    for (const waiter of this.waiters) {
+      waiter.cancelWalkToDirtyTable(tableId);
+    }
+  }
+
   /** Clears out every waiter at once. They come back in as usual. */
   removeAll(): void {
     const removedWaiters = this.waiters;
