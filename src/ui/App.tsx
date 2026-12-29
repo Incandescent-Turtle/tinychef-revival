@@ -23,16 +23,22 @@ export function App({ recipes, kitchen, economy, popularity, events }: AppProps)
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    events.on("stoveClicked", ({ stoveId }) => {
-      const dish = kitchen.dishesByStoveId[stoveId];
-      if (!dish) {
-        setChosenStoveId(stoveId);
-      }
-      if (dish?.isReady) {
-        serve(stoveId);
+    events.on("furnitureClicked", ({ furnitureId, kind }) => {
+      if (kind === "stove") {
+        handleStoveClick(furnitureId);
       }
     });
   }, []);
+
+  function handleStoveClick(stoveId: string) {
+    const dish = kitchen.dishesByStoveId[stoveId];
+    if (!dish) {
+      setChosenStoveId(stoveId);
+    }
+    if (dish?.isReady) {
+      serve(stoveId);
+    }
+  }
 
   function closeMenu() {
     setChosenStoveId(null);

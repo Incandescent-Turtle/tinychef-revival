@@ -82,7 +82,7 @@ export async function setUpRestaurantDrawing(
     pixiApp.ticker.add(() => updateServingTableLabel(label, servingTable.id, kitchen));
   }
   setUpPeopleDrawing(furnitureAndPeople, customers, waiters, clock, events, pixiApp);
-  setUpStoveClicks(viewport, restaurant, events);
+  setUpFurnitureClicks(viewport, restaurant, events);
 
   setUpPanAndZoom(viewport);
   centerRoom(viewport, restaurant);
@@ -94,12 +94,12 @@ export async function setUpRestaurantDrawing(
   });
 }
 
-function setUpStoveClicks(viewport: Viewport, restaurant: Restaurant, events: Events): void {
+function setUpFurnitureClicks(viewport: Viewport, restaurant: Restaurant, events: Events): void {
   // "clicked" doesn't fire when the player was dragging the room around.
   viewport.on("clicked", ({ event }) => {
     const item = restaurant.furniture.find(({ id }) => id === event.target.label);
-    if (item?.kind === "stove") {
-      events.emit("stoveClicked", { stoveId: item.id });
+    if (item) {
+      events.emit("furnitureClicked", { furnitureId: item.id, kind: item.kind });
     }
   });
 }

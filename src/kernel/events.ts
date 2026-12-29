@@ -1,3 +1,5 @@
+import type { FurnitureKind } from "../modules/Restaurant";
+
 /** Every event in the game, and what each one carries. */
 export interface GameEvents {
   // Kitchen
@@ -28,7 +30,7 @@ export interface GameEvents {
   popularityChanged: { from: number; to: number };
 
   // Clicks in the room
-  stoveClicked: { stoveId: string };
+  furnitureClicked: { furnitureId: string; kind: FurnitureKind };
 }
 
 type EventName = keyof GameEvents;
