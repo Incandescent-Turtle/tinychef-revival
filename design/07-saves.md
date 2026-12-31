@@ -70,7 +70,22 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 Not planned (D21): the original kept saves on TinyCo's servers, so players are unlikely to have a file.
 
 ## 8. First version: build plan [proposed]
-The parts of this page to build first, and how. Steps 1 to 4 are built. Where this differs from the sections above, follow this for the first version.
+The parts of this page to build first, and how. Steps 1 to 4 are built, and step 5 is next. Where this differs from the sections above, follow this for the first version.
+
+### Where the code is
+| File | Job |
+|---|---|
+| `src/saves/gameDocument.ts` | what's in the document, its version, and building one for a new game |
+| `src/saves/GameSaver.ts` | when to save, and collecting the sections from the modules |
+| `src/saves/saveStorage.ts` | reading and writing `localStorage` |
+| `src/saves/testStarts.ts` | `?start=` |
+| `src/kernel/Clock.ts` | when a hidden game stops, and when to reload |
+| `src/main.tsx` | connects them: loads the document, creates the modules from it, and saves on leaving |
+
+What doesn't work yet:
+- A save that can't be loaded leaves a blank page, with the reason only in the console (step 5).
+- Food being carried or eaten when the game saves is missing from the save (step 6).
+- Time away earns nothing (step 7).
 
 ### One document
 The game always starts from one plain JSON document. A saved game is one. A new game builds one by adding `room.json` and `newGame.json` together, still read with `loadJson`. The rest of the game doesn't care which it was.
@@ -105,6 +120,7 @@ Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts
 
 - A file replaces whole sections. If two files have the same section, the last one wins.
 - A test start never saves, so it can't overwrite a real game.
+- To start a real game over, removing the save and refreshing isn't enough, because the page saves again as it closes. Open `/?start=no-waiters`, run `localStorage.removeItem("tinychef-save")` in the console, then open the normal address.
 
 ### Coins while away
 There are only two ways to come back:
@@ -112,6 +128,8 @@ There are only two ways to come back:
 - **After it stops, or after a refresh:** the game loads from the save. Both use the same code, so nothing is special about a hidden tab.
 
 After loading, use the formula in section 2, step 3. The starting room has 4 seats with tables, so it sells 4 / 30 servings a second, or 8 a minute. Then show the "While you were gone" message.
+
+After paying for the time away, set the document's `lastSeenAt` to now before creating `GameSaver`. It keeps the old time until the first step runs, so closing the page before then would pay for the same time twice.
 
 ### Steps, one commit each
 1. Start the game from one document, including food already in the kitchen.
