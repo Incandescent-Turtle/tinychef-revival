@@ -1,5 +1,6 @@
 {
-  "coins": 1000,
-  "popularity": 69.29,
-  "waiterCount": 1
+  "kitchen": { "dishes": {}, "food": {} },
+  "economy": { "coins": 1000 },
+  "popularity": { "percent": 69.29 },
+  "waiters": { "count": 1 }
 }

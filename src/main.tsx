@@ -9,16 +9,15 @@ import { Kitchen, type Recipe } from "./modules/Kitchen";
 import type { PersonData } from "./modules/Person";
 import { PlateManager, type PlateData } from "./modules/PlateManager";
 import { Popularity, type PopularityData } from "./modules/Popularity";
-import { Restaurant, type Room } from "./modules/Restaurant";
+import { Restaurant } from "./modules/Restaurant";
 import { setUpCleaningByHand } from "./modules/setUpCleaningByHand";
 import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
+import { loadNewGame } from "./saves/gameDocument";
 import { App } from "./ui/App";
 import "./style.css";
 
-const STARTING_ROOM_URL = "packs/base/room.json";
 const RECIPES_URL = "packs/base/recipes.json";
-const NEW_GAME_URL = "packs/base/newGame.json";
 const PEOPLE_URL = "packs/base/people.json";
 const CUSTOMERS_URL = "packs/base/customers.json";
 const WAITERS_URL = "packs/base/waiters.json";
@@ -26,9 +25,8 @@ const PLATES_URL = "packs/base/plates.json";
 const POPULARITY_URL = "packs/base/popularity.json";
 const TIME_URL = "packs/base/time.json";
 
-const room = await loadJson<Room>(STARTING_ROOM_URL);
+const gameDocument = await loadNewGame();
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
-const newGame = await loadJson<{ coins: number; popularity: number; waiterCount: number }>(NEW_GAME_URL);
 const personData = await loadJson<PersonData>(PEOPLE_URL);
 const customerData = await loadJson<CustomerData>(CUSTOMERS_URL);
 const waiterData = await loadJson<WaiterData>(WAITERS_URL);
@@ -36,13 +34,13 @@ const plateData = await loadJson<PlateData>(PLATES_URL);
 const popularityData = await loadJson<PopularityData>(POPULARITY_URL);
 const timeData = await loadJson<TimeData>(TIME_URL);
 const events = new Events();
-const restaurant = new Restaurant(room);
+const restaurant = new Restaurant(gameDocument.restaurant);
 const servingTableIds = restaurant.getFurnitureOfKind("servingTable").map(({ id }) => id);
-const economy = new Economy(newGame.coins, events);
-const kitchen = new Kitchen(recipes, servingTableIds, economy, events);
+const economy = new Economy(gameDocument.economy.coins, events);
+const kitchen = new Kitchen(gameDocument.kitchen, recipes, servingTableIds, economy, events);
 const plates = new PlateManager(plateData, events);
 const tableClaims = new TableClaims();
-const popularity = new Popularity(newGame.popularity, popularityData, events);
+const popularity = new Popularity(gameDocument.popularity.percent, popularityData, events);
 const customers = new CustomerManager(
   { restaurant, kitchen, plates, economy, popularity, tableClaims },
   customerData,
@@ -51,7 +49,7 @@ const customers = new CustomerManager(
 );
 const waiters = new WaiterManager(
   { restaurant, kitchen, plates, customers, tableClaims },
-  newGame.waiterCount,
+  gameDocument.waiters.count,
   waiterData,
   personData,
   events,

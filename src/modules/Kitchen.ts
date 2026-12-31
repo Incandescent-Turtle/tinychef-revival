@@ -26,16 +26,32 @@ export interface FoodOnServingTable {
   servings: number;
 }
 
+/** What's in the kitchen when the game starts. */
+export interface KitchenContents {
+  /** By stove id. A stove that isn't listed is empty. */
+  dishes: Record<string, DishOnStove>;
+  /** By serving table id. One that isn't listed is empty. */
+  food: Record<string, FoodOnServingTable>;
+}
+
 /** One restaurant's kitchen: looks after what's on each stove and serving table. */
 export class Kitchen {
-  private readonly dishes: Record<string, DishOnStove> = {};
-  private readonly food: Record<string, FoodOnServingTable> = {};
+  private readonly dishes: Record<string, DishOnStove>;
+  private readonly food: Record<string, FoodOnServingTable>;
   private readonly recipes: Recipe[];
   private readonly servingTableIds: string[];
   private readonly economy: Economy;
   private readonly events: Events;
 
-  constructor(recipes: Recipe[], servingTableIds: string[], economy: Economy, events: Events) {
+  constructor(
+    startingContents: KitchenContents,
+    recipes: Recipe[],
+    servingTableIds: string[],
+    economy: Economy,
+    events: Events,
+  ) {
+    this.dishes = startingContents.dishes;
+    this.food = startingContents.food;
     this.recipes = recipes;
     this.servingTableIds = servingTableIds;
     this.economy = economy;
