@@ -71,3 +71,5 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D45 | Plates | The plates on customers' tables get a small module of their own, which customers, waiters and the player all ask. |
 | D46 | Quirks | Copy the original's quirks, unless one punishes the player for something they can't see or copying it gains nothing. Three aren't copied: repeated popularity loss when the way out is blocked, idle waiters avoiding the last row and column, and waiters stuck waiting for food that ran out. Listed in `quirks.md`. |
 | D47 | Waiters cleaning | `[proposed]` Waiters use their cleaning pictures while they clean. The original has the pictures but never shows them. Reason: players can see what the waiter is doing. |
+| D48 | Where saves are stored | `localStorage`, as one JSON document. Reason: the save is small, and writing it finishes before the tab closes. It can be swapped for IndexedDB if mods need more than about 5 MB. |
+| D49 | Food being carried or eaten | Goes back to the serving tables in the save. Reason: people aren't saved, so a refresh would lose food nobody has paid for yet. |

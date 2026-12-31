@@ -25,7 +25,7 @@
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away.
+1. **Save** in the browser, and carry on after a refresh. Includes the coins earned while you were away. The plan and its steps are in `07-saves.md` §8.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 

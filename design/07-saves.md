@@ -2,6 +2,8 @@
 
 A versioned local snapshot with absolute timestamps, settled on load. Saves are local first and sync to a cloud when one is available (D22).
 
+**Building this? Start at section 8**, the plan for the first version.
+
 Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 
 ## 1. Principles
@@ -58,7 +60,7 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 - Not saved: people, AI state, door, floor grid, chair pairing, shop lock state, derived unlocks, `foodRunsOutSeconds`.
 
 ## 6. Storage, export/import, cloud
-- Local: IndexedDB, `saves` store (per slot: latest document plus backups) and `meta` store (active slot id, device id, last pushed revision). Local store is source of truth; the game never waits for the network. One active save in v1; the store allows several. Offer a backup before a mod is turned on (D36). [proposed]
+- Local: `localStorage` (D48), holding the latest document. Backups, the active slot id, device id and last pushed revision are added when they're needed. Local store is source of truth; the game never waits for the network. One active save in v1; the store allows several. Offer a backup before a mod is turned on (D36). [proposed]
 - Export: download `.json` (optionally gzip) with header `{format: "tinychef-save", schemaVersion, savedAt, checksum}` plus the document; the checksum only spots damaged files: if it doesn't match, warn and let the player load it anyway, so edited saves work (D36). Import: validate and migrate, offer "replace slot" or "import as new slot", show level/coins/`savedAt` first, back up the replaced slot. [proposed]
 - Restaurant snapshot (for a possible later local visit): separate export of one restaurant (layout, level, name), no currency or mastery. [proposed, later]
 - The local store and the cloud store are separate, swappable services, so another cloud can be used later. [proposed]
@@ -66,3 +68,62 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 
 ## 7. Import of an original 1.6 save
 Not planned (D21): the original kept saves on TinyCo's servers, so players are unlikely to have a file.
+
+## 8. First version: build plan [proposed]
+The parts of this page to build first, and how. Step 1 is built. Where this differs from the sections above, follow this for the first version.
+
+### One document
+The game always starts from one plain JSON document. A saved game is one. A new game builds one by adding `room.json` and `newGame.json` together, still read with `loadJson`. The rest of the game doesn't care which it was.
+
+```ts
+{
+  version: 1,
+  lastSeenAt,                                       // when the game last ran
+  restaurant: { columns, rows, door, furniture },   // room.json
+  kitchen:    { dishes, food },                     // empty in a new game
+  economy:    { coins },                            // newGame.json
+  popularity: { percent },                          // newGame.json
+  waiters:    { count },                            // newGame.json
+}
+```
+
+- Each module gets its own section when it's created, and gives it back when the game saves. Only that module knows what's inside.
+- A dish on a stove saves its `recipeId`, `finishAt` and `isReady`. One that finished while the game was closed becomes ready on the first step. Saving `isReady` means a dish that was already ready isn't announced again.
+- People aren't saved. They walk in again.
+- Food being carried or eaten goes back to the serving tables, one serving each (D49): to a table with the same dish, or else an empty one. If there's neither, that serving is lost. Change only the document, not the running game, because the game also saves during play. Nobody has paid for this food yet, so it can't be paid for twice.
+- Recipes, eating times and other pack values aren't saved, so changing them affects existing games. The layout is saved, so editing `room.json` only affects new games.
+
+### Storage
+- The document goes in `localStorage` as one entry (D48). Only `saveStorage.ts` touches it. Loading is async, so another store can replace it without changing the rest of the game.
+- One part collects the document from the modules, and another stores it. A cloud backup can then upload the same document.
+- Save when the tab is hidden or closed, after cooking or serving, and every 60 seconds.
+- Save once when the hidden game stops (D44), then not again while it counts as away. That would move `lastSeenAt` and lose the coins earned.
+- Never overwrite a save that's damaged or from a newer version. Show a message instead.
+
+### Test starts
+Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts those files on top. Each file holds only the sections it changes, such as `{ "waiters": { "count": 0 } }`.
+
+- A file replaces whole sections. If two files have the same section, the last one wins.
+- A test start never saves, so it can't overwrite a real game.
+
+### Coins while away
+There are only two ways to come back:
+- **Before the hidden game stops** (D44): it kept running, so the player carries on where they are.
+- **After it stops, or after a refresh:** the game loads from the save. Both use the same code, so nothing is special about a hidden tab.
+
+After loading, use the formula in section 2, step 3. The starting room has 4 seats with tables, so it sells 4 / 30 servings a second, or 8 a minute. Then show the "While you were gone" message.
+
+### Steps, one commit each
+1. Start the game from one document, including food already in the kitchen.
+2. Test starts with `?start=`.
+3. Save the game, and load it after a refresh or on coming back to a hidden game that stopped.
+4. Earn coins while away, with the message.
+5. Test saves and the coins earned while away together.
+
+### Later
+- **Cloud backup** (D22): the game still saves on the device first. When the player is signed in and online, the same document is uploaded at most once a minute. It also needs the fields in section 6 for choosing between two devices.
+- **Several restaurants** (D2): the document holds one for now. Move its sections into the `restaurants[]` list in section 5 when neighborhoods are built, and update existing saves.
+- **Export and import**, and keeping the last 3 saves.
+- **Two tabs open at once:** each overwrites the other's save. Perhaps let only one play at a time.
+- **Safari on iPhone:** a game added to the Home Screen has separate storage from the browser, so it starts from nothing. Export and import or a cloud backup would fix it.
+- **Asking the browser to keep the save** with `navigator.storage.persist()`.
