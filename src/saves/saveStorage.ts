@@ -1,19 +1,34 @@
 import { DOCUMENT_VERSION, type GameDocument } from "./gameDocument";
 
-const STORAGE_KEY = "tinychef-save";
+const SAVE_KEY_START = "tinychef-save-";
+const LAST_PLAYED_KEY = "tinychef-last-played";
 
-/** Returns undefined if there's no save, and throws if there's one that can't be read. */
-export async function loadSave(): Promise<GameDocument | undefined> {
-  const text = localStorage.getItem(STORAGE_KEY);
-  if (text === null) {
+/** Returns undefined if nothing has been played yet, and throws if the save is missing or can't be read. */
+export async function loadLastPlayedSave(): Promise<GameDocument | undefined> {
+  const saveId = localStorage.getItem(LAST_PLAYED_KEY);
+  if (saveId === null) {
     return undefined;
+  }
+  const text = localStorage.getItem(getSaveKey(saveId));
+  if (text === null) {
+    throw new Error("The last save played is missing");
   }
   return parseSave(text);
 }
 
+/** Stores a new game and makes it the last one played. */
+export async function storeNewGame(gameDocument: GameDocument): Promise<void> {
+  await storeSave(gameDocument);
+  localStorage.setItem(LAST_PLAYED_KEY, gameDocument.saveId);
+}
+
 // It's async so that a full localStorage shows an error in the console instead of interrupting the game.
 export async function storeSave(gameDocument: GameDocument): Promise<void> {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(gameDocument));
+  localStorage.setItem(getSaveKey(gameDocument.saveId), JSON.stringify(gameDocument));
+}
+
+function getSaveKey(saveId: string): string {
+  return SAVE_KEY_START + saveId;
 }
 
 function parseSave(text: string): GameDocument {

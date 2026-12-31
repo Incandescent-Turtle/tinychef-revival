@@ -7,6 +7,8 @@ export const DOCUMENT_VERSION = 1;
 
 export interface GameDocument {
   version: number;
+  saveId: string;
+  name: string;
   /** When the game last ran, in milliseconds, like `Date.now()`. */
   lastSeenAt: number;
   restaurant: Room;
@@ -16,7 +18,7 @@ export interface GameDocument {
   waiters: { count: number };
 }
 
-type NewGameSections = Omit<GameDocument, "version" | "lastSeenAt" | "restaurant">;
+type NewGameSections = Omit<GameDocument, "version" | "saveId" | "lastSeenAt" | "restaurant">;
 
 const STARTING_ROOM_URL = "packs/base/room.json";
 const NEW_GAME_URL = "packs/base/newGame.json";
@@ -24,5 +26,12 @@ const NEW_GAME_URL = "packs/base/newGame.json";
 export async function loadNewGame(): Promise<GameDocument> {
   const restaurant = await loadJson<Room>(STARTING_ROOM_URL);
   const otherSections = await loadJson<NewGameSections>(NEW_GAME_URL);
-  return { version: DOCUMENT_VERSION, lastSeenAt: Date.now(), restaurant, ...otherSections };
+  const now = Date.now();
+  return {
+    version: DOCUMENT_VERSION,
+    saveId: String(now),
+    lastSeenAt: now,
+    restaurant,
+    ...otherSections,
+  };
 }

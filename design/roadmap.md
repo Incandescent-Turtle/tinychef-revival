@@ -22,12 +22,12 @@
 - **Drawing waiters at work**: carrying a covered dish, and cleaning a table (D47).
 - **Cleaning by hand**: click a table to clean its dirty plate.
 - **Test starts**: `?start=full-kitchen` starts a game in a chosen state, in development only (`07-saves.md` §8).
-- **Saving**: the game saves in the browser and carries on after a refresh. Coming back to a hidden game that stopped reloads it from the save.
+- **Saving**: the game saves in the browser and carries on after a refresh. Coming back to a hidden game that stopped reloads it from the save. The device can hold several saves, and the game opens the last one played.
 
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Finish saving**: several saves with a menu to switch between them (D50), toasts and popups (D51), keeping food that's being carried or eaten, and the coins earned while you were away. Carry on from step 5 in `07-saves.md` §8.
+1. **Finish saving**: a menu to switch between saves (D50), toasts and popups (D51), keeping food that's being carried or eaten, and the coins earned while you were away. Carry on from the saves menu, the second part of step 5 in `07-saves.md` §8.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 

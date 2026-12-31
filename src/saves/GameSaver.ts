@@ -19,12 +19,16 @@ export interface SavedModules {
 
 export class GameSaver {
   private readonly modules: SavedModules;
+  private readonly saveId: string;
+  private readonly name: string;
   private secondsUntilSave = SECONDS_BETWEEN_SAVES;
   private lastSeenAt: number;
 
-  constructor(modules: SavedModules, lastSeenAt: number, events: Events) {
+  constructor(modules: SavedModules, gameDocument: GameDocument, events: Events) {
     this.modules = modules;
-    this.lastSeenAt = lastSeenAt;
+    this.saveId = gameDocument.saveId;
+    this.name = gameDocument.name;
+    this.lastSeenAt = gameDocument.lastSeenAt;
     events.on("cookStarted", () => this.save());
     events.on("dishPutOnServingTable", () => this.save());
   }
@@ -46,6 +50,8 @@ export class GameSaver {
     const { restaurant, kitchen, economy, popularity, waiters } = this.modules;
     return {
       version: DOCUMENT_VERSION,
+      saveId: this.saveId,
+      name: this.name,
       lastSeenAt: this.lastSeenAt,
       restaurant: restaurant.room,
       kitchen: kitchen.contents,

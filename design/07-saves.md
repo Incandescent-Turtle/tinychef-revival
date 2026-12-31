@@ -70,7 +70,7 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 Not planned (D21): the original kept saves on TinyCo's servers, so players are unlikely to have a file.
 
 ## 8. First version: build plan [proposed]
-The parts of this page to build first, and how. Steps 1 to 4 are built, and step 5 is next. Where this differs from the sections above, follow this for the first version.
+The parts of this page to build first, and how. Steps 1 to 4 and the first part of step 5 are built. The saves menu, the second part of step 5, is next. Where this differs from the sections above, follow this for the first version.
 
 ### Where the code is
 | File | Job |
@@ -83,7 +83,7 @@ The parts of this page to build first, and how. Steps 1 to 4 are built, and step
 | `src/main.tsx` | connects them: loads the document, creates the modules from it, and saves on leaving |
 
 What doesn't work yet:
-- There's only one save, and one that can't be loaded leaves a blank page, with the reason only in the console (step 5).
+- There's no menu to switch between saves or start another one, and a save that can't be loaded leaves a blank page, with the reason only in the console (step 5).
 - Food being carried or eaten when the game saves is missing from the save (step 7).
 - Time away earns nothing (step 8).
 
@@ -93,6 +93,8 @@ The game always starts from one plain JSON document. A saved game is one. A new 
 ```ts
 {
   version: 1,
+  saveId,
+  name,                                             // newGame.json
   lastSeenAt,                                       // when the game last ran
   restaurant: { columns, rows, door, furniture },   // room.json
   kitchen:    { dishes, food },                     // empty in a new game
@@ -109,19 +111,19 @@ The game always starts from one plain JSON document. A saved game is one. A new 
 - Recipes, eating times and other pack values aren't saved, so changing them affects existing games. The layout is saved, so editing `room.json` only affects new games.
 
 ### Storage
-- The document goes in `localStorage` as one entry (D48). Only `saveStorage.ts` touches it. Loading is async, so another store can replace it without changing the rest of the game.
+- Each save's document goes in `localStorage` as one entry (D48). Only `saveStorage.ts` touches it. Loading is async, so another store can replace it without changing the rest of the game.
 - One part collects the document from the modules, and another stores it. A cloud backup can then upload the same document.
 - Save when the tab is hidden or closed, when the player starts cooking a dish or puts one on a serving table, and every 60 seconds.
 - `lastSeenAt` is when the last step ran, not when the game was saved. Once a hidden game stops (D44), saving it again doesn't lose the coins earned while away.
 - Never overwrite a save that's damaged or from a newer version. Open the saves menu instead.
 
 ### Several saves
-The game keeps several saves on the device and opens the last one played (D50). Steps 1 to 4 store a single save, under `tinychef-save`; step 5 changes that.
+The game keeps several saves on the device and opens the last one played (D50). Only storing them and opening the last one is built so far.
 
 **Storage**
-- Each save has its own `localStorage` entry, with its id in the key. The menu finds saves by their keys, so there's no separate list that could stop matching them.
-- One more entry holds the id of the last save played.
-- The document gains `saveId`, `name`, and the name and version of the game that wrote it. That last part is only shown to the player: two forks can both have a version 3 that means different things. `version` still decides whether a save can be read.
+- Each save has its own `localStorage` entry, with its id in the key: `tinychef-save-<saveId>`. The menu finds saves by their keys, so there's no separate list that could stop matching them.
+- One more entry, `tinychef-last-played`, holds the id of the last save played. A new game is stored straight away, so the id always has a save behind it.
+- The document has a `saveId` and a `name`. The menu step also adds the name and version of the game that wrote it. That part is only shown to the player: two forks can both have a version 3 that means different things. `version` still decides whether a save can be read.
 - The single save from step 4 isn't carried over, because the game isn't hosted yet.
 
 **Opening the game**
@@ -134,6 +136,7 @@ The game keeps several saves on the device and opens the last one played (D50). 
 - It lists each save's name, coins, when it was last played and its version, with buttons to play, rename and delete it. There's also a button for a new game.
 - A save that can't be loaded stays in the list with the reason, such as "Uses save version 3. This game reads up to version 1." It can still be deleted.
 - Switching saves the open game, remembers the chosen save and reloads the page, so there's only one way to load a game.
+- `GameSaver` keeps the open save's name and writes it with every save, so renaming the open save has to go through it. Changing only the stored document would be undone by the next save.
 - The open save can't be deleted, because the page saves again as it closes. Switch to another save first.
 - Plain HTML and a little CSS are enough for now.
 - Importing and exporting saves, cloud saves, and choosing mods can be added here later.
@@ -149,7 +152,7 @@ Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts
 
 - A file replaces whole sections. If two files have the same section, the last one wins.
 - A test start never saves, so it can't overwrite a real game. It doesn't change which save was played last either.
-- Until step 5 is built, to start a real game over, removing the save and refreshing isn't enough, because the page saves again as it closes. Open `/?start=no-waiters`, run `localStorage.removeItem("tinychef-save")` in the console, then open the normal address.
+- Until the saves menu is built, to start a real game over, removing the save and refreshing isn't enough, because the page saves again as it closes. Open `/?start=no-waiters`, run `localStorage.removeItem("tinychef-last-played")` in the console, then open the normal address.
 
 ### Coins while away
 There are only two ways to come back:
@@ -165,7 +168,10 @@ After paying for the time away, set the document's `lastSeenAt` to now before cr
 2. Test starts with `?start=`.
 3. Save the game every 60 seconds, and when the player starts cooking a dish or puts one on a serving table. Load it after a refresh. A save that can't be read stops the game with an error in the console.
 4. Save when the tab is hidden or closed. Coming back after the hidden game stops reloads the page.
-5. Several saves and the saves menu, including saves that can't be loaded (D50).
+5. Several saves and the saves menu, including saves that can't be loaded (D50). Three commits:
+   1. Store several saves and open the last one played.
+   2. The saves menu.
+   3. Check for damaged saves, and open the menu when a save can't be loaded.
 6. Messages: toasts and popups (D51, `08-ui-flow.md` §5.1), with `beforeShowMessage` as the first event that can be cancelled (D52).
 7. Keep food that's being carried or eaten (D49).
 8. Earn coins while away, with the "While you were gone" popup.

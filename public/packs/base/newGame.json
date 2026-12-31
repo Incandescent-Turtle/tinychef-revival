@@ -1,4 +1,5 @@
 {
+  "name": "My restaurant",
   "kitchen": { "dishes": {}, "food": {} },
   "economy": { "coins": 1000 },
   "popularity": { "percent": 69.29 },

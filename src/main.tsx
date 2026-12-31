@@ -15,7 +15,7 @@ import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
 import { type GameDocument, loadNewGame } from "./saves/gameDocument";
 import { GameSaver } from "./saves/GameSaver";
-import { loadSave } from "./saves/saveStorage";
+import { loadLastPlayedSave, storeNewGame } from "./saves/saveStorage";
 import { addTestStarts, getTestStartNames } from "./saves/testStarts";
 import { App } from "./ui/App";
 import "./style.css";
@@ -62,7 +62,7 @@ const waiters = new WaiterManager(
 // A test start never saves, so it can't overwrite a real game.
 const gameSaver = isTestStart
   ? undefined
-  : new GameSaver({ restaurant, kitchen, economy, popularity, waiters }, gameDocument.lastSeenAt, events);
+  : new GameSaver({ restaurant, kitchen, economy, popularity, waiters }, gameDocument, events);
 const clock = new Clock({ runStep, onReturnFromAway: () => location.reload() }, timeData);
 
 setUpCleaningByHand(plates, waiters, events);
@@ -92,8 +92,13 @@ async function loadGameDocument(): Promise<GameDocument> {
   if (isTestStart) {
     return addTestStarts(await loadNewGame(), testStartNames);
   }
-  const save = await loadSave();
-  return save ?? loadNewGame();
+  const save = await loadLastPlayedSave();
+  if (save) {
+    return save;
+  }
+  const newGame = await loadNewGame();
+  storeNewGame(newGame);
+  return newGame;
 }
 
 function updatePlayerPresence(): void {
