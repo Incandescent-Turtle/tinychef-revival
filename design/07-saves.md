@@ -70,7 +70,7 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 Not planned (D21): the original kept saves on TinyCo's servers, so players are unlikely to have a file.
 
 ## 8. First version: build plan [proposed]
-The parts of this page to build first, and how. Steps 1 to 3 are built. Where this differs from the sections above, follow this for the first version.
+The parts of this page to build first, and how. Steps 1 to 4 are built. Where this differs from the sections above, follow this for the first version.
 
 ### One document
 The game always starts from one plain JSON document. A saved game is one. A new game builds one by adding `room.json` and `newGame.json` together, still read with `loadJson`. The rest of the game doesn't care which it was.
@@ -97,7 +97,7 @@ The game always starts from one plain JSON document. A saved game is one. A new 
 - The document goes in `localStorage` as one entry (D48). Only `saveStorage.ts` touches it. Loading is async, so another store can replace it without changing the rest of the game.
 - One part collects the document from the modules, and another stores it. A cloud backup can then upload the same document.
 - Save when the tab is hidden or closed, when the player starts cooking a dish or puts one on a serving table, and every 60 seconds.
-- Save once when the hidden game stops (D44), then not again while it counts as away. That would move `lastSeenAt` and lose the coins earned.
+- `lastSeenAt` is when the last step ran, not when the game was saved. Once a hidden game stops (D44), saving it again doesn't lose the coins earned while away.
 - Never overwrite a save that's damaged or from a newer version. Show a message instead.
 
 ### Test starts
@@ -117,7 +117,7 @@ After loading, use the formula in section 2, step 3. The starting room has 4 sea
 1. Start the game from one document, including food already in the kitchen.
 2. Test starts with `?start=`.
 3. Save the game every 60 seconds, and when the player starts cooking a dish or puts one on a serving table. Load it after a refresh. A save that can't be read stops the game with an error in the console.
-4. Save when the player leaves or the hidden game stops. Coming back after it stops reloads the page, without saving first.
+4. Save when the tab is hidden or closed. Coming back after the hidden game stops reloads the page.
 5. Show a message when a save can't be loaded.
 6. Keep food that's being carried or eaten (D49).
 7. Earn coins while away, with the message.
@@ -127,6 +127,6 @@ After loading, use the formula in section 2, step 3. The starting room has 4 sea
 - **Cloud backup** (D22): the game still saves on the device first. When the player is signed in and online, the same document is uploaded at most once a minute. It also needs the fields in section 6 for choosing between two devices.
 - **Several restaurants** (D2): the document holds one for now. Move its sections into the `restaurants[]` list in section 5 when neighborhoods are built, and update existing saves.
 - **Export and import**, and keeping the last 3 saves.
-- **Two tabs open at once:** each overwrites the other's save. Perhaps let only one play at a time.
+- **Two tabs open at once:** each overwrites the other's save, so an old tab can undo newer progress. Do this before the game is hosted. One idea is a tab id: each tab makes one when it loads and stores it with the save. Before saving, a tab checks that the stored id is still its own. If it isn't, a newer tab has taken over, so the old one stops, doesn't save and shows a message.
 - **Safari on iPhone:** a game added to the Home Screen has separate storage from the browser, so it starts from nothing. Export and import or a cloud backup would fix it.
 - **Asking the browser to keep the save** with `navigator.storage.persist()`.

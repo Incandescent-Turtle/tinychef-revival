@@ -20,21 +20,24 @@ export interface SavedModules {
 export class GameSaver {
   private readonly modules: SavedModules;
   private secondsUntilSave = SECONDS_BETWEEN_SAVES;
+  private lastSeenAt: number;
 
-  constructor(modules: SavedModules, events: Events) {
+  constructor(modules: SavedModules, lastSeenAt: number, events: Events) {
     this.modules = modules;
+    this.lastSeenAt = lastSeenAt;
     events.on("cookStarted", () => this.save());
     events.on("dishPutOnServingTable", () => this.save());
   }
 
   update(seconds: number): void {
+    this.lastSeenAt = Date.now();
     this.secondsUntilSave -= seconds;
     if (this.secondsUntilSave <= 0) {
       this.save();
     }
   }
 
-  private save(): void {
+  save(): void {
     this.secondsUntilSave = SECONDS_BETWEEN_SAVES;
     storeSave(this.createGameDocument());
   }
@@ -43,7 +46,7 @@ export class GameSaver {
     const { restaurant, kitchen, economy, popularity, waiters } = this.modules;
     return {
       version: DOCUMENT_VERSION,
-      lastSeenAt: Date.now(),
+      lastSeenAt: this.lastSeenAt,
       restaurant: restaurant.room,
       kitchen: kitchen.contents,
       economy: { coins: economy.coins },

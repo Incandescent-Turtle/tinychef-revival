@@ -62,8 +62,8 @@ const waiters = new WaiterManager(
 // A test start never saves, so it can't overwrite a real game.
 const gameSaver = isTestStart
   ? undefined
-  : new GameSaver({ restaurant, kitchen, economy, popularity, waiters }, events);
-const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
+  : new GameSaver({ restaurant, kitchen, economy, popularity, waiters }, gameDocument.lastSeenAt, events);
+const clock = new Clock({ runStep, onReturnFromAway: () => location.reload() }, timeData);
 
 setUpCleaningByHand(plates, waiters, events);
 await setUpRestaurantDrawing(
@@ -83,6 +83,7 @@ render(
 
 clock.setStartTime(Date.now());
 document.addEventListener("visibilitychange", updatePlayerPresence);
+window.addEventListener("pagehide", () => gameSaver?.save());
 // The game can open in a tab that's already hidden.
 updatePlayerPresence();
 setInterval(() => clock.update(Date.now()), SECONDS_PER_STEP * 1000);
@@ -98,6 +99,7 @@ async function loadGameDocument(): Promise<GameDocument> {
 function updatePlayerPresence(): void {
   if (document.hidden) {
     clock.playerLeft(Date.now());
+    gameSaver?.save();
   } else {
     clock.playerReturned(Date.now());
   }
@@ -109,12 +111,6 @@ function runStep(): void {
   waiters.update(SECONDS_PER_STEP);
   plates.update(SECONDS_PER_STEP);
   gameSaver?.update(SECONDS_PER_STEP);
-}
-
-function emptyRestaurant(): void {
-  customers.removeAll();
-  waiters.removeAll();
-  plates.removeAll();
 }
 
 function getElement(id: string): HTMLElement {

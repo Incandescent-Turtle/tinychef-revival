@@ -104,13 +104,6 @@ export class PlateManager {
     }
   }
 
-  /** Clears every table at once. */
-  removeAll(): void {
-    for (const tableId of Object.keys(this.plates)) {
-      delete this.plates[tableId];
-    }
-  }
-
   private continueCleaning(tableId: string, plate: Plate, seconds: number): void {
     plate.secondsUntilClean -= seconds;
     if (plate.secondsUntilClean <= 0) {

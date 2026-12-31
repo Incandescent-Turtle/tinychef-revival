@@ -14,10 +14,11 @@ export class Clock {
   private lastUpdate = 0;
   /** Undefined while the player is here. */
   private leftAt: number | undefined;
+  private isStopped = false;
   /** Time that has passed but isn't enough for a whole step yet. */
   private leftoverSeconds = 0;
 
-  /** `onReturnFromAway` is called when the player comes back after being away. */
+  /** `onReturnFromAway` is called when the player comes back after being away. No more steps run after that, so it has to load the game again. */
   constructor(
     { runStep, onReturnFromAway }: { runStep: () => void; onReturnFromAway: () => void },
     { secondsUntilAway }: TimeData,
@@ -38,25 +39,23 @@ export class Clock {
   }
 
   playerReturned(now: number): void {
-    const wasAway = this.isAway(now);
-    this.leftAt = undefined;
-    if (wasAway) {
-      this.lastUpdate = now;
-      this.onReturnFromAway();
+    if (this.isAway(now)) {
+      this.stop();
     }
+    this.leftAt = undefined;
   }
 
   /** Runs the steps that are due, or none if the player is away. Call this regularly. */
   update(now: number): void {
     const secondsPassed = getSecondsBetween(this.lastUpdate, now);
     this.lastUpdate = now;
-    if (this.isAway(now)) {
+    if (this.isStopped || this.isAway(now)) {
       return;
     }
 
     // The computer can go to sleep with the game open, so nobody left but a lot of time has passed.
     if (secondsPassed > this.secondsUntilAway) {
-      this.onReturnFromAway();
+      this.stop();
       return;
     }
 
@@ -66,6 +65,11 @@ export class Clock {
       this.runStep();
       this.leftoverSeconds -= SECONDS_PER_STEP;
     }
+  }
+
+  private stop(): void {
+    this.isStopped = true;
+    this.onReturnFromAway();
   }
 
   /** Whether the player has been gone too long to keep the game running. */

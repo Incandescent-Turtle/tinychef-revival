@@ -16,7 +16,7 @@ export interface WaiterData extends IdleSpotData, ServingTablePickerData {
 }
 
 export class WaiterManager {
-  private waiters: Waiter[] = [];
+  private readonly waiters: Waiter[] = [];
   private readonly modules: WaiterManagerModules;
   /** Waiters come in until there are this many. */
   readonly waiterCount: number;
@@ -69,16 +69,6 @@ export class WaiterManager {
   cancelWalkToDirtyTable(tableId: string): void {
     for (const waiter of this.waiters) {
       waiter.cancelWalkToDirtyTable(tableId);
-    }
-  }
-
-  /** Clears out every waiter at once. They come back in as usual. */
-  removeAll(): void {
-    const removedWaiters = this.waiters;
-    this.waiters = [];
-    this.modules.tableClaims.releaseAll();
-    for (const { id } of removedWaiters) {
-      this.events.emit("waiterLeft", { waiterId: id });
     }
   }
 

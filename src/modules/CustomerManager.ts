@@ -51,11 +51,6 @@ export class CustomerManager {
     this.removeCustomers(this.customers.filter((customer) => customer.isGone));
   }
 
-  /** Clears out every customer at once. New ones arrive as usual. */
-  removeAll(): void {
-    this.removeCustomers(this.customers);
-  }
-
   private removeCustomers(customersToRemove: Customer[]): void {
     this.customers = this.customers.filter((customer) => !customersToRemove.includes(customer));
     for (const { id } of customersToRemove) {

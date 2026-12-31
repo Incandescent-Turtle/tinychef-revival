@@ -16,8 +16,4 @@ export class TableClaims {
       this.waiterIdByTableId.delete(tableId);
     }
   }
-
-  releaseAll(): void {
-    this.waiterIdByTableId.clear();
-  }
 }
