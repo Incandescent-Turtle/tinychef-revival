@@ -5,7 +5,7 @@ export interface GameEvents {
   // Kitchen
   cookStarted: { stoveId: string; recipeId: string; finishAt: number };
   cookFinished: { stoveId: string; recipeId: string };
-  dishServed: { recipeId: string; servingsAdded: number; servingTableId: string };
+  dishPutOnServingTable: { recipeId: string; servingsAdded: number; servingTableId: string };
   servingTaken: { recipeId: string; servingsLeft: number; servingTableId: string };
 
   // Plates on customers' tables

@@ -36,7 +36,7 @@ export function App({ recipes, kitchen, economy, popularity, events }: AppProps)
       setChosenStoveId(stoveId);
     }
     if (dish?.isReady) {
-      serve(stoveId);
+      putDishOnServingTable(stoveId);
     }
   }
 
@@ -52,8 +52,8 @@ export function App({ recipes, kitchen, economy, popularity, events }: AppProps)
     }
   }
 
-  function serve(stoveId: string) {
-    const result = kitchen.serveDish({ stoveId });
+  function putDishOnServingTable(stoveId: string) {
+    const result = kitchen.putDishOnServingTable({ stoveId });
     if (!result.ok) {
       setMessage(result.message);
     }

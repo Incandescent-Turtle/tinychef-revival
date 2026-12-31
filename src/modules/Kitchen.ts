@@ -110,7 +110,7 @@ export class Kitchen {
   }
 
   /** Moves a finished dish from its stove to a serving table. */
-  serveDish({ stoveId }: { stoveId: string }): ActionResult {
+  putDishOnServingTable({ stoveId }: { stoveId: string }): ActionResult {
     const dish = this.dishes[stoveId];
     if (!dish?.isReady) {
       return { ok: false, message: "There's nothing ready on this stove" };
@@ -126,7 +126,7 @@ export class Kitchen {
     const servingsAlreadyThere = this.food[servingTableId]?.servings ?? 0;
     this.food[servingTableId] = { recipeId, servings: servingsAlreadyThere + servings };
     delete this.dishes[stoveId];
-    this.events.emit("dishServed", { recipeId, servingsAdded: servings, servingTableId });
+    this.events.emit("dishPutOnServingTable", { recipeId, servingsAdded: servings, servingTableId });
     return { ok: true };
   }
 

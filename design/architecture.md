@@ -56,7 +56,7 @@ Every service function takes one object with named values. That's what wrappers 
 
 Services have versions (`economy@1`), so a mod can say which one it was written for.
 
-**Events: announcing that something happened**, such as `cookFinished` or `dishServed`. Any module or mod can react. How they work, and the full list, are in `events.md`.
+**Events: announcing that something happened**, such as `cookFinished` or `dishPutOnServingTable`. Any module or mod can react. How they work, and the full list, are in `events.md`.
 
 **Wrapping and replacing.** Mods can step in around a service, or take it over. Examples are in `modding.md`.
 

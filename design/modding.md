@@ -56,8 +56,8 @@ There are four ways in, from lightest to heaviest. Use the lightest one that wor
 React after something has happened. You can't change it.
 
 ```ts
-game.events.on("dishServed", (event) => {
-  game.log(`Served ${event.recipeId}`);
+game.events.on("dishPutOnServingTable", (event) => {
+  game.log(`${event.recipeId} is on a serving table`);
 });
 ```
 

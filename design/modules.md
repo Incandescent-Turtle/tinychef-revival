@@ -37,10 +37,10 @@ The **UI and drawing** only show what the modules say and pass on what the playe
 
 Decorating shows the split. The UI handles the dragging and the green or red marker, `shop` handles the purchase, and `restaurant` decides whether the item fits and remembers where it is.
 
-## Example: serving a dish
+## Example: from the stove to a customer
 
 1. The player taps a finished dish and picks a serving table.
-2. `kitchen` moves the food to the table, marks the stove dirty and announces `dishServed`.
+2. `kitchen` moves the food to the table, marks the stove dirty and announces `dishPutOnServingTable`.
 3. `progression` hears it and adds XP. `recipes` hears it and adds one towards the next star.
 4. `waiters` finds the food and carries a portion to a hungry customer.
 5. `customers` finishes the meal, asks `economy` to add the coins and `popularity` to go up, and announces `customerPaid`.

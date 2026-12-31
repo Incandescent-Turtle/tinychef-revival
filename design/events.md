@@ -2,7 +2,7 @@
 
 Draft for review.
 
-An event is an announcement that something happened, such as "a dish was served". Whoever announces it doesn't know or care who is listening. That's what lets modules and mods react to each other without being tied together.
+An event is an announcement that something happened, such as "a dish was put on a serving table". Whoever announces it doesn't know or care who is listening. That's what lets modules and mods react to each other without being tied together.
 
 Everything runs inside the game itself, so an event is just a function call. No server or outside library is involved.
 
@@ -13,25 +13,25 @@ Everything runs inside the game itself, so an event is just a function call. No 
 | Says | "this happened" | "please do this" or "can I do this?" |
 | Answer | none | yes: the result, or a refusal with a reason |
 | Who responds | anyone, or no one | the one module in charge |
-| Example | `dishServed` | `economy.spend({ amount: 50, reason: "recipe" })` |
+| Example | `dishPutOnServingTable` | `economy.spend({ amount: 50, reason: "recipe" })` |
 
 If you need an answer, call a service. If you're telling others what you did, announce an event.
 
 ## Two kinds
 
-- **After events** report a fact: `dishServed`, `levelUp`. They can't be cancelled, because it has already happened.
+- **After events** report a fact: `dishPutOnServingTable`, `levelUp`. They can't be cancelled, because it has already happened.
 - **Before events** ask permission: `beforeSpend`. Any listener can cancel, and then nothing happens. They exist only where cancelling is useful.
 
 ```ts
 // Listening
-const stop = game.events.on("dishServed", (event) => { /* react */ });
+const stop = game.events.on("dishPutOnServingTable", (event) => { /* react */ });
 stop(); // stop listening
 
 // Cancelling
 game.events.on("beforeSpend", (event) => event.cancel("Not today!"));
 
 // Announcing
-game.events.emit("dishServed", { recipeId, servingsAdded, servingTableId });
+game.events.emit("dishPutOnServingTable", { recipeId, servingsAdded, servingTableId });
 
 // Announcing a before event
 const { cancelled, reason } = game.events.emitBefore("beforeSpend", { amount, currency });
@@ -41,7 +41,7 @@ if (cancelled) return { ok: false, reason: "cancelled", message: reason };
 
 ## Rules
 
-1. **Update first, announce second.** When you hear `dishServed`, the dish has already been served.
+1. **Update first, announce second.** When you hear `dishPutOnServingTable`, the dish is already on the serving table.
 2. **Listeners run straight away, in a fixed order**: highest priority first, then load order. The same actions always give the same result.
 3. **After events raised by a listener wait their turn**: the current one finishes first. Before events are answered on the spot, because the caller needs to know whether to go ahead. There's a limit on how many can follow from one action, so mods can't loop forever.
 4. **One broken listener doesn't stop the others.** It's skipped and logged. A broken listener never cancels anything.
@@ -65,7 +65,7 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `cookFinished` | `kitchen` | `stoveId`, `recipeId`, `spoilsAt` |
 | `cookCancelled` | `kitchen` | `stoveId`, `recipeId` |
 | `dishSpoiled` | `kitchen` | `stoveId`, `recipeId` |
-| `dishServed` | `kitchen` | `recipeId`, `servingsAdded`, `servingTableId` |
+| `dishPutOnServingTable` | `kitchen` | `recipeId`, `servingsAdded`, `servingTableId` |
 | `servingTaken` | `kitchen` | `recipeId`, `servingsLeft`, `servingTableId` |
 | `foodPutOnTable`, `plateEmptied` | `plates` | `tableId`, `recipeId` |
 | `plateCleaned` | `plates` | `tableId` |

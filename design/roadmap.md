@@ -68,7 +68,6 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **The customer cap rising with level** (`04-customers-staff.md`): it stays at 5, the cap for the first levels. Needs levels.
 - **Idle waiters turning, and keeping off the tile inside the door** (`04-customers-staff.md` §7.1): an idle waiter should sometimes turn to face another way. They also shouldn't choose the tile just inside the door to wait on, which only matters if a serving table is next to it. Turning needs people drawn facing different ways.
 - **Hiring waiters, and removing one when there are too many** (`04-customers-staff.md`): there's always 1 for now. Needs the upgrades module.
-- **Clearer names for serving**: `serveDish` and `dishServed` mean putting a finished dish on a serving table, but sound like a waiter bringing food to a customer. Rename them in the code and the design pages.
 - **Tests**: removed for now. Write them once more systems are built and work together.
 - **A browser tab icon.**
 

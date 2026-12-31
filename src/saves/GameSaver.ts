@@ -24,7 +24,7 @@ export class GameSaver {
   constructor(modules: SavedModules, events: Events) {
     this.modules = modules;
     events.on("cookStarted", () => this.save());
-    events.on("dishServed", () => this.save());
+    events.on("dishPutOnServingTable", () => this.save());
   }
 
   update(seconds: number): void {
