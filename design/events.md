@@ -20,7 +20,11 @@ If you need an answer, call a service. If you're telling others what you did, an
 ## Two kinds
 
 - **After events** report a fact: `dishPutOnServingTable`, `levelUp`. They can't be cancelled, because it has already happened.
-- **Before events** ask permission: `beforeSpend`. Any listener can cancel, and then nothing happens. They exist only where cancelling is useful.
+- **Before events** ask permission: `beforeSpend`. Any listener can cancel, and then nothing happens. Everything that happens in the game gets one, even a timer running out (D52). The one exception is saving, because blocking it could lose the player's progress.
+
+Cancelling only means that the thing doesn't happen. If a mod cancels a dish finishing, the dish stays unfinished, and what happens next is up to the mod. The game doesn't guard against mods that make it play badly.
+
+Add each before event when its action is built or next changed.
 
 ```ts
 // Listening
@@ -79,5 +83,8 @@ A starting set; each module adds more as it's built. All of them carry `at`, the
 | `waiterArrived`, `waiterLeft` | `waiters` | `waiterId`. `waiterLeft` is sent whenever a waiter is removed, whatever the reason |
 | `popularityChanged` | `popularity` | `from`, `to` |
 | `dayStarted` | kernel clock | `date` |
+| `beforeShowMessage` *(can cancel)* | `messages` | `kind`, `text` |
+| `messageShown` | `messages` | `messageId`, `kind`, `text` |
+| `messageClosed` | `messages` | `messageId`, plus `buttonId` if a button was pressed |
 
 Mods can announce their own, starting with the mod's id: `bank-cap.reached`.

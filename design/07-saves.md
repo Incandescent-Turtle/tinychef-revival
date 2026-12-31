@@ -42,7 +42,7 @@ Writes are atomic (write new record, flip pointer); keep the last 3 autosaves as
 - `schemaVersion` integer starting at 1 (the original "1.6" is not reused).
 - Newer than the app knows: refuse ("update the game"), never overwrite. Older: run migrations in order, each a pure tested function; back up first. [mirrors original]
 - Content ids missing from loaded packs: keep entry flagged `missing`, hide furniture or show a placeholder, never delete, so putting a mod back restores its items.
-- Corrupt or unknown save at boot: error modal with Export save / Start new game.
+- A damaged save, or one from a newer version, at boot: open the saves menu and say why it can't be loaded (section 8, D50).
 
 ## 5. Schema outline (fields only) [proposed]
 Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `revision` (cloud counter), `appVersion`, `packs`, `name`, `player`, `restaurants[]`, `mastery`, `flags`, `academy`, `prizes`, `social`, `mods`. Settings are stored separately (below).
@@ -60,7 +60,7 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 - Not saved: people, AI state, door, floor grid, chair pairing, shop lock state, derived unlocks, `foodRunsOutSeconds`.
 
 ## 6. Storage, export/import, cloud
-- Local: `localStorage` (D48), holding the latest document. Backups, the active slot id, device id and last pushed revision are added when they're needed. Local store is source of truth; the game never waits for the network. One active save in v1; the store allows several. Offer a backup before a mod is turned on (D36). [proposed]
+- Local: `localStorage` (D48), holding the latest document. Backups, the active slot id, device id and last pushed revision are added when they're needed. Local store is source of truth; the game never waits for the network. One save is open at a time, and the store holds several (D50). Offer a backup before a mod is turned on (D36). [proposed]
 - Export: download `.json` (optionally gzip) with header `{format: "tinychef-save", schemaVersion, savedAt, checksum}` plus the document; the checksum only spots damaged files: if it doesn't match, warn and let the player load it anyway, so edited saves work (D36). Import: validate and migrate, offer "replace slot" or "import as new slot", show level/coins/`savedAt` first, back up the replaced slot. [proposed]
 - Restaurant snapshot (for a possible later local visit): separate export of one restaurant (layout, level, name), no currency or mastery. [proposed, later]
 - The local store and the cloud store are separate, swappable services, so another cloud can be used later. [proposed]
@@ -83,9 +83,9 @@ The parts of this page to build first, and how. Steps 1 to 4 are built, and step
 | `src/main.tsx` | connects them: loads the document, creates the modules from it, and saves on leaving |
 
 What doesn't work yet:
-- A save that can't be loaded leaves a blank page, with the reason only in the console (step 5).
-- Food being carried or eaten when the game saves is missing from the save (step 6).
-- Time away earns nothing (step 7).
+- There's only one save, and one that can't be loaded leaves a blank page, with the reason only in the console (step 5).
+- Food being carried or eaten when the game saves is missing from the save (step 7).
+- Time away earns nothing (step 8).
 
 ### One document
 The game always starts from one plain JSON document. A saved game is one. A new game builds one by adding `room.json` and `newGame.json` together, still read with `loadJson`. The rest of the game doesn't care which it was.
@@ -113,21 +113,50 @@ The game always starts from one plain JSON document. A saved game is one. A new 
 - One part collects the document from the modules, and another stores it. A cloud backup can then upload the same document.
 - Save when the tab is hidden or closed, when the player starts cooking a dish or puts one on a serving table, and every 60 seconds.
 - `lastSeenAt` is when the last step ran, not when the game was saved. Once a hidden game stops (D44), saving it again doesn't lose the coins earned while away.
-- Never overwrite a save that's damaged or from a newer version. Show a message instead.
+- Never overwrite a save that's damaged or from a newer version. Open the saves menu instead.
+
+### Several saves
+The game keeps several saves on the device and opens the last one played (D50). Steps 1 to 4 store a single save, under `tinychef-save`; step 5 changes that.
+
+**Storage**
+- Each save has its own `localStorage` entry, with its id in the key. The menu finds saves by their keys, so there's no separate list that could stop matching them.
+- One more entry holds the id of the last save played.
+- The document gains `saveId`, `name`, and the name and version of the game that wrote it. That last part is only shown to the player: two forks can both have a version 3 that means different things. `version` still decides whether a save can be read.
+- The single save from step 4 isn't carried over, because the game isn't hosted yet.
+
+**Opening the game**
+1. No saves: start a new game.
+2. Otherwise open the last save played, without asking.
+3. If that save can't be loaded or is gone, open the saves menu and say why. Don't open a different save without asking.
+
+**The saves menu**
+- A button in the game opens it.
+- It lists each save's name, coins, when it was last played and its version, with buttons to play, rename and delete it. There's also a button for a new game.
+- A save that can't be loaded stays in the list with the reason, such as "Uses save version 3. This game reads up to version 1." It can still be deleted.
+- Switching saves the open game, remembers the chosen save and reloads the page, so there's only one way to load a game.
+- The open save can't be deleted, because the page saves again as it closes. Switch to another save first.
+- Plain HTML and a little CSS are enough for now.
+- Importing and exporting saves, cloud saves, and choosing mods can be added here later.
+
+**Finding damaged saves**
+- Creating the modules fails if a section is missing. Catch that and open the menu.
+- A missing number doesn't fail: the game would run with broken coins and then save them. So also check that `lastSeenAt`, the coins, the popularity and the waiter count are numbers.
+- A bug in the game can look like a damaged save, so say that it "couldn't be loaded", log the error and never delete it automatically.
+- A pack file that doesn't load isn't a problem with the save, so don't blame the save for it.
 
 ### Test starts
 Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts those files on top. They're in `public/dev/starts/`. Each file holds only the sections it changes, such as `{ "waiters": { "count": 0 } }`.
 
 - A file replaces whole sections. If two files have the same section, the last one wins.
-- A test start never saves, so it can't overwrite a real game.
-- To start a real game over, removing the save and refreshing isn't enough, because the page saves again as it closes. Open `/?start=no-waiters`, run `localStorage.removeItem("tinychef-save")` in the console, then open the normal address.
+- A test start never saves, so it can't overwrite a real game. It doesn't change which save was played last either.
+- Until step 5 is built, to start a real game over, removing the save and refreshing isn't enough, because the page saves again as it closes. Open `/?start=no-waiters`, run `localStorage.removeItem("tinychef-save")` in the console, then open the normal address.
 
 ### Coins while away
 There are only two ways to come back:
 - **Before the hidden game stops** (D44): it kept running, so the player carries on where they are.
 - **After it stops, or after a refresh:** the game loads from the save. Both use the same code, so nothing is special about a hidden tab.
 
-After loading, use the formula in section 2, step 3. The starting room has 4 seats with tables, so it sells 4 / 30 servings a second, or 8 a minute. Then show the "While you were gone" message.
+After loading, use the formula in section 2, step 3. The starting room has 4 seats with tables, so it sells 4 / 30 servings a second, or 8 a minute. Then show the "While you were gone" popup (`08-ui-flow.md` §5.1).
 
 After paying for the time away, set the document's `lastSeenAt` to now before creating `GameSaver`. It keeps the old time until the first step runs, so closing the page before then would pay for the same time twice.
 
@@ -136,15 +165,17 @@ After paying for the time away, set the document's `lastSeenAt` to now before cr
 2. Test starts with `?start=`.
 3. Save the game every 60 seconds, and when the player starts cooking a dish or puts one on a serving table. Load it after a refresh. A save that can't be read stops the game with an error in the console.
 4. Save when the tab is hidden or closed. Coming back after the hidden game stops reloads the page.
-5. Show a message when a save can't be loaded.
-6. Keep food that's being carried or eaten (D49).
-7. Earn coins while away, with the message.
-8. Test saves and the coins earned while away together.
+5. Several saves and the saves menu, including saves that can't be loaded (D50).
+6. Messages: toasts and popups (D51, `08-ui-flow.md` §5.1), with `beforeShowMessage` as the first event that can be cancelled (D52).
+7. Keep food that's being carried or eaten (D49).
+8. Earn coins while away, with the "While you were gone" popup.
+9. Test saves and the coins earned while away together.
 
 ### Later
 - **Cloud backup** (D22): the game still saves on the device first. When the player is signed in and online, the same document is uploaded at most once a minute. It also needs the fields in section 6 for choosing between two devices.
 - **Several restaurants** (D2): the document holds one for now. Move its sections into the `restaurants[]` list in section 5 when neighborhoods are built, and update existing saves.
-- **Export and import**, and keeping the last 3 saves.
-- **Two tabs open at once:** each overwrites the other's save, so an old tab can undo newer progress. Do this before the game is hosted. One idea is a tab id: each tab makes one when it loads and stores it with the save. Before saving, a tab checks that the stored id is still its own. If it isn't, a newer tab has taken over, so the old one stops, doesn't save and shows a message.
+- **Export and import**, in the saves menu, and keeping the last 3 autosaves of each save as backups.
+- **Two tabs open at once:** with the same save open, each overwrites the other's progress, so an old tab can undo newer progress. Do this before the game is hosted. One idea is a tab id: each tab makes one when it loads and stores it with the save. Before saving, a tab checks that the stored id is still its own. If it isn't, a newer tab has taken over, so the old one stops, doesn't save and shows a message.
+- **Playing in two tabs at once**, each with a different save. Refreshing a tab opens whichever save was opened last, so each tab would need to remember its own, perhaps in `sessionStorage`. How this should work in practice isn't decided.
 - **Safari on iPhone:** a game added to the Home Screen has separate storage from the browser, so it starts from nothing. Export and import or a cloud backup would fix it.
 - **Asking the browser to keep the save** with `navigator.storage.persist()`.

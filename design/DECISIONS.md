@@ -59,7 +59,7 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D30 | XP curve | Two live versions are known, labelled by the start of their checksums. Both ship and can be swapped. `7c1c48f1` is slower (level 10 at 38,500 XP) and `ae3178e1` is faster (8,350). Which was served last is `[unknown]`; the default is `ae3178e1` `[proposed]`. |
 | D34 | Simulation and drawing | Kept completely separate. The simulation runs without a screen. |
 | D35 | How it's drawn | PixiJS for the restaurant; web UI for menus, popups and counters. |
-| D36 | Save files | One active save. The whole game exports to a single file, and players can swap, back up or edit those files freely. |
+| D36 | Save files | One save open at a time (D50). The whole game exports to a single file, and players can swap, back up or edit those files freely. |
 | D37 | Tools | TypeScript, Vite, Vitest, PixiJS and Preact. |
 | D38 | Time | The simulation runs in fixed steps, 10 per second. Time away uses formulas, not replayed steps. |
 | D39 | Module data | Plain JSON. Anyone can read it; only the module that owns it changes it. |
@@ -73,3 +73,6 @@ Choices made for the remake, cited as `(D<n>)` in the design pages. Four are sti
 | D47 | Waiters cleaning | `[proposed]` Waiters use their cleaning pictures while they clean. The original has the pictures but never shows them. Reason: players can see what the waiter is doing. |
 | D48 | Where saves are stored | `localStorage`, as one JSON document. Reason: the save is small, and writing it finishes before the tab closes. It can be swapped for IndexedDB if mods need more than about 5 MB. |
 | D49 | Food being carried or eaten | Goes back to the serving tables in the save. Reason: people aren't saved, so a refresh would lose food nobody has paid for yet. |
+| D50 | Several saves | The device keeps several saves. The game opens the last one played, and a button in the game opens a menu to switch between them. Reason: most players have one save and shouldn't have to choose it each time. |
+| D51 | Messages | One system shows every toast and popup. The game and mods both use it, and it announces events. Mods can also stop a message before it shows (D52). |
+| D52 | Cancelling actions | Mods can cancel anything that happens in the game, through an event announced before it. Saving is the one exception, because blocking it could lose progress. Reason: what a mod does to the game is up to its maker. Each event is added when its action is built or next changed. |

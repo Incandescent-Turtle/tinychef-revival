@@ -23,6 +23,7 @@ That rule is what makes modding work: every coin spent goes through one place, s
 | `waiters` | waiters and their current jobs | carrying food, cleaning tables | 04 |
 | `away` | nothing of its own | works out what happened while you were gone | 07 |
 | `tutorial` | which step you're on | guides a new player | 08 |
+| `messages` | the messages waiting to be shown | shows toasts and popups for the game and for mods (D51) | 08 |
 | `news` | which posts you've read | the news board | 08 |
 
 After v1: `neighborhoods`, `academy` and `prizes` (the wheel and the mystery box).

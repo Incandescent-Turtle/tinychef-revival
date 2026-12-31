@@ -11,7 +11,7 @@ Baseline: the original game, build 1.6.6. Tags as in `00-overview.md`.
 ## 2. Launch flow [proposed]
 1. Boot from the local store (page 07); no network step, no upgrade or force-upgrade screens, no config checksum pass.
 2. Loading screen shows asset-pack progress only (download or cache warm-up).
-3. No save: create new game from `NewGame`, run tutorial (section 6). Unknown or corrupt save: error modal with Export save / Start new game.
+3. No save: create new game from `NewGame`, run tutorial (section 6). Otherwise open the last save played. If it can't be loaded, open the saves menu and say why (page 07 section 8, D50).
 4. After load: run offline catch-up (page 07 section 2), then raise launch modals through the queue (section 5).
 5. No splash or promo modals; announcements go on the news/updates board (D19).
 
@@ -74,6 +74,21 @@ Settings: sound/music volume, language, Export/Import save, Reset (typed confirm
 - Event modals (level up, star, cookbook unlock) queue behind whatever is open. Direct player actions (Shop, tapping a stove) go in front only if no queued modal is live; otherwise the tap is ignored while the world is dimmed. [proposed]
 - The world stands still while a modal pauses it, and the time that passed is applied when it closes (page 04 §2). No time is lost, so a dish can finish or spoil behind a modal. [original]
 - Close by close button, Esc, or backdrop for non-critical modals. Modal in 0.2 s slide with transition sound. [proposed]
+
+### 5.1 Messages [proposed]
+One system for telling the player something, used by the game and by mods (D51). It's called "messages" because "notifications" are the alerts outside the game (`architecture.md`).
+
+| Kind | What it does | Example |
+|---|---|---|
+| Toast | shows briefly, then fades by itself | "You can't afford that" |
+| Popup | waits for the player to press a button, and joins the queue above | "While you were gone" |
+
+- Everything goes through one service, such as `messages.show({ kind, text, buttons })`. A message is plain data, and each button has an id, so nothing needs to know who sent it.
+- `messageShown` and `messageClosed` announce what happened (`events.md`). `messageClosed` says which button was pressed, if any.
+- New kinds can be added without changing the code that sends the others.
+- Mods can show messages, listen to the events, and stop a message by cancelling `beforeShowMessage`. A cancelled popup counts as closed with no button pressed. Changing a message comes with modding, by wrapping the service (`modding.md`).
+- The first version shows popups one at a time, in the order they were sent. Priorities come later.
+- The saves menu is a screen, not a message. Mods may not be able to change it, if each save has its own mods and they load after it's chosen.
 
 ## 6. Tutorial [proposed]
 Seven beats from the 1.6.2 images [original]: 1 Welcome (OK); 2 tap the finished Fried Chicken; 3 tap Serve; 4 tap a serving plate; 5 "Now your Waiters are serving..." (OK); 6 tap the Stove and cook something new; 7 Great Job, buy tables and chairs in the Shop.

@@ -27,7 +27,7 @@
 ## Next: first playable
 A small working game before anything else: click a stove, pick a dish, let it cook, put it on a serving table, and a waiter carries it to a customer, who eats it and pays.
 
-1. **Finish saving**: a message when a save can't be loaded, keeping food that's being carried or eaten, and the coins earned while you were away. Carry on from step 5 in `07-saves.md` §8.
+1. **Finish saving**: several saves with a menu to switch between them (D50), toasts and popups (D51), keeping food that's being carried or eaten, and the coins earned while you were away. Carry on from step 5 in `07-saves.md` §8.
 
 Each part is a module that owns its data (`modules.md`). Modules call each other's functions and announce events, so modding can be added later without a rewrite.
 
@@ -63,8 +63,10 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **Random numbers from a seed** (`architecture.md`): choosing a seat uses plain `Math.random` for now.
 - **A setting for how long the game runs in a hidden tab** (D44): 2 minutes by default, up to about 30. Say that popularity can drop in that time. Needs a settings screen.
 - **Finding a path from between two tiles**: it fails, because the search only moves in whole tiles. Needed when furniture can move, since a customer's chair can be moved while they walk to it.
-- **Selling the food left on customers' tables** (`04-customers-staff.md`) after time away. For now it's thrown away. Step 6 in `07-saves.md` §8 puts it back on the serving tables (D49), and step 7 sells it with the rest.
-- **Two tabs open at once** (`07-saves.md` §8): an old tab can overwrite newer progress. Needed before the game is hosted.
+- **Selling the food left on customers' tables** (`04-customers-staff.md`) after time away. For now it's thrown away. Step 7 in `07-saves.md` §8 puts it back on the serving tables (D49), and step 8 sells it with the rest.
+- **Two tabs open at once** (`07-saves.md` §8): an old tab with the same save open can overwrite newer progress. Needed before the game is hosted.
+- **Playing in two tabs at once** (`07-saves.md` §8), each with a different save. How it should work isn't decided.
+- **Before events for the actions already built** (D52, `events.md`), such as cooking, a dish finishing and customers arriving.
 - **Dirty serving tables** (`03-cooking.md`): a serving table should need cleaning once its food runs out. For now it's empty straight away.
 - **A progress bar while cleaning** (`08-ui-flow.md`): a plate looks dirty until it's gone.
 - **Noticing a new table** (`04-customers-staff.md`): a customer whose seat has no table should start waiting for food if one is put in front of them. Needed when furniture can move.
@@ -75,6 +77,8 @@ Small things skipped while building, so they aren't forgotten. Remove each one w
 - **A browser tab icon.**
 
 ## Later
+- **A modding guide**, for people and AI agents who want to make mods. It should explain how to do common things and include dos and don'ts. For example, to change how many servings a dish gives, change that value; don't cancel the event before it's served and redo the serving yourself. Write it once modding works.
+- **One UI system for every screen**: the menus use plain HTML and CSS until then.
 - **More of the original**: neighborhoods (D2), the Academy (D1, D32), the prize wheel and the mystery box (D4).
 - **Core mod pack**: official mods with alternative mechanics and extra content that don't belong in the faithful base game. Candidates are the prep mini-game (D6), bigger Chef Bucks payouts (D10) and perhaps the bucks-to-coins exchange (D11).
 - **More dishes**: perhaps recipes that were removed before 1.6.6, and new ones of our own, with our own art.
