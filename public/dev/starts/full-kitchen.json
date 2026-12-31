@@ -1,0 +1,12 @@
+{
+  "kitchen": {
+    "dishes": {
+      "stove1": { "recipeId": "grilledCheese", "finishAt": 0, "isReady": true },
+      "stove2": { "recipeId": "roastChicken", "finishAt": 0, "isReady": true }
+    },
+    "food": {
+      "servingTable1": { "recipeId": "grilledCheese", "servings": 5 },
+      "servingTable2": { "recipeId": "tomatoSoup", "servings": 15 }
+    }
+  }
+}

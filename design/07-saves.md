@@ -70,7 +70,7 @@ Top level: `schemaVersion`, `saveId`, `createdAt`, `savedAt`, `lastSeenAt`, `rev
 Not planned (D21): the original kept saves on TinyCo's servers, so players are unlikely to have a file.
 
 ## 8. First version: build plan [proposed]
-The parts of this page to build first, and how. Step 1 is built. Where this differs from the sections above, follow this for the first version.
+The parts of this page to build first, and how. Steps 1 and 2 are built. Where this differs from the sections above, follow this for the first version.
 
 ### One document
 The game always starts from one plain JSON document. A saved game is one. A new game builds one by adding `room.json` and `newGame.json` together, still read with `loadJson`. The rest of the game doesn't care which it was.
@@ -101,7 +101,7 @@ The game always starts from one plain JSON document. A saved game is one. A new 
 - Never overwrite a save that's damaged or from a newer version. Show a message instead.
 
 ### Test starts
-Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts those files on top. Each file holds only the sections it changes, such as `{ "waiters": { "count": 0 } }`.
+Only in development, `?start=no-waiters,full-kitchen` starts a new game and puts those files on top. They're in `public/dev/starts/`. Each file holds only the sections it changes, such as `{ "waiters": { "count": 0 } }`.
 
 - A file replaces whole sections. If two files have the same section, the last one wins.
 - A test start never saves, so it can't overwrite a real game.

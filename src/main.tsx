@@ -14,6 +14,7 @@ import { setUpCleaningByHand } from "./modules/setUpCleaningByHand";
 import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
 import { loadNewGame } from "./saves/gameDocument";
+import { addTestStarts, getTestStartNames } from "./saves/testStarts";
 import { App } from "./ui/App";
 import "./style.css";
 
@@ -25,7 +26,7 @@ const PLATES_URL = "packs/base/plates.json";
 const POPULARITY_URL = "packs/base/popularity.json";
 const TIME_URL = "packs/base/time.json";
 
-const gameDocument = await loadNewGame();
+const gameDocument = await addTestStarts(await loadNewGame(), getTestStartNames());
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
 const personData = await loadJson<PersonData>(PEOPLE_URL);
 const customerData = await loadJson<CustomerData>(CUSTOMERS_URL);
