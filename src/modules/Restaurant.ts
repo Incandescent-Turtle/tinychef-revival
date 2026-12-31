@@ -53,6 +53,10 @@ export class Restaurant {
     this.tableIdBySeatId = this.pairSeatsWithTables();
   }
 
+  get room(): Room {
+    return { columns: this.columns, rows: this.rows, door: this.door, furniture: this.items };
+  }
+
   get furniture(): readonly Readonly<Furniture>[] {
     return this.items;
   }

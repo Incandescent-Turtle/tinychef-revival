@@ -26,7 +26,7 @@ export interface FoodOnServingTable {
   servings: number;
 }
 
-/** What's in the kitchen when the game starts. */
+/** What's in the kitchen, as it's saved. */
 export interface KitchenContents {
   /** By stove id. A stove that isn't listed is empty. */
   dishes: Record<string, DishOnStove>;
@@ -56,6 +56,10 @@ export class Kitchen {
     this.servingTableIds = servingTableIds;
     this.economy = economy;
     this.events = events;
+  }
+
+  get contents(): KitchenContents {
+    return { dishes: this.dishes, food: this.food };
   }
 
   /** The dish on each stove, by stove id. A stove that isn't listed is empty. */

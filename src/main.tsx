@@ -13,7 +13,9 @@ import { Restaurant } from "./modules/Restaurant";
 import { setUpCleaningByHand } from "./modules/setUpCleaningByHand";
 import { TableClaims } from "./modules/TableClaims";
 import { WaiterManager, type WaiterData } from "./modules/WaiterManager";
-import { loadNewGame } from "./saves/gameDocument";
+import { type GameDocument, loadNewGame } from "./saves/gameDocument";
+import { GameSaver } from "./saves/GameSaver";
+import { loadSave } from "./saves/saveStorage";
 import { addTestStarts, getTestStartNames } from "./saves/testStarts";
 import { App } from "./ui/App";
 import "./style.css";
@@ -26,7 +28,9 @@ const PLATES_URL = "packs/base/plates.json";
 const POPULARITY_URL = "packs/base/popularity.json";
 const TIME_URL = "packs/base/time.json";
 
-const gameDocument = await addTestStarts(await loadNewGame(), getTestStartNames());
+const testStartNames = getTestStartNames();
+const isTestStart = testStartNames.length > 0;
+const gameDocument = await loadGameDocument();
 const recipes = await loadJson<Recipe[]>(RECIPES_URL);
 const personData = await loadJson<PersonData>(PEOPLE_URL);
 const customerData = await loadJson<CustomerData>(CUSTOMERS_URL);
@@ -55,6 +59,10 @@ const waiters = new WaiterManager(
   personData,
   events,
 );
+// A test start never saves, so it can't overwrite a real game.
+const gameSaver = isTestStart
+  ? undefined
+  : new GameSaver({ restaurant, kitchen, economy, popularity, waiters }, events);
 const clock = new Clock({ runStep, onReturnFromAway: emptyRestaurant }, timeData);
 
 setUpCleaningByHand(plates, waiters, events);
@@ -79,6 +87,14 @@ document.addEventListener("visibilitychange", updatePlayerPresence);
 updatePlayerPresence();
 setInterval(() => clock.update(Date.now()), SECONDS_PER_STEP * 1000);
 
+async function loadGameDocument(): Promise<GameDocument> {
+  if (isTestStart) {
+    return addTestStarts(await loadNewGame(), testStartNames);
+  }
+  const save = await loadSave();
+  return save ?? loadNewGame();
+}
+
 function updatePlayerPresence(): void {
   if (document.hidden) {
     clock.playerLeft(Date.now());
@@ -92,6 +108,7 @@ function runStep(): void {
   customers.update(SECONDS_PER_STEP);
   waiters.update(SECONDS_PER_STEP);
   plates.update(SECONDS_PER_STEP);
+  gameSaver?.update(SECONDS_PER_STEP);
 }
 
 function emptyRestaurant(): void {

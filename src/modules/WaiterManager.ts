@@ -19,7 +19,7 @@ export class WaiterManager {
   private waiters: Waiter[] = [];
   private readonly modules: WaiterManagerModules;
   /** Waiters come in until there are this many. */
-  private readonly waiterCount: number;
+  readonly waiterCount: number;
   private readonly waiterData: WaiterData;
   private readonly personData: PersonData;
   private readonly events: Events;
